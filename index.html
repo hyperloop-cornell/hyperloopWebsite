@@ -21,6 +21,7 @@
 <link rel="icon" href="/favicon.png?v=6" type="image/png"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube.com; worker-src 'self'; object-src 'none'"/>
 <link rel="stylesheet" href="res/tw.css?v=9"/>
+<link rel="stylesheet" href="res/ui.css?v=1"/>
 <style>
   @font-face{font-family:'Material Symbols Outlined';src:url('res/fonts/material-symbols-outlined.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Inter';src:url('res/fonts/inter/inter-variablefont_opsz,wght.subset.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -36,33 +37,128 @@
   }
   html { scroll-behavior: smooth; }
   html,body{background:#0c1324;color:#dce1fb;overflow-x:hidden}
-  .hero-photo-clip {
-    clip-path: polygon(24% 5%, 90% 5%, 90% 85%, 0% 85%);
-  }
   /* Rings: transform-origin set here; rotation driven by JS scroll handler */
+  #hero-ring-tl { top: calc(-70% + 205px); left: calc(-15rem + 50px); } /* base -top-[70%] / -left-60, nudged 205px down, 50px right */
   #hero-ring-tl g.ring-spin { transform-origin: 310px 310px; }
   #hero-ring-br g.ring-spin { transform-origin: 290px 290px; }
-
-  /* --- Photo panel: page-load entrance + scroll animation --- */
-  #hero-panel {
-    opacity: 0;
-    clip-path: polygon(100% 5%, 100% 5%, 100% 85%, 100% 85%);
-    animation: panel-reveal 1.1s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+  /* Slanted section dividers: diagonal edge filled with the next section's colour */
+  .slant-bottom { --slant: clamp(56px, 12vw, 190px); padding-bottom: calc(6rem + var(--slant) * 0.6); }
+  .slant-bottom::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--slant); z-index: 20; pointer-events: none;
+    background: linear-gradient(to bottom right, transparent calc(50% - 3px), #d22b2b calc(50% - 3px), #d22b2b 50%, var(--slant-next) 50%);
   }
-  @keyframes panel-reveal {
-    to { opacity: 1; clip-path: polygon(24% 5%, 90% 5%, 90% 85%, 0% 85%); }
+  .slant-flip::after { background: linear-gradient(to bottom left, transparent calc(50% - 3px), #d22b2b calc(50% - 3px), #d22b2b 50%, var(--slant-next) 50%); }
+  .slant-to-surface { --slant-next: #0c1324; }
+  .slant-to-low { --slant-next: #151b2d; }
+  /* Subsystem Architecture is pulled up 120px under the Mission slant. Mission sits above it (z-index) so the
+     overlap is hidden; the grid is redrawn over the slant's filled triangle (phase-matched to the section's
+     40px grid) so it runs all the way up to the diagonal, and the section's content is lifted above the slant. */
+  #project-mission { z-index: 1; }
+  #project-mission::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--slant); z-index: 21; pointer-events: none;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 calc(var(--slant) - 121px);
+    clip-path: polygon(0 1px, 0 100%, 100% 100%, 100% calc(100% + 1px));
   }
-  #hero-border-poly {
-    stroke-dasharray: 400;
-    stroke-dashoffset: 400;
-    animation: poly-draw 1.2s cubic-bezier(0.4,0,0.2,1) 0.8s forwards;
+  #subsystem-arch { margin-top: -120px; }
+  #subsystem-arch > .relative { z-index: 30; }
+  /* Phones: the heading spans most of the width, so it meets the diagonal where it is lowest (right edge).
+     Start the content below the slant's bottom edge (120px pull-up + 24px breathing room) instead of 24px above it. */
+  @media (max-width: 767px) { #subsystem-arch { padding-top: calc(120px + 1.5rem); } }
+  #subsystem-arch .arch-tag a:hover { color: #ffb4ac; }
+  #subsystem-arch .arch-count { padding-top: 1rem; }
+  #subsystem-arch p.font-body-md { margin-bottom: 1.5rem; }
+  /* Competition & Research backdrop: Claire's hyperloop artwork, toned into the navy palette with a luminosity blend.
+     >=1024px: the full artwork, anchored to the content column, with only a bottom fade so it dissolves before the papers row.
+     Single column (<1024px): two intersected masks (a radial spotlight, and a band keeping only the art between its two
+     text rings: arc lettering above ~27% of its height, HYPERLOOP lettering below ~46%) place it in the top-right corner
+     beside the heading so the intro copy stays clean.
+     The wrapper lets the art rise into the Subsystem section's slant: its clip-path follows that diagonal (same --slant
+     as .slant-bottom) instead of the section's flat top edge. It sits above the slant fill (z 20) and below the content
+     (z 22); its own navy fill gives the luminosity blend a backdrop inside its stacking context. */
+  #competition-research > .relative { z-index: 22; }
+  .comp-art-wrap {
+    --slant: clamp(56px, 12vw, 190px);
+    /* box starts --slant above the section so the fades and the clip cover the slant triangle (masks never paint outside their box) */
+    position: absolute; inset: calc(-1 * var(--slant)) 0 0 0; z-index: 21; pointer-events: none; background: #0c1324;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+    /* Desktop fades live on the (unrotated) wrapper so they stay level while the art itself is rotated:
+       bottom fade before the papers row ∩ a gentle fade across the art's right side (art spans CL-487px..CL+672px). */
+    --cl: max(0px, (100% - 1280px) / 2);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--slant) + 458px), transparent calc(var(--slant) + 978px)),
+                        linear-gradient(to right, #000 calc(var(--cl) + 150px), transparent calc(var(--cl) + 672px));
+            mask-image: linear-gradient(to bottom, #000 calc(var(--slant) + 458px), transparent calc(var(--slant) + 978px)),
+                        linear-gradient(to right, #000 calc(var(--cl) + 150px), transparent calc(var(--cl) + 672px));
+    -webkit-mask-composite: source-in; mask-composite: intersect;
   }
-  @keyframes poly-draw { to { stroke-dashoffset: 0; } }
-  #hero-panel-label {
-    opacity: 0;
-    animation: fade-in 0.5s ease 1.6s forwards;
+  .comp-art {
+    /* aspect-ratio sizes the box before the image loads; a 0-wide box starting off-screen would never trigger lazy loading */
+    position: absolute; z-index: 0; max-width: none; width: auto; height: 1300px; aspect-ratio: 1410 / 1582;
+    left: calc(max(0px, (100% - 1280px) / 2) - 487px); top: calc(var(--slant) - 225px);
+    transform: rotate(10deg); transform-origin: 50% 49%; /* clockwise, around the globe's centre */
+    opacity: .17; mix-blend-mode: luminosity; pointer-events: none; user-select: none;
   }
-  @keyframes fade-in { to { opacity: 1; } }
+  @media (max-width: 1023px) {
+    .comp-art-wrap { -webkit-mask-image: none; mask-image: none; }
+    .comp-art {
+      height: 1100px; left: calc(100% - 857px); top: calc(var(--slant) - 213px); transform: none;
+      --comp-art-band: linear-gradient(to bottom, transparent 19%, #000 28%, #000 37%, transparent 45%);
+      -webkit-mask-image: radial-gradient(circle at 64% 33%, #000 10%, transparent 34%), var(--comp-art-band);
+              mask-image: radial-gradient(circle at 64% 33%, #000 10%, transparent 34%), var(--comp-art-band);
+      -webkit-mask-composite: source-in; mask-composite: intersect;
+    }
+  }
+  @media (max-width: 767px) {
+    .comp-art { height: 1000px; left: calc(100% - 680px); top: calc(var(--slant) - 210px); }
+  }
+  /* Press feature: the article clipping is shown whole (never cropped).
+     >=1024px: the portrait frame stands taller than the text panel centred beside it.
+     <1024px: frame and text merge into one card, clipping centred in its frame.
+     Offset back panel = box-shadow pair: opaque mix of rgb(46 52 71 / .5) over the
+     section bg, plus a 1px ring for its border. It sits behind the text panel on
+     desktop and behind the whole card below 1024px. */
+  .press-card {
+    --press-line: rgb(91 64 61); --press-back: rgb(29 36 54);
+    display: grid; grid-template-columns: clamp(272px, 26vw, 340px) minmax(0, 1fr); align-items: center;
+    margin-right: 14px; margin-bottom: calc(4rem + 14px); text-decoration: none;
+  }
+  .press-card, .press-card__body { --press-off: 14px; transition: border-color .3s, box-shadow .4s cubic-bezier(.65,0,.35,1); }
+  .press-card:hover, .press-card:hover .press-card__body { --press-off: 18px; }
+  .press-card__media, .press-card__body { position: relative; background: rgb(25 31 49); border: 1px solid var(--press-line); }
+  .press-card__media { z-index: 1; padding: 8px; transition: border-color .3s; }
+  .press-card__media img { display: block; width: 100%; height: auto; filter: grayscale(1); transition: filter .5s; }
+  .press-card:hover .press-card__media img { filter: grayscale(0); }
+  .press-card__body {
+    display: flex; flex-direction: column; gap: 20px; padding: 40px 48px; min-width: 0; margin-left: -1px;
+    box-shadow: var(--press-off) var(--press-off) 0 -1px var(--press-back), var(--press-off) var(--press-off) 0 0 var(--press-line);
+  }
+  .press-card:hover :is(.press-card__media, .press-card__body) { border-color: rgb(255 180 172); }
+  .press-card__title { font-size: clamp(22px, 2.3vw, 32px); line-height: 1.2; }
+  .press-card__foot {
+    margin-top: auto; padding-top: 24px; border-top: 1px solid var(--press-line);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  @media (max-width: 1023px) {
+    .press-card {
+      align-items: stretch;
+      box-shadow: var(--press-off) var(--press-off) 0 -1px var(--press-back), var(--press-off) var(--press-off) 0 0 var(--press-line);
+    }
+    .press-card__body { box-shadow: none; }
+    .press-card__media { display: flex; align-items: center; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .press-card__body { padding: 32px 36px; }
+  }
+  @media (max-width: 767px) {
+    .press-card { grid-template-columns: 1fr; }
+    .press-card__body { margin: -1px 0 0; padding: 24px; gap: 16px; }
+    .press-card__title { font-size: 20px; line-height: 1.3; }
+    .press-card__body p { font-size: 16px; }
+    .press-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .press-card__date { display: none; }
+  }
   .cad-parallax-layer {
     --base-x: 0px;
     --base-y: 0px;
@@ -85,10 +181,7 @@
 
 <main>
   <!-- Hero -->
-  <section class="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-surface-container-low border-b border-outline-variant">
-    <div class="absolute inset-0 z-0 lg:left-[-8%] xl:left-[-12%] 2xl:left-[-16%]">
-      <img alt="Hyperloop pod visualization" class="w-full h-full object-contain opacity3" src="res/claireart.avif" loading="lazy" decoding="async"/>
-    </div>
+  <section class="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-surface-container-low slant-bottom slant-to-surface">
     <div class="grid-overlay absolute inset-0 z-10 opacity-30"></div>
     <!-- Decorative rings -->
     <svg id="hero-ring-tl" class="absolute -top-[70%] -left-60 md:-top-[55%] md:-left-70 w-[620px] h-[620px] opacity-85 z-10 pointer-events-none" viewBox="0 0 620 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -139,30 +232,15 @@
           Cornell's student lead project team designing and innovating hyperloop pods at the frontier of transport technology.
         </p>
         <div class="flex flex-wrap gap-4 mt-4">
-          <a class="bg-primary-container text-on-primary-container px-6 py-3 md:px-8 md:py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary transition-colors duration-200 border border-primary-container hover:border-primary" href="#project-mission">Our Mission</a>
-          <a class="bg-transparent text-primary px-6 py-3 md:px-8 md:py-4 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:border-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-2" href="subteams.html">
-            Subteams
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </a>
+          <a href="#project-mission" class="btn btn-primary"><span class="btn-label">Our Mission</span><span class="btn-cell"><svg class="rot-90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+          <a href="subteams.html" class="btn btn-glass">Subteams</a>
         </div>
-      </div>
-      <!-- Right: triangular photo panel -->
-      <div id="hero-panel" class="hidden lg:flex md:flex-1 relative" style="padding-right: var(--hero-spread); margin-top: 5%;">
-        <div class="hero-photo-clip absolute inset-0 overflow-hidden">
-          <img id="hero-panel-img" alt="Cornell Hyperloop team at competition" class="w-full h-full object-cover" src="res/2025springhyperloop.avif" fetchpriority="high" decoding="async"/>
-          <div class="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-transparent"></div>
-          <div class="absolute inset-0 bg-primary-container/10"></div>
-        </div>
-        <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <polygon id="hero-border-poly" points="24,5 90,5 90,85 0,85" fill="none" stroke="#d22b2b" stroke-width="0.4"/>
-        </svg>
-        <span id="hero-panel-label" class="absolute bottom-6 right-6 font-label-caps text-label-caps text-on-surface-variant/50 z-10">TEAM · 2024</span>
       </div>
     </div>
   </section>
 
   <!-- Project Mission -->
-  <section id="project-mission" class="py-24 relative overflow-hidden bg-surface border-b border-outline-variant">
+  <section id="project-mission" class="py-24 relative overflow-hidden bg-surface slant-bottom slant-to-low slant-flip">
     <div class="grid-overlay absolute inset-0 z-0 opacity-10"></div>
     <!-- CAD silhouette backgrounds -->
     <img src="res/outputa.avif" aria-hidden="true" class="cad-parallax-layer absolute left-[-2%] top-[0%] h-[30%] md:left-[-12%] md:top-[18%] md:h-[45%] 2xl:h-[60%] w-auto object-contain opacity-[0.08] md:opacity-[0.09] grayscale pointer-events-none select-none z-0" style="--base-x: 0px; --base-y: 0px; --base-scale: 1; --base-rotate: 0deg; filter: grayscale(1) brightness(1.4);" data-parallax-x="-22" data-parallax-y="-42" data-parallax-scale="0.016" data-parallax-rotate="0.8" loading="lazy" decoding="async"/>
@@ -183,7 +261,7 @@
         <!-- Video Card -->
         <div class="group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden">
           <span class="absolute top-3 left-3 font-label-caps text-label-caps text-primary tracking-widest uppercase z-20">Pod Demo</span>
-          <span class="absolute top-3 right-3 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors z-20">VID-01</span>
+          <span class="absolute top-3 right-3 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors z-20">Test Track</span>
           <div class="relative aspect-video bg-surface-container-lowest cursor-pointer" id="yt-facade" onclick="this.innerHTML='<iframe class=\'w-full h-full\' src=\'https://www.youtube.com/embed/Kyc69w9Pzhw?autoplay=1\' title=\'Pod Demo\' frameborder=\'0\' allow=\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\' allowfullscreen></iframe>';this.onclick=null;">
             <img src="res/poddemothumb.avif" alt="Pod Demo video thumbnail" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
             <div class="absolute inset-0 flex items-center justify-center">
@@ -205,7 +283,7 @@
         <!-- CAD Card -->
         <div class="group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden">
           <span class="absolute top-3 left-3 font-label-caps text-label-caps text-primary tracking-widest uppercase z-20">2025 Pod CAD</span>
-          <span class="absolute top-3 right-3 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors z-20">CAD-01</span>
+          <span class="absolute top-3 right-3 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors z-20">Full Assembly</span>
           <div class="relative aspect-video overflow-hidden">
             <img src="res/podcad2025.avif" alt="2025 Pod CAD model" class="w-full h-full object-contain bg-surface-container-lowest group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"/>
             <div class="absolute inset-0 bg-surface/40 group-hover:bg-transparent transition-all duration-300"></div>
@@ -234,114 +312,97 @@
     </div>
   </section>
 
-  <!-- Mission & Stats -->
-  <section class="py-24 relative overflow-hidden bg-surface-container-low border-b border-outline-variant">
+  <!-- Subsystem Architecture -->
+  <section id="subsystem-arch" class="py-24 relative overflow-hidden bg-surface-container-low slant-bottom slant-to-surface">
     <div class="grid-overlay absolute inset-0 z-0 opacity-30"></div>
     <div class="relative z-10 max-w-container-max mx-auto px-margin">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-        <div class="lg:col-span-5 flex flex-col justify-center gap-8">
-          <div>
-            <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase flex items-center gap-2 mb-4">
-              <span class="w-8 h-[1px] bg-primary block"></span>
-              Competition
-            </span>
-            <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-4">Competing <br/> Globally</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
-              Cornell Hyperloop competes in the Hyperloop Global Competition (formerly Canadian Hyperloop Conference) and European Hyperloop Week each year in the summer.
-            </p>
-            <p class="font-body-lg text-body-lg text-on-surface-variant">
-              Check out our Cornell Daily Sun feature — click the image to the right.
-            </p>
-          </div>
-          <div class="grid grid-cols-2 gap-6 mt-8">
-            <div class="flex flex-col gap-2 relative pl-4">
-              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
-              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Global Competition</span>
-              <span class="font-mono-stats text-mono-stats text-on-surface">01<span class="text-headline-md text-primary-container"></span></span>
-            </div>
-            <div class="flex flex-col gap-2 relative pl-4">
-              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
-              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Team Members</span>
-              <span class="font-mono-stats text-mono-stats text-on-surface">45<span class="text-headline-md text-primary-container">+</span></span>
-            </div>
-            <div class="flex flex-col gap-2 relative pl-4">
-              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
-              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Sub-teams</span>
-              <span class="font-mono-stats text-mono-stats text-on-surface">06</span>
-            </div>
-            <div class="flex flex-col gap-2 relative pl-4">
-              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
-              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Years Active</span>
-              <span class="font-mono-stats text-mono-stats text-on-surface">08<span class="text-headline-md text-primary-container">+</span></span>
-            </div>
-          </div>
-        </div>
-        <div class="lg:col-span-7 relative flex items-center justify-center min-h-[300px] lg:min-h-[500px]">
-          <div class="absolute inset-4 border border-outline-variant bg-surface-container-highest/50 z-0 hidden lg:block">
-            <span class="absolute top-2 right-2 font-label-caps text-label-caps text-outline-variant/50">SYS-ID: CH-V4.2</span>
-          </div>
-          <a href="https://www.cornellsun.com/article/2025/10/cornell-hyperloop-mathematically-models-magnetic-levitation-technology" target="_blank" rel="noopener noreferrer" class="relative z-10 max-w-[400px] w-full overflow-hidden border border-outline p-2 bg-surface block">
-            <img alt="Cornell Hyperloop Pod" class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-500" src="res/dailysunarticle.webp" loading="lazy" decoding="async"/>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Subsystem Architecture -->
-  <section class="py-24 relative bg-surface border-b border-outline-variant">
-    <div class="max-w-container-max mx-auto px-margin">
       <div class="flex flex-col items-center text-center mb-16">
         <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase mb-4">Engineering Focus</span>
         <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase">Subsystem Architecture</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-        <div class="group relative bg-surface-container-high border border-outline-variant p-8 hover:border-primary transition-colors duration-300">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">MOD-01</span>
+        <div class="group relative bg-surface-container-high border border-outline-variant p-8 hover:border-primary transition-colors duration-300" style="display:flex;flex-direction:column">
+          <span class="arch-tag absolute top-4 right-4 font-label-caps text-[10px] text-primary" style="left:2rem;text-align:right;text-transform:uppercase;letter-spacing:.1em"><a href="subteam-views/subteam-structures.html">Structures</a> · <a href="subteam-views/subteam-magnetic.html">Magnetics</a></span>
           <div class="mb-6 text-primary-container"><span class="material-symbols-outlined text-[48px]">settings</span></div>
           <h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-4">Mechanical</h3>
           <p class="font-body-md text-body-md text-on-surface-variant">Designing the chassis, braking systems, and structural housing required to withstand extreme g-forces and ensure passenger safety at terminal velocities.</p>
+          <p class="arch-count font-label-caps text-label-caps text-primary uppercase" style="margin-top:auto;padding-top:1rem;border-top:1px solid #5b403d"><span data-member-count="Structures,Magnetics">14</span> Members</p>
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
-        <div class="group relative bg-surface-container-high border border-outline-variant p-8 hover:border-primary transition-colors duration-300">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">MOD-02</span>
+        <div class="group relative bg-surface-container-high border border-outline-variant p-8 hover:border-primary transition-colors duration-300" style="display:flex;flex-direction:column">
+          <span class="arch-tag absolute top-4 right-4 font-label-caps text-[10px] text-primary" style="left:2rem;text-align:right;text-transform:uppercase;letter-spacing:.1em"><a href="subteam-views/subteam-power.html">Power</a> · <a href="subteam-views/subteam-ecc.html">ECC</a></span>
           <div class="mb-6 text-primary-container"><span class="material-symbols-outlined text-[48px]">electric_bolt</span></div>
           <h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-4">Electrical</h3>
           <p class="font-body-md text-body-md text-on-surface-variant">Developing high-voltage battery packs, power distribution boards, and custom PCBs to supply reliable energy to all critical pod functions.</p>
+          <p class="arch-count font-label-caps text-label-caps text-primary uppercase" style="margin-top:auto;padding-top:1rem;border-top:1px solid #5b403d"><span data-member-count="Power,ECC">17</span> Members</p>
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
-        <div class="group relative bg-surface-container-high border border-outline-variant p-8 hover:border-primary transition-colors duration-300">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">MOD-03</span>
+        <div class="group relative bg-surface-container-high border border-outline-variant p-8 hover:border-primary transition-colors duration-300" style="display:flex;flex-direction:column">
+          <span class="arch-tag absolute top-4 right-4 font-label-caps text-[10px] text-primary" style="left:2rem;text-align:right;text-transform:uppercase;letter-spacing:.1em"><a href="subteam-views/subteam-business.html">Business</a></span>
           <div class="mb-6 text-primary-container"><span class="material-symbols-outlined text-[48px]">groups</span></div>
           <h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-4">Business</h3>
           <p class="font-body-md text-body-md text-on-surface-variant">Managing sponsorships, outreach, and team operations to sustain and grow Cornell Hyperloop's presence in the broader engineering and innovation community.</p>
+          <p class="arch-count font-label-caps text-label-caps text-primary uppercase" style="margin-top:auto;padding-top:1rem;border-top:1px solid #5b403d"><span data-member-count="Business">4</span> Members</p>
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Research -->
-  <section class="py-24 relative overflow-hidden bg-surface-container-low border-b border-outline-variant">
-    <div class="grid-overlay absolute inset-0 z-0 opacity-30"></div>
+  <!-- Competition & Research -->
+  <section id="competition-research" class="py-24 relative bg-surface border-b border-outline-variant">
+    <div class="comp-art-wrap" aria-hidden="true"><img class="comp-art" src="res/claireart.avif" alt="" loading="lazy" decoding="async"/></div>
     <div class="relative z-10 max-w-container-max mx-auto px-margin">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-16 mb-16">
+        <div class="lg:col-span-5">
           <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase flex items-center gap-2 mb-4">
             <span class="w-8 h-[1px] bg-primary block"></span>
-            Research · 2025–26
+            Competition &amp; Research
           </span>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase">Team <br/> Research</h2>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase">Research <br/> First</h2>
         </div>
-        <a href="research.html" class="self-start md:self-auto bg-transparent text-primary px-6 py-3 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:border-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-2">
-          All Papers
-          <span class="material-symbols-outlined">arrow_forward</span>
-        </a>
+        <div class="lg:col-span-7 flex flex-col gap-8">
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            Each pod is built on a two-year design cycle, so most of our work is research: modeling, simulation, and testing that shape every design decision before we build. We bring that work to two competitions, European Hyperloop Week and the Hyperloop Open in Texas.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex flex-col gap-2 relative pl-4">
+              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Europe</span>
+              <span class="font-headline-md text-headline-md text-on-surface uppercase">European Hyperloop Week</span>
+            </div>
+            <div class="flex flex-col gap-2 relative pl-4">
+              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Texas, USA</span>
+              <span class="font-headline-md text-headline-md text-on-surface uppercase">Hyperloop Open</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="https://www.cornellsun.com/article/2025/10/cornell-hyperloop-mathematically-models-magnetic-levitation-technology" target="_blank" rel="noopener noreferrer" class="press-card group">
+        <div class="press-card__media">
+          <img alt="Cornell Daily Sun article on Cornell Hyperloop" src="res/dailysunarticle.webp" width="538" height="809" loading="lazy" decoding="async"/>
+        </div>
+        <div class="press-card__body">
+          <span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.2em] flex items-center gap-2"><span class="w-8 h-[1px] bg-primary block"></span>In the Press</span>
+          <h3 class="press-card__title font-headline-md text-headline-md text-on-surface uppercase">Cornell Hyperloop Mathematically Models Magnetic Levitation Technology</h3>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">A look at how our team uses mathematical modeling to develop magnetic levitation, the research at the core of our pod.</p>
+          <div class="press-card__foot">
+            <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">The Cornell Daily Sun<span class="press-card__date"> · Oct 2025</span></span>
+            <span class="btn-link">Read the Article<span class="link-arrow"></span></span>
+          </div>
+        </div>
+      </a>
+      <div class="flex items-center justify-between gap-6 mb-8">
+        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest whitespace-nowrap">2025–26 Papers</span>
+        <a href="research.html" class="btn-link whitespace-nowrap">All Papers<span class="link-arrow"></span></a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
         <a href="research.html#engineering-design" class="group relative bg-surface-container border border-outline-variant p-8 hover:border-primary transition-colors duration-300 flex flex-col">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">CH-EDD-26</span>
-          <span class="font-label-caps text-label-caps text-primary-container uppercase tracking-widest mb-4">Engineering Design</span>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="material-symbols-outlined text-[32px] text-primary-container" aria-hidden="true">architecture</span>
+            <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Engineering Design</span>
+          </div>
           <h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-8">Engineering Design Document</h3>
           <div class="mt-auto flex flex-col gap-2 relative pl-4">
             <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
@@ -351,8 +412,10 @@
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </a>
         <a href="research.html#levitation-control" class="group relative bg-surface-container border border-outline-variant p-8 hover:border-primary transition-colors duration-300 flex flex-col">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">CH-TA-26</span>
-          <span class="font-label-caps text-label-caps text-primary-container uppercase tracking-widest mb-4">Technical Aspects</span>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="material-symbols-outlined text-[32px] text-primary-container" aria-hidden="true">ssid_chart</span>
+            <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Technical Aspects</span>
+          </div>
           <h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-8">Dynamics-Aware Maglev Control</h3>
           <div class="mt-auto flex flex-col gap-2 relative pl-4">
             <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
@@ -362,8 +425,10 @@
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </a>
         <a href="research.html#socio-economics" class="group relative bg-surface-container border border-outline-variant p-8 hover:border-primary transition-colors duration-300 flex flex-col">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">CH-SE-26</span>
-          <span class="font-label-caps text-label-caps text-primary-container uppercase tracking-widest mb-4">Socio-Economic Aspects</span>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="material-symbols-outlined text-[32px] text-primary-container" aria-hidden="true">speed</span>
+            <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Socio-Economic Aspects</span>
+          </div>
           <h3 class="font-headline-md text-headline-md text-on-surface uppercase mb-8">Amsterdam–Berlin by Hyperloop</h3>
           <div class="mt-auto flex flex-col gap-2 relative pl-4">
             <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
@@ -380,6 +445,16 @@
 <div id="footer-placeholder"></div>
 <script src="shared.js?v=9"></script>
 <script>
+// Subsystem cards: member counts (members + subteam leads) from res/members.json; static numbers are the fallback
+fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
+  var people=d.members.concat(d.subteamLeads);
+  document.querySelectorAll('[data-member-count]').forEach(function(el){
+    var keys=el.getAttribute('data-member-count').split(',');
+    el.textContent=people.filter(function(p){return keys.indexOf(p.subteam)>-1}).length;
+  });
+}).catch(function(){});
+</script>
+<script>
 (function(){
   // --- Ring scroll-spin ---
   // dirs: TL rings alternate CW/CCW starting CW; BR starts CCW
@@ -393,49 +468,6 @@
 
   var lastScrollY = window.scrollY;
   var rafId = null;
-
-  // --- Panel scroll animation ---
-  var panelEl = document.getElementById('hero-panel');
-  var borderPoly = document.getElementById('hero-border-poly');
-  var panelLabel = document.getElementById('hero-panel-label');
-  
-  // Capture initial panel position on page load
-  var initialPanelTop = null;
-  var panelScrollAnimationActive = false; // Don't apply scroll animation until first scroll
-  
-  // Define animation keyframes as interpolation targets
-  // Progress 0 = fully on-screen (final state), Progress 1 = scrolled off (initial state)
-  var panelAnimationConfig = {
-    // Panel reveal: from (100%, 5%, 100%, 5%, 100%, 85%, 100%, 85%) to (24%, 5%, 90%, 5%, 90%, 85%, 0%, 85%)
-    clipPath: {
-      start: [100, 5, 100, 5, 100, 85, 100, 85],
-      end: [24, 5, 90, 5, 90, 85, 0, 85],
-      duration: 1.1,
-      delay: 0.3,
-      easing: 'cubic-bezier(0.16,1,0.3,1)'
-    },
-    opacity: {
-      start: 0,
-      end: 1,
-      duration: 1.1,
-      delay: 0.3,
-      easing: 'cubic-bezier(0.16,1,0.3,1)'
-    },
-    strokeDashoffset: {
-      start: 400,
-      end: 0,
-      duration: 1.2,
-      delay: 0.8,
-      easing: 'cubic-bezier(0.4,0,0.2,1)'
-    },
-    labelOpacity: {
-      start: 0,
-      end: 1,
-      duration: 0.5,
-      delay: 1.6,
-      easing: 'ease'
-    }
-  };
 
   var missionSection = document.getElementById('project-mission');
   var cadLayers = Array.from(document.querySelectorAll('.cad-parallax-layer'));
@@ -501,99 +533,6 @@
     return moving;
   }
 
-  // Cubic bezier easing function approximations
-  function cubicBezier(p0, p1, p2, p3, t) {
-    var mt = 1 - t;
-    return mt * mt * mt * p0 + 3 * mt * mt * t * p1 + 3 * mt * t * t * p2 + t * t * t * p3;
-  }
-
-  function applyEasing(easing, t) {
-    if (easing === 'cubic-bezier(0.16,1,0.3,1)') {
-      // panel-reveal curve
-      return cubicBezier(0, 0.16, 0.3, 1, t);
-    } else if (easing === 'cubic-bezier(0.4,0,0.2,1)') {
-      // poly-draw curve
-      return cubicBezier(0, 0.4, 0.2, 1, t);
-    } else if (easing === 'ease') {
-      return cubicBezier(0, 0.25, 0.75, 1, t);
-    }
-    return t; // linear
-  }
-
-  function updatePanelAnimation(scrollProgress) {
-    // scrollProgress: 0 = fully on-screen, 1 = fully scrolled off
-    // We need to reverse it because animation goes from initial to final,
-    // but scroll goes from final to initial
-    var animProgress = 1 - scrollProgress;
-
-    // Panel clip-path: interpolate between start and end
-    var clipPathConfig = panelAnimationConfig.clipPath;
-    var clipDelay = clipPathConfig.delay;
-    var clipDuration = clipPathConfig.duration;
-    var clipT = Math.max(0, Math.min(1, (animProgress - clipDelay / 2) / (clipDuration / 2)));
-    var clipEased = applyEasing(clipPathConfig.easing, clipT);
-    var clipStart = clipPathConfig.start;
-    var clipEnd = clipPathConfig.end;
-    var clipValues = clipStart.map(function(v, i) {
-      return v + (clipEnd[i] - v) * clipEased;
-    });
-    panelEl.style.clipPath = 'polygon(' + clipValues[0] + '% ' + clipValues[1] + '%, ' +
-                              clipValues[2] + '% ' + clipValues[3] + '%, ' +
-                              clipValues[4] + '% ' + clipValues[5] + '%, ' +
-                              clipValues[6] + '% ' + clipValues[7] + '%)';
-
-    // Panel opacity
-    var opacityConfig = panelAnimationConfig.opacity;
-    var opDelay = opacityConfig.delay;
-    var opDuration = opacityConfig.duration;
-    var opT = Math.max(0, Math.min(1, (animProgress - opDelay / 2) / (opDuration / 2)));
-    var opEased = applyEasing(opacityConfig.easing, opT);
-    var finalOpacity = opacityConfig.start + (opacityConfig.end - opacityConfig.start) * opEased;
-    panelEl.style.opacity = finalOpacity;
-
-    // Border stroke-dashoffset
-    var strokeConfig = panelAnimationConfig.strokeDashoffset;
-    var strokeDelay = strokeConfig.delay;
-    var strokeDuration = strokeConfig.duration;
-    var strokeT = Math.max(0, Math.min(1, (animProgress - strokeDelay / 2) / (strokeDuration / 2)));
-    var strokeEased = applyEasing(strokeConfig.easing, strokeT);
-    var finalStrokeDashoffset = strokeConfig.start + (strokeConfig.end - strokeConfig.start) * strokeEased;
-    borderPoly.style.strokeDashoffset = finalStrokeDashoffset;
-
-    // Label opacity
-    var labelConfig = panelAnimationConfig.labelOpacity;
-    var labelDelay = labelConfig.delay;
-    var labelDuration = labelConfig.duration;
-    var labelT = Math.max(0, Math.min(1, (animProgress - labelDelay / 2) / (labelDuration / 2)));
-    var labelEased = applyEasing(labelConfig.easing, labelT);
-    var finalLabelOpacity = labelConfig.start + (labelConfig.end - labelConfig.start) * labelEased;
-    panelLabel.style.opacity = finalLabelOpacity;
-  }
-
-  // Calculate scroll progress for panel
-  function calculatePanelScrollProgress() {
-    // Capture initial position on first call
-    if (initialPanelTop === null) {
-      var rect = panelEl.getBoundingClientRect();
-      initialPanelTop = rect.top;
-    }
-
-    var rect = panelEl.getBoundingClientRect();
-    var windowHeight = window.innerHeight;
-    var panelHeight = rect.height;
-    
-    // Progress based on how much panel has scrolled from initial position
-    // 0 = at initial position (fully on screen)
-    // 1 = completely scrolled off top (bottom of panel at top of viewport)
-    var panelTop = rect.top;
-    var triggerEnd = -panelHeight; // bottom of panel at top of viewport
-    
-    var progress = (initialPanelTop - panelTop) / (initialPanelTop - triggerEnd);
-    return Math.max(0, Math.min(1, progress));
-  }
-
-  // Page-load animation plays via CSS; scroll animation takes over on first scroll
-
   // --- Page-load spin-up then spin-down ---
   var loadTime = 0;
   var loadDuration = 120; // frames (~2s at 60fps)
@@ -618,22 +557,7 @@
     var s = window.scrollY;
     var delta = s - lastScrollY;
     lastScrollY = s;
-    if (Math.abs(delta) > 1) {
-      scrollImpulseTime = 0; // restart impulse
-      
-      // On first scroll, activate the scroll animation and remove CSS animations
-      if (!panelScrollAnimationActive) {
-        panelScrollAnimationActive = true;
-        panelEl.style.animation = 'none';
-        borderPoly.style.animation = 'none';
-        panelLabel.style.animation = 'none';
-      }
-    }
-    // Update panel scroll animation (only after first scroll)
-    if (panelScrollAnimationActive && panelEl.offsetParent !== null) {
-      var progress = calculatePanelScrollProgress();
-      updatePanelAnimation(progress);
-    }
+    if (Math.abs(delta) > 1) scrollImpulseTime = 0; // restart impulse
     if (!rafId) rafId = requestAnimationFrame(tick);
   }, {passive: true});
 

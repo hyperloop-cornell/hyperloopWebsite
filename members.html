@@ -21,6 +21,7 @@
 <link rel="icon" href="/favicon.png?v=6" type="image/png"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube.com; worker-src 'self'; object-src 'none'"/>
 <link rel="stylesheet" href="res/tw.css?v=9"/>
+<link rel="stylesheet" href="res/ui.css?v=1"/>
 <style>
   @font-face{font-family:'Material Symbols Outlined';src:url('res/fonts/material-symbols-outlined.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Inter';src:url('res/fonts/inter/inter-variablefont_opsz,wght.subset.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -71,39 +72,145 @@
     color: var(--member-card-hover-title) !important;
   }
   @keyframes shimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
+  /* ---------- Hero: Meet the Team ---------- */
+  .roster-hero { --band: clamp(260px, 62vw, 440px); position: relative; overflow: hidden; background: #0c1324; border-bottom: 1px solid rgb(91 64 61); }
+  .roster-hero-media { position: absolute; top: 0; left: 0; right: 0; height: var(--band); }
+  .roster-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: .72; filter: saturate(.85); }
+  .roster-hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(12,19,36,.1) 0%, rgba(12,19,36,.35) 50%, #0c1324 100%); }
+  .roster-hero .grid-overlay { position: absolute; inset: 0; opacity: .25; pointer-events: none; }
+  .roster-hero-inner { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: calc(var(--band) - 72px) 24px 56px; }
+  .roster-hero-copy { max-width: 38rem; }
+  .roster-hero-caption { display: none; }
+
+  .roster-stats { display: flex; flex-wrap: wrap; row-gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; }
+  .roster-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .65rem; border-left: 2px solid #d22b2b; padding: .15rem 1.1rem .15rem .85rem; }
+  .roster-stat dd { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -.03em; color: #dce1fb; }
+  .roster-stat:first-child { border-left: 0; padding-left: 0; } /* the copy block's rule is its line */
+  .roster-stat dd span { color: #d22b2b; }
+  .roster-stat dt { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 10.5px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: rgb(228 190 185 / .85); }
+
+  @media (min-width: 640px) {
+    .roster-hero-inner { padding-left: 48px; padding-right: 48px; }
+    .roster-stat { padding: .2rem 2.75rem .2rem 2rem; }
+    .roster-stat:first-child { padding-left: 0; }
+    .roster-stat dd { font-size: 44px; }
+    .roster-stat dt { font-size: 12px; letter-spacing: .18em; }
+  }
+  @media (min-width: 1024px) {
+    .roster-hero-media { left: auto; width: 64%; height: auto; bottom: 0; }
+    .roster-hero-media img { object-position: 50% 22%; }
+    .roster-hero-media::after { background:
+      linear-gradient(90deg, #0c1324 0%, rgba(12,19,36,.92) 22%, rgba(12,19,36,.4) 46%, rgba(12,19,36,.15) 68%, rgba(12,19,36,.3) 100%),
+      linear-gradient(to top, rgba(12,19,36,.9) 0%, transparent 38%); }
+    .roster-hero-inner { min-height: 600px; display: flex; flex-direction: column; justify-content: center; padding-top: 112px; padding-bottom: 112px; }
+    .roster-hero-caption { display: block; position: absolute; right: 48px; bottom: 28px; z-index: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgb(228 190 185 / .5); }
+  }
+
+  /* ---------- Sticky section legend ---------- */
+  .roster-legend { position: sticky; top: var(--nav-h, 88px); z-index: 40; background: rgba(12,19,36,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgb(91 64 61 / .7); }
+  .roster-legend-inner { max-width: 1280px; margin: 0 auto; padding: 0 8px; display: flex; align-items: stretch; height: 56px; }
+  .roster-legend-key { display: none; }
+  .roster-legend-track { --fl: 0px; --fr: 0px; position: relative; flex: 1; min-width: 0; display: flex; align-items: stretch; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); }
+  .roster-legend-track::-webkit-scrollbar { display: none; }
+  .roster-legend-track.fade-l { --fl: 32px; }
+  .roster-legend-track.fade-r { --fr: 32px; }
+  .lg-item { position: relative; flex: none; display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: rgb(228 190 185 / .78); text-decoration: none; transition: color .2s ease; }
+  .lg-item::after { content: ""; position: absolute; left: .75rem; right: .75rem; bottom: 0; height: 2px; background: #d22b2b; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.65,0,.35,1); }
+  .lg-item:hover { color: #ffb4ac; }
+  .lg-item:focus-visible { outline: 2px solid #ffb4ac; outline-offset: -6px; }
+  .lg-item[aria-current] { color: #ffb4ac; }
+  .lg-item[aria-current]::after { transform: scaleX(1); }
+  .lg-count { font-size: 10px; letter-spacing: .08em; color: rgb(228 190 185 / .42); font-variant-numeric: tabular-nums; }
+  .lg-item[aria-current] .lg-count { color: rgb(255 180 172 / .6); }
+  .roster-legend.is-stuck { box-shadow: 0 14px 28px -12px rgba(0,0,0,.55); }
+  /* Back to top: folds out of the right edge once the legend is pinned */
+  .lg-top { flex: none; display: flex; align-items: center; justify-content: center; gap: .55rem; width: 0; padding: 0; margin: 0; overflow: hidden; border: 0; border-left: 1px solid rgb(91 64 61 / .8); background: none; color: rgb(228 190 185 / .78); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 11px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden;
+    transition: width .3s cubic-bezier(.65,0,.35,1), opacity .15s ease, visibility 0s linear .3s, color .2s ease; }
+  .lg-top svg { width: 16px; height: 16px; flex: none; }
+  .lg-top-label { display: none; }
+  .lg-top:hover { color: #ffb4ac; }
+  .lg-top:focus-visible { outline: 2px solid #ffb4ac; outline-offset: -6px; }
+  .roster-legend.is-stuck .lg-top { width: 52px; opacity: 1; visibility: visible;
+    transition: width .3s cubic-bezier(.65,0,.35,1), opacity .2s ease .1s, visibility 0s, color .2s ease; }
+  .lg-sub { color: rgb(220 225 251 / .62); padding: 0 .65rem; }
+  .lg-sub::after { left: .65rem; right: .65rem; }
+  .lg-sep { flex: none; width: 1px; margin: 18px .35rem; background: rgb(91 64 61 / .8); }
+  .roster-anchor { scroll-margin-top: calc(var(--nav-h, 88px) + var(--legend-h, 56px) + 28px); }
+  .roster-anchor:focus { outline: none; }
+  @media (min-width: 640px) {
+    .roster-legend-inner { padding: 0 34px; }
+  }
+  @media (min-width: 1024px) {
+    .roster-legend-key { display: flex; flex: none; align-items: center; gap: .65rem; padding: 0 1.1rem 0 .85rem; margin-right: .35rem; border-right: 1px solid rgb(91 64 61 / .8); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgb(228 190 185 / .55); }
+    .roster-legend-key::before { content: ""; width: 2px; height: 16px; background: #d22b2b; }
+    .lg-top-label { display: inline; }
+    .roster-legend.is-stuck .lg-top { width: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lg-item, .lg-item::after, .lg-top, .roster-legend.is-stuck .lg-top { transition: none; }
+  }
 </style>
 </head>
 <body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden">
 <div id="nav-placeholder"></div>
 
 <main>
-  <!-- Page Header -->
-  <section class="relative py-28 md:py-36 border-b border-outline-variant overflow-hidden">
-    <div class="grid-overlay absolute inset-0 opacity-30"></div>
-    <div class="absolute inset-0 z-0">
-      <img src="res/trainteam.avif" alt="Cornell Hyperloop team" class="w-full h-full object-cover opacity-30" loading="lazy" decoding="async"/>
-      <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40"></div>
+  <!-- Page Header: Meet the Team -->
+  <section class="roster-hero">
+    <div class="roster-hero-media">
+      <img src="res/2025springhyperloop.avif" alt="The Cornell Hyperloop team on the Upson Hall stairs" fetchpriority="high" decoding="async"/>
     </div>
-    <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin h-[275px] md:h-[269px]">
-      <div class="border-l-2 border-primary-container pl-8">
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="roster-hero-inner">
+      <!-- One red rule runs from the eyebrow down through the first stat -->
+      <div class="roster-hero-copy border-l-2 border-primary-container pl-8">
         <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase flex items-center gap-2 mb-4">
-          <span class="w-8 h-[1px] bg-primary block"></span>Personnel
+          <span class="w-8 h-[1px] bg-primary block"></span>Meet the Team
         </span>
-        <h1 class="font-headline-xl text-headline-xl text-on-surface uppercase tracking-tighter mb-4" style="font-size:clamp(1.75rem,10vw,4rem)">The Roster</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-          Engineers, designers, and strategists. The core unit driving Cornell Hyperloop's mechanical excellence and velocity-focused innovation.
+        <h1 id="roster-title" class="font-headline-xl text-headline-xl text-on-surface uppercase tracking-tighter mb-4" style="font-size:clamp(1.75rem,10vw,4rem);outline:none" tabindex="-1">Built by <span class="text-primary-container">Students</span></h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant" style="max-width:32rem">
+          Cornell Hyperloop is designed, built, and tested entirely by undergraduates working across engineering and business.
         </p>
+        <dl class="roster-stats">
+          <div class="roster-stat"><dt>Undergraduate</dt><dd>All</dd></div>
+          <div class="roster-stat"><dt>Members</dt><dd>45<span>+</span></dd></div>
+          <div class="roster-stat"><dt>Majors</dt><dd>8<span>+</span></dd></div>
+        </dl>
       </div>
     </div>
+    <span class="roster-hero-caption" aria-hidden="true">Team · Spring 2025</span>
   </section>
+
+  <!-- Section legend: sticks under the nav and tracks the section in view -->
+  <nav id="roster-legend" class="roster-legend" aria-label="Roster sections">
+    <div class="roster-legend-inner">
+      <span class="roster-legend-key" aria-hidden="true">Legend</span>
+      <div id="roster-legend-track" class="roster-legend-track">
+        <a class="lg-item" href="#leads">Leads<span class="lg-count" data-count="teamLeads" aria-hidden="true"></span></a>
+        <a class="lg-item" href="#subteam-leads">Subteam Leads<span class="lg-count" data-count="subteamLeads" aria-hidden="true"></span></a>
+        <span class="lg-sep" aria-hidden="true"></span>
+        <a class="lg-item" href="#roster">Roster<span class="lg-count" data-count="members" aria-hidden="true"></span></a>
+        <span id="lg-subteams" style="display:contents"></span>
+        <span class="lg-sep" aria-hidden="true"></span>
+        <a class="lg-item" href="#faculty">Faculty<span class="lg-count" data-count="faculty" aria-hidden="true"></span></a>
+      </div>
+      <button type="button" id="roster-legend-top" class="lg-top" aria-label="Back to top">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 14V3M4 7l4-4 4 4"/></svg>
+        <span class="lg-top-label" aria-hidden="true">Top</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Team Leads -->
   <section class="py-20 border-b border-outline-variant">
     <div class="max-w-container-max mx-auto px-margin">
-      <div class="flex items-center gap-4 mb-10">
+      <div id="leads" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
         <h2 class="font-headline-md text-headline-md text-primary uppercase tracking-tight whitespace-nowrap">Leads</h2>
         <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
-        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase whitespace-nowrap">LDR-01</span>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap" data-count="teamLeads" data-label="leads"></span>
       </div>
       <div id="team-leads" class="grid" style="grid-template-columns:repeat(auto-fit, 280px);justify-content:center;gap:0.5rem"></div>
     </div>
@@ -112,22 +219,22 @@
   <!-- Subteam Leads -->
   <section class="py-20 border-b border-outline-variant">
     <div class="max-w-container-max mx-auto px-margin">
-      <div class="flex items-center gap-4 mb-10">
+      <div id="subteam-leads" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
         <h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight whitespace-nowrap">Subteam Leads</h2>
         <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
-        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase whitespace-nowrap">LDR-02</span>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap" data-count="subteamLeads" data-label="leads"></span>
       </div>
-      <div id="subteam-leads" class="grid" style="grid-template-columns:repeat(auto-fit, 250px);justify-content:center;gap:0.5rem"></div>
+      <div id="subteam-leads-grid" class="grid" style="grid-template-columns:repeat(auto-fit, 250px);justify-content:center;gap:0.5rem"></div>
     </div>
   </section>
 
   <!-- Members by Subteam -->
   <section class="py-20">
     <div class="max-w-container-max mx-auto px-margin">
-      <div class="flex items-center gap-4 mb-10">
+      <div id="roster" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
         <h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight whitespace-nowrap">Active Roster</h2>
         <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
-        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase whitespace-nowrap">RST-03</span>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap" data-count="members" data-label="members"></span>
       </div>
       <div id="members-by-subteam" class="space-y-16"></div>
     </div>
@@ -136,12 +243,12 @@
   <!-- Faculty Advisors -->
   <section class="py-20 border-b border-outline-variant">
     <div class="max-w-container-max mx-auto px-margin">
-      <div class="flex items-center gap-4 mb-10">
+      <div id="faculty" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
         <h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight whitespace-nowrap">Faculty Advisors</h2>
         <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
-        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase whitespace-nowrap">FAC-00</span>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap" data-count="faculty" data-label="advisors"></span>
       </div>
-      <div id="faculty" class="grid" style="grid-template-columns:repeat(auto-fit, 260px);justify-content:center;gap:0.5rem"></div>
+      <div id="faculty-grid" class="grid" style="grid-template-columns:repeat(auto-fit, 260px);justify-content:center;gap:0.5rem"></div>
     </div>
   </section>
 </main>
@@ -274,11 +381,124 @@ function facultyCard(person) {
   `, `height:${FACULTY_CARD_HEIGHT}px;width:100%;max-width:260px;margin-inline:auto;${cardStyles("rgba(183, 200, 225, 0.5)", "#b7c8e1")}`);
 }
 
+const pad2 = n => String(n).padStart(2, "0");
+const subteamAnchorId = name => "team-" + String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Sticky legend: jumps to a section and highlights the one in view.
+const rosterLegend = (() => {
+  const legend = document.getElementById("roster-legend");
+  const track = document.getElementById("roster-legend-track");
+  const topButton = document.getElementById("roster-legend-top");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let items = [];
+  let active = null;
+  let lockedUntil = 0;
+
+  const navHeight = () => {
+    const bar = document.querySelector("#site-header .hl-nav-bar");
+    return bar ? bar.offsetHeight : 0;
+  };
+
+  function syncOffsets() {
+    document.documentElement.style.setProperty("--nav-h", navHeight() + "px");
+    document.documentElement.style.setProperty("--legend-h", legend.offsetHeight + "px");
+  }
+
+  function updateFade() {
+    const max = track.scrollWidth - track.clientWidth;
+    track.classList.toggle("fade-l", track.scrollLeft > 2);
+    track.classList.toggle("fade-r", track.scrollLeft < max - 2);
+  }
+
+  function setActive(item) {
+    if (item === active) return;
+    if (active) active.link.removeAttribute("aria-current");
+    active = item;
+    if (!item) return;
+    item.link.setAttribute("aria-current", "location");
+    // Keep the highlighted entry visible when the strip scrolls sideways (narrow screens).
+    const left = item.link.offsetLeft;
+    const right = left + item.link.offsetWidth;
+    if (left < track.scrollLeft + 24 || right > track.scrollLeft + track.clientWidth - 24) {
+      track.scrollTo({ left: left - 32, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    }
+  }
+
+  function spy() {
+    // "Pinned" once the legend has scrolled up to the nav; reveals the back-to-top button.
+    const pinned = window.scrollY > 0 && legend.getBoundingClientRect().top <= navHeight() + 1;
+    if (pinned !== legend.classList.contains("is-stuck")) legend.classList.toggle("is-stuck", pinned);
+    if (performance.now() < lockedUntil) return;
+    const line = navHeight() + legend.offsetHeight + 48;
+    let current = null;
+    for (const item of items) {
+      if (item.target.getBoundingClientRect().top <= line) current = item;
+      else break;
+    }
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom && items.length) current = items[items.length - 1];
+    setActive(current);
+  }
+
+  function collect() {
+    items = [...track.querySelectorAll("a.lg-item")]
+      .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+      .filter(item => item.target);
+    updateFade();
+    spy();
+  }
+
+  function jumpTo(target) {
+    target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    target.focus({ preventScroll: true });
+  }
+
+  track.addEventListener("click", event => {
+    const link = event.target.closest("a.lg-item");
+    const item = link && items.find(i => i.link === link);
+    if (!item) return;
+    event.preventDefault();
+    // Highlight the destination right away; skip the entries the smooth scroll passes over.
+    setActive(item);
+    lockedUntil = performance.now() + 1200;
+    window.addEventListener("scrollend", () => { lockedUntil = 0; spy(); }, { once: true });
+    jumpTo(item.target);
+    history.replaceState(null, "", link.hash);
+  });
+
+  topButton.addEventListener("click", () => {
+    setActive(null);
+    lockedUntil = performance.now() + 1200;
+    window.addEventListener("scrollend", () => { lockedUntil = 0; spy(); }, { once: true });
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    // The button hides at the top, so hand focus to the page title.
+    document.getElementById("roster-title")?.focus({ preventScroll: true });
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+  // The strip narrows/widens as the button folds in and out.
+  topButton.addEventListener("transitionend", e => { if (e.propertyName === "width") updateFade(); });
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; spy(); });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => { syncOffsets(); updateFade(); onScroll(); }, { passive: true });
+  track.addEventListener("scroll", updateFade, { passive: true });
+  // The nav is rendered by shared.js on DOMContentLoaded (its listener is registered first).
+  document.addEventListener("DOMContentLoaded", () => { syncOffsets(); collect(); });
+  window.addEventListener("load", () => { syncOffsets(); updateFade(); });
+
+  return { collect, jumpTo, syncOffsets };
+})();
+
 fetch("res/members.json")
   .then(r => r.json())
   .then(data => {
     // Faculty
-    document.getElementById("faculty").innerHTML =
+    document.getElementById("faculty-grid").innerHTML =
       data.faculty.map(facultyCard).join("");
 
     // Team leads
@@ -286,7 +506,7 @@ fetch("res/members.json")
       data.teamLeads.map(leadCard).join("");
 
     // Subteam leads
-    document.getElementById("subteam-leads").innerHTML =
+    document.getElementById("subteam-leads-grid").innerHTML =
       data.subteamLeads.map(subteamLeadCard).join("");
 
     // Group members by subteam
@@ -296,34 +516,54 @@ fetch("res/members.json")
       grouped[m.subteam].push(m);
     });
 
+    // Counts in the legend ("03") and on the section headings ("03 leads")
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const list = data[el.dataset.count];
+      if (!Array.isArray(list)) return;
+      el.textContent = el.dataset.label ? `${pad2(list.length)} ${el.dataset.label}` : pad2(list.length);
+    });
+
+    // One legend entry per subteam, with its member count
+    document.getElementById("lg-subteams").innerHTML = Object.entries(grouped).map(([subteam, members]) =>
+      `<a class="lg-item lg-sub" href="#${subteamAnchorId(subteam)}">${subteam}<span class="lg-count" aria-hidden="true">${pad2(members.length)}</span></a>`
+    ).join("");
+
+    // Skeleton and real cards share the same grid and card height, so rendering a group never shifts the page.
+    const groupHeader = (subteam, count) => `
+      <div class="flex items-center gap-4 mb-6">
+        <span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.15em]">${subteam}</span>
+        <div class="h-px bg-outline-variant flex-grow opacity-40"></div>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40">${pad2(count)} members</span>
+      </div>`;
+    const GROUP_GRID = `class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" style="gap:0.35rem"`;
+
     const container = document.getElementById("members-by-subteam");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         observer.unobserve(entry.target);
         const { subteam, members } = entry.target._data;
-        entry.target.innerHTML = `
-          <div class="flex items-center gap-4 mb-6">
-            <span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.15em]">${subteam}</span>
-            <div class="h-px bg-outline-variant flex-grow opacity-40"></div>
-            <span class="font-mono text-xs text-on-surface-variant opacity-40">${String(members.length).padStart(2,"0")} members</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" style="gap:0.35rem">
-            ${members.map(memberCard).join("")}
-          </div>`;
+        entry.target.innerHTML = `${groupHeader(subteam, members.length)}<div ${GROUP_GRID}>${members.map(memberCard).join("")}</div>`;
       });
     }, { rootMargin: "200px" });
 
     Object.entries(grouped).forEach(([subteam, members]) => {
       const section = document.createElement("div");
-      const cardHeight = MEMBER_CARD_HEIGHT;
-      const rows = Math.ceil(members.length / 5);
-      section.style.minHeight = (rows * cardHeight + 112) + "px";
-      section.innerHTML = `<div class="flex items-center gap-4 mb-6"><span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.15em]">${subteam}</span><div class="h-px bg-outline-variant flex-grow opacity-40"></div></div><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" style="gap:0.35rem">${members.map(() => `<div class="img-skeleton" style="height:${MEMBER_CARD_HEIGHT}px"></div>`).join("")}</div>`;
+      section.id = subteamAnchorId(subteam);
+      section.className = "roster-anchor";
+      section.tabIndex = -1;
+      section.innerHTML = `${groupHeader(subteam, members.length)}<div ${GROUP_GRID}>${members.map(() => `<div class="img-skeleton" style="height:${MEMBER_CARD_HEIGHT}px"></div>`).join("")}</div>`;
       section._data = { subteam, members };
       observer.observe(section);
       container.appendChild(section);
     });
+
+    rosterLegend.collect();
+    // Deep link to a subteam (e.g. members.html#team-ecc): those anchors only exist after this render.
+    const hashTarget = location.hash && document.getElementById(location.hash.slice(1));
+    if (hashTarget && hashTarget.classList.contains("roster-anchor")) {
+      requestAnimationFrame(() => hashTarget.scrollIntoView({ block: "start" }));
+    }
 
     const touchMedia = window.matchMedia("(hover: none) and (pointer: coarse)");
     const activeClass = "member-card-touch-active";

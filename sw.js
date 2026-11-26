@@ -1,4 +1,4 @@
-const CACHE = "hyperloop-v12";
+const CACHE = "hyperloop-v13";
 
 const PAGES = [
   "./", "./index.html", "./subteams.html", "./members.html",
@@ -36,7 +36,7 @@ self.addEventListener("fetch", e => {
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
   const isVideoAsset = url.pathname.endsWith(".mp4") || url.pathname.endsWith(".webm") || url.pathname.endsWith(".mov");
-  const networkFirstAsset = url.pathname.endsWith("/shared.js") || url.pathname.endsWith("/res/tw.css");
+  const networkFirstAsset = url.pathname.endsWith("/shared.js") || url.pathname.endsWith("/res/tw.css") || url.pathname.endsWith("/res/ui.css");
 
   if (isVideoAsset || e.request.headers.has("range")) {
     e.respondWith(fetch(e.request));

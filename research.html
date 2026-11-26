@@ -21,6 +21,7 @@
 <link rel="icon" href="/favicon.png?v=6" type="image/png"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube.com; worker-src 'self'; object-src 'none'"/>
 <link rel="stylesheet" href="res/tw.css?v=9"/>
+<link rel="stylesheet" href="res/ui.css?v=1"/>
 <script>document.documentElement.classList.add('js');</script>
 <style>
   @font-face{font-family:'Material Symbols Outlined';src:url('res/fonts/material-symbols-outlined.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -232,11 +233,8 @@
           Three papers written by our team during the 2025–26 cycle: the engineering behind this year's pod, the control theory of keeping it levitated at speed, and the case for hyperloop on a real European corridor. Plus every newsletter and announcement from the team.
         </p>
         <div class="flex flex-wrap gap-4">
-          <a href="#papers" class="bg-primary-container text-on-primary-container px-6 py-3 md:px-8 md:py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-200 border border-primary-container hover:border-primary">Browse Index</a>
-          <a href="#engineering-design" class="bg-transparent text-primary px-6 py-3 md:px-8 md:py-4 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:border-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-2">
-            Read the Papers
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </a>
+          <a href="#papers" class="btn btn-primary"><span class="btn-label">Browse Index</span><span class="btn-cell"><svg class="rot-90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+          <a href="#engineering-design" class="btn btn-glass">Read the Papers</a>
         </div>
       </div>
 
@@ -272,7 +270,6 @@
           <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-4">Papers &amp; News</h2>
           <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Our research papers alongside every newsletter, flyer, and announcement, by academic year. Papers open their full write-up below; everything else opens full size.</p>
         </div>
-        <span class="hidden md:block font-label-caps text-[10px] text-outline-variant tracking-widest">IDX-24-26</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 mb-14 reveal" role="group" aria-label="Filter the index">
@@ -287,7 +284,6 @@
         <div class="flex items-center gap-4 mb-7">
           <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">2025–26</span>
           <span class="flex-1 h-px bg-gradient-to-r from-primary-container/40 to-transparent"></span>
-          <span class="font-label-caps text-[10px] text-outline-variant tracking-widest">AY-25-26</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-5 gap-y-10">
           <a href="#engineering-design" class="news-card is-paper" data-type="paper">
@@ -336,7 +332,6 @@
         <div class="flex items-center gap-4 mb-7">
           <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">2024–25</span>
           <span class="flex-1 h-px bg-gradient-to-r from-primary-container/40 to-transparent"></span>
-          <span class="font-label-caps text-[10px] text-outline-variant tracking-widest">AY-24-25</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-5 gap-y-10">
           <button type="button" class="news-card" data-type="newsletter" data-full="res/articles/winter 2025 page-0.jpg" data-tag="Newsletter · Winter 2025" data-title="Winter 2025 Newsletter — Page 1" data-desc="The Winter 2025 edition of our team newsletter. Page 1 covers team highlights, semester milestones, and a look at what Cornell Hyperloop accomplished heading into the new year.">
@@ -389,7 +384,6 @@
         <div class="pb-2 md:pb-4 min-w-0">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
             <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Engineering Design</span>
-            <span class="font-label-caps text-[10px] text-outline-variant tracking-widest">CH-EDD-26</span>
           </div>
           <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Engineering Design Document</h2>
         </div>
@@ -439,14 +433,8 @@
             </dl>
           </div>
           <div class="flex flex-wrap gap-3 mt-8">
-            <a href="res/research_papers/engineering-design-document.pdf" target="_blank" rel="noopener" class="btn-icon bg-primary-container text-on-primary-container px-5 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-200 flex items-center gap-2">
-              Read Paper
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-            <a href="res/research_papers/engineering-design-document.pdf" download="Cornell Hyperloop - Engineering Design Document.pdf" class="btn-icon text-primary px-5 py-3 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:border-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-              Download
-            </a>
+            <a href="res/research_papers/engineering-design-document.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+            <a href="res/research_papers/engineering-design-document.pdf" download="Cornell Hyperloop - Engineering Design Document.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
             <button type="button" class="cite-btn btn-icon text-on-surface-variant px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-colors duration-200 flex items-center gap-2" data-cite='Cornell Hyperloop. "Engineering Design Document." Cornell University, Ithaca, NY, May 31, 2026.'>
               <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
               <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
@@ -459,7 +447,7 @@
       <div class="mt-16 md:mt-20 reveal">
         <figure class="group relative border border-outline-variant bg-[#e9ebf0] overflow-hidden">
           <span class="absolute top-3 left-3 z-10 font-label-caps text-[10px] tracking-[0.2em] uppercase text-[#0c1324]/70">Fig. 01 — 2025–26 Pod Assembly</span>
-          <span class="hidden sm:block absolute top-3 right-3 z-10 font-label-caps text-[10px] tracking-widest text-[#0c1324]/50 group-hover:text-primary-container transition-colors">CAD-02</span>
+          <span class="hidden sm:block absolute top-3 right-3 z-10 font-label-caps text-[10px] tracking-widest text-[#0c1324]/50 group-hover:text-primary-container transition-colors">6.1 ft × 16 in</span>
           <img src="res/research/pod-cad-2026.avif" alt="CAD assembly of the 2025–26 pod: a two-layer modular aluminum chassis carrying power electronics, motor drivers, and brake actuators above an I-beam track" width="1163" height="603" class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700" loading="lazy" decoding="async"/>
           <div class="absolute inset-0 bg-surface/25 group-hover:bg-transparent transition-colors duration-300 pointer-events-none"></div>
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-container group-hover:w-full transition-all duration-500"></div>
@@ -544,7 +532,6 @@
         <div class="pb-2 md:pb-4 min-w-0">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
             <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Technical Aspects · Controls</span>
-            <span class="font-label-caps text-[10px] text-outline-variant tracking-widest">CH-TA-26</span>
           </div>
           <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Dynamics-Aware Control of Electromagnetic Levitation</h2>
           <p class="font-body-md text-on-surface-variant mt-2 text-sm md:text-base">for Hyperloop Pods Under Motion, Track Irregularity, and Transient Loading</p>
@@ -600,14 +587,8 @@
             </dl>
           </div>
           <div class="flex flex-wrap gap-3 mt-8">
-            <a href="res/research_papers/technical-aspects.pdf" target="_blank" rel="noopener" class="btn-icon bg-primary-container text-on-primary-container px-5 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-200 flex items-center gap-2">
-              Read Paper
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-            <a href="res/research_papers/technical-aspects.pdf" download="Cornell Hyperloop - Technical Aspects.pdf" class="btn-icon text-primary px-5 py-3 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:border-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-              Download
-            </a>
+            <a href="res/research_papers/technical-aspects.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+            <a href="res/research_papers/technical-aspects.pdf" download="Cornell Hyperloop - Technical Aspects.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
             <button type="button" class="cite-btn btn-icon text-on-surface-variant px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-colors duration-200 flex items-center gap-2" data-cite='Cornell Hyperloop. "Dynamics-Aware Control of Electromagnetic Levitation for Hyperloop Pods Under Motion, Track Irregularity, and Transient Loading." Cornell University, Ithaca, NY, June 15, 2026.'>
               <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
               <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
@@ -630,19 +611,19 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
           <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">CTL-01</span>
+            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">Baseline</span>
             <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">PID + Feedforward</h3>
             <p class="text-sm text-on-surface-variant leading-relaxed">A static feedforward current from the nominal force balance, corrected by local gap feedback at each module. Simple to validate and adequate near the operating point.</p>
             <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
           </div>
           <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">CTL-02</span>
+            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">Coupled</span>
             <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">Coordinated Body Feedback</h3>
             <p class="text-sm text-on-surface-variant leading-relaxed">State feedback on heave and pitch together, so front and rear modules act as one body. Gains can be scheduled across speed, acceleration, and payload.</p>
             <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
           </div>
           <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">CTL-03</span>
+            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">Advanced</span>
             <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">Constrained Nonlinear</h3>
             <p class="text-sm text-on-surface-variant leading-relaxed">Regulates the instantaneous gaps, allocates feasible module forces, and adds a soft clearance barrier near the hard gap. It earns its complexity once actuator limits become active.</p>
             <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
@@ -661,7 +642,6 @@
         <div class="pb-2 md:pb-4 min-w-0">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
             <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Socio-Economic Aspects</span>
-            <span class="font-label-caps text-[10px] text-outline-variant tracking-widest">CH-SE-26</span>
           </div>
           <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Hyperloop on the Amsterdam–Berlin Corridor</h2>
         </div>
@@ -711,14 +691,8 @@
             </dl>
           </div>
           <div class="flex flex-wrap gap-3 mt-8">
-            <a href="res/research_papers/socio-economic-aspects.pdf" target="_blank" rel="noopener" class="btn-icon bg-primary-container text-on-primary-container px-5 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-200 flex items-center gap-2">
-              Read Paper
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-            <a href="res/research_papers/socio-economic-aspects.pdf" download="Cornell Hyperloop - Socio-Economic Aspects.pdf" class="btn-icon text-primary px-5 py-3 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:border-primary hover:bg-surface-container transition-all duration-200 flex items-center gap-2">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-              Download
-            </a>
+            <a href="res/research_papers/socio-economic-aspects.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+            <a href="res/research_papers/socio-economic-aspects.pdf" download="Cornell Hyperloop - Socio-Economic Aspects.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
             <button type="button" class="cite-btn btn-icon text-on-surface-variant px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-colors duration-200 flex items-center gap-2" data-cite='Cornell Hyperloop. "Socio-Economic Aspects." Cornell University, Ithaca, NY, 2026.'>
               <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
               <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
@@ -849,8 +823,8 @@
         <h3 class="font-headline-md text-headline-md text-on-surface uppercase">Want to write next year's papers?</h3>
       </div>
       <div class="flex flex-wrap gap-4">
-        <a href="apply.html" class="bg-primary-container text-on-primary-container px-6 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-200">Apply Now</a>
-        <a href="sponsors.html" class="text-primary px-6 py-3 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:border-primary hover:bg-surface-container-high transition-all duration-200">Support Our Research</a>
+        <a href="apply.html" class="btn btn-primary"><span class="btn-label">Apply Now</span><span class="btn-cell"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+        <a href="sponsors.html" class="btn btn-glass">Support Our Research</a>
       </div>
     </div>
   </section>

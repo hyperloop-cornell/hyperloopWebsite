@@ -19,42 +19,52 @@ function currentPage() {
   return location.pathname.split("/").pop() || "index.html";
 }
 
+const ARROW_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
+
 function renderNav() {
   const links = NAV_LINKS.map(({ href, label }) => {
-    const active = currentPage() === href;
-    const base = "font-headline-md text-base xl:text-[20px] font-bold uppercase tracking-tighter transition-all duration-200 hover:bg-surface-container-high px-2 py-1";
-    const cls = active
-      ? `${base} text-primary border-b-2 border-primary pb-1`
-      : `${base} text-on-surface-variant hover:text-primary`;
-    return `<a class="${cls}" href="${ROOT}${href}">${label}</a>`;
+    const current = currentPage() === href ? ' aria-current="page"' : "";
+    return `<a class="hl-nav-link" href="${ROOT}${href}"${current}>${label}</a>`;
   }).join("");
 
   const mobileLinks = NAV_LINKS.map(({ href, label }) => {
-    const active = currentPage() === href;
-    const cls = active
-      ? "block px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest text-primary border-l-2 border-primary bg-surface-container"
-      : "block px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors";
-    return `<a class="${cls}" href="${ROOT}${href}">${label}</a>`;
+    const current = currentPage() === href ? ' aria-current="page"' : "";
+    return `<a class="hl-mobile-link" href="${ROOT}${href}"${current}>${label}</a>`;
   }).join("");
 
   return `
-<header id="site-header" class="sticky top-0 z-50 border-b border-transparent bg-transparent text-primary backdrop-blur-none transition-[background-color,border-color,backdrop-filter] duration-300 ease-out">
-  <div class="flex justify-between items-center w-full px-margin py-4 max-w-container-max mx-auto">
-    <a class="flex items-center gap-3 font-headline-md text-primary font-black tracking-widest uppercase min-w-0" href="${ROOT}index.html">
-      <img src="${ROOT}res/logonobg.avif" alt="Hyperloop logo" class="h-8 w-auto flex-shrink-0"/>
-      <span class="hidden sm:inline lg:hidden xl:inline">CORNELL HYPERLOOP</span><span class="sm:hidden">HYPERLOOP</span>
+<header id="site-header" class="hl-nav">
+  <div class="hl-nav-bar">
+    <a class="hl-brand" href="${ROOT}index.html" aria-label="Cornell Hyperloop home">
+      <img src="${ROOT}res/logonobg.avif" alt=""/>
+      <span class="hl-brand-rule" aria-hidden="true"></span>
+      <span class="hl-brand-words" aria-hidden="true"><span class="hl-brand-top">Cornell</span><span class="hl-brand-main">Hyperloop</span></span>
     </a>
-    <nav class="hidden lg:flex gap-2 xl:gap-4 items-center">${links}</nav>
-    <a href="${ROOT}apply.html" class="hidden lg:block flex-shrink-0 bg-primary-container text-on-primary-container px-6 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary transition-colors duration-200">JOIN TEAM</a>
-    <button id="mobile-menu-btn" class="lg:hidden text-primary p-2 flex-shrink-0" aria-label="Toggle menu" aria-expanded="false"><span class="material-symbols-outlined text-[28px]">menu</span></button>
+    <div class="hl-nav-right">
+      <nav class="hl-nav-links" aria-label="Main">${links}</nav>
+      <a href="${ROOT}apply.html" class="btn btn-primary btn-sm"><span class="btn-label">Join Team</span></a>
+    </div>
+    <div class="hl-menu-wrap">
+      <span class="hl-menu-rule" aria-hidden="true"></span>
+      <button id="mobile-menu-btn" type="button" class="hl-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    </div>
   </div>
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-transparent bg-surface">
-    <nav class="flex flex-col py-2">${mobileLinks}</nav>
-    <div class="px-4 py-3 border-t border-outline-variant">
-      <a href="${ROOT}apply.html" class="block w-full text-center bg-primary-container text-on-primary-container px-6 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary transition-colors duration-200">JOIN TEAM</a>
+  <div id="mobile-menu" class="hl-mobile-menu" hidden>
+    <nav class="hl-mobile-links" aria-label="Main">${mobileLinks}</nav>
+    <div class="hl-mobile-cta">
+      <a href="${ROOT}apply.html" class="btn btn-primary btn-sm btn-block"><span class="btn-label">Join Team</span></a>
     </div>
   </div>
 </header>`;
+}
+
+// Fill each <span class="link-arrow"> with the one-stroke arrow (line, ripple, barb).
+const WAVE_PATH = "M0 10" + Array.from({ length: 22 }, (_, i) => ` Q${i * 6 + 3} ${i % 2 ? 15 : 5} ${i * 6 + 6} 10`).join("");
+function decorateLinkArrows(root = document) {
+  root.querySelectorAll(".link-arrow:empty").forEach(el => {
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<span class="la-track"><span class="la-flat"></span><span class="la-ends"></span><span class="la-wave"><svg width="144" height="16" viewBox="0 0 144 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${WAVE_PATH}"/></svg></span></span><svg class="la-barb" width="1" height="16" viewBox="0 0 1 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M0 10L-6 4"/></svg>`;
+  });
 }
 
 function renderFooter() {
@@ -113,57 +123,86 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+  decorateLinkArrows();
+
+  // The gap in the nav's red bottom edge sits under the current page's link.
+  // Page changes are full loads (or bfcache restores), so each page records its gap in
+  // sessionStorage and the next page's gap slides from there to its own tab.
+  // It is recorded whenever the gap is placed, not at pagehide: on back/forward the restored
+  // page can show before the page being left has run its pagehide.
+  const GAP_KEY = "hl-nav-gap";
   const header = document.getElementById("site-header");
-  const mobileMenu = document.getElementById("mobile-menu");
-  const navScrollThreshold = 12;
-  const screenWidth = window.innerWidth || document.documentElement.clientWidth;
-  const desktopNavMin = 1024;
-  let navChromeState = null;
+  const activeLink = header?.querySelector('.hl-nav-link[aria-current="page"]');
+  const recordGap = (x, half) => {
+    try {
+      if (x >= 0) sessionStorage.setItem(GAP_KEY, JSON.stringify({ x, half, w: window.innerWidth }));
+      else sessionStorage.removeItem(GAP_KEY);
+    } catch {}
+  };
+  if (header && !activeLink) { // e.g. subteam detail pages: nothing for the next page to slide from
+    recordGap(-1);
+    window.addEventListener("pageshow", e => { if (e.persisted) recordGap(-1); });
+  }
+  if (header && activeLink) {
+    const setGap = (x, half) => {
+      header.style.setProperty("--gap-x", x + "px");
+      header.style.setProperty("--gap-half", half + "px");
+    };
+    const placeGap = () => {
+      const link = activeLink.getBoundingClientRect();
+      // The gap spans the label text. Letter-spacing leaves trailing space after the last letter; drop it.
+      const trailing = parseFloat(getComputedStyle(activeLink).letterSpacing) || 0;
+      const textWidth = Math.max(0, link.width - trailing);
+      // Hidden links (mobile layout) have no width: park the gap off-screen.
+      const x = link.width ? link.left + textWidth / 2 - header.getBoundingClientRect().left : -9999;
+      const half = Math.max(0, textWidth - 20) / 2;
+      setGap(x, half);
+      recordGap(x, half);
+    };
 
-  function updateNavChrome() {
-    if (!header) return;
-    if (screenWidth < desktopNavMin) {
-      header.classList.toggle("bg-transparent", false);
-      header.classList.toggle("bg-surface/95", true);
-      header.classList.toggle("border-transparent", false);
-      header.classList.toggle("border-outline-variant", true);
-      header.classList.toggle("backdrop-blur-none", false);
-      header.classList.toggle("backdrop-blur-md", true);
-      return;
-    }
-
-    const scrolled = window.scrollY > navScrollThreshold;
-    if (navChromeState === scrolled) return;
-    navChromeState = scrolled;
-
-    header.classList.toggle("bg-transparent", !scrolled);
-    header.classList.toggle("bg-surface/95", scrolled);
-    header.classList.toggle("border-transparent", !scrolled);
-    header.classList.toggle("border-outline-variant", scrolled);
-    header.classList.toggle("backdrop-blur-none", !scrolled);
-    header.classList.toggle("backdrop-blur-md", scrolled);
-
-    if (mobileMenu) {
-      mobileMenu.classList.toggle("border-transparent", !scrolled);
-      mobileMenu.classList.toggle("border-outline-variant", scrolled);
-    }
+    // Start where the previous page's gap was (same window width only), with no transition,
+    // then let the transition carry it to this page's tab.
+    // Until the slide starts, re-measures are ignored. With fonts and images cached, fonts.ready
+    // and load can fire before the first frame; placing the gap then, while transitions are
+    // off, would jump it to the end and skip the slide.
+    let sliding = false;
+    const slideIn = () => {
+      let prev = null;
+      try { prev = JSON.parse(sessionStorage.getItem(GAP_KEY)); } catch {}
+      sliding = false;
+      header.classList.add("hl-nav-static");
+      if (prev && prev.w === window.innerWidth && prev.x >= 0 && activeLink.offsetWidth) setGap(prev.x, prev.half);
+      else placeGap();
+      getComputedStyle(header).getPropertyValue("--gap-x"); // commit the start value
+      requestAnimationFrame(() => {
+        header.classList.remove("hl-nav-static");
+        sliding = true;
+        placeGap();
+      });
+    };
+    const remeasure = () => { if (sliding) placeGap(); };
+    slideIn();
+    // Back/forward restores the page from the bfcache without re-running this script: slide again.
+    window.addEventListener("pageshow", e => { if (e.persisted) slideIn(); });
+    // Re-measure whenever the header, the link row or the active link changes size
+    // (window resize, or Space Grotesk swapping in after the first measurement).
+    const ro = new ResizeObserver(remeasure);
+    [header, activeLink.parentElement, activeLink].forEach(el => ro.observe(el));
+    document.fonts?.ready.then(remeasure);
+    window.addEventListener("load", remeasure);
   }
 
   const btn = document.getElementById("mobile-menu-btn");
   const menu = document.getElementById("mobile-menu");
   if (btn && menu) {
-    btn.addEventListener("click", () => {
-      const open = !menu.classList.contains("hidden");
-      menu.classList.toggle("hidden", open);
-      btn.setAttribute("aria-expanded", String(!open));
-      btn.querySelector(".material-symbols-outlined").textContent = open ? "menu" : "-"
-    });
+    const setOpen = open => {
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    btn.addEventListener("click", () => setOpen(menu.hidden));
+    window.addEventListener("resize", () => { if (window.innerWidth >= 1280 && !menu.hidden) setOpen(false); }, { passive: true });
   }
-
-  window.addEventListener("scroll", updateNavChrome, { passive: true });
-  window.addEventListener("resize", updateNavChrome, { passive: true });
-  window.addEventListener("pageshow", updateNavChrome);
-  updateNavChrome();
 
   const prefetched = new Set();
   if (!navPlaceholder) return;
