@@ -361,6 +361,11 @@
   .hl-nav-right { display: flex; }
   .hl-menu-wrap, .hl-mobile-menu { display: none !important; }
 }
+
+/* Room for the fixed header (bar + 1px border) before shared.js measures it and sets the same value
+   inline. Without it the whole page drops by the header's height after first paint (layout shift). */
+#nav-placeholder + main { padding-top: 65px; }
+@media (min-width: 1280px) { #nav-placeholder + main { padding-top: 89px; } }
 /* Six links + CTA are tight between 1280 and 1440 */
 @media (min-width: 1280px) and (max-width: 1439.98px) {
   .hl-nav-bar { gap: 24px; }

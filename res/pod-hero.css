@@ -1,0 +1,304 @@
+/* Cornell Hyperloop landing hero ("Pod Hero").
+   The pod draws itself as a red blueprint, a scan line turns it into an x-ray render, four callouts
+   name the VFD, LIM, battery and braking hardware, then the aeroshell drops into place.
+
+   Hand-written (not Tailwind) like ui.css, and coloured from the ui.css tokens. Everything is .ph-*.
+   The reveal is a pure-CSS timeline that runs while .ph-stage has .is-playing (set in the markup, so
+   it still plays once without JS). Base styles are the FINAL frame, so with reduced motion only the
+   assembled pod shows. res/pod-hero.js holds the timeline until the pod is on screen and its renders
+   have decoded, pauses it off screen, replays it on click and adds the pointer tilt.
+
+   Renders: res/pod-hero/. Every layer (x-ray, aeroshell, outline paths) shares one 2654x677 box and is
+   stacked with inset: 0. Never crop or resize one layer on its own. */
+
+.ph {
+  --ph-accent: var(--hl-red);          /* outline, scan, dots, TRANSPORTATION */
+  --ph-ink: var(--hl-lavender);        /* headline, callout names */
+  --ph-body: var(--hl-rose);           /* lede */
+  --ph-warm: var(--hl-salmon);         /* eyebrow, callout index */
+  --ph-ink-2: #A2A7C4;                 /* callout sub-lines */
+  --ph-ink-3: #9196B3;                 /* status readout */
+  --ph-line: rgb(222 225 249 / .45);   /* callout leaders */
+  --ph-hdr: 64px;                      /* fixed site header: ui.css .hl-nav-bar height */
+  --ph-pad: 24px;                      /* side padding */
+
+  /* Geometry of the renders (re-render => update these) */
+  --ph-ar: 2654 / 677;
+  --ph-track-y: 86.64%;                /* track underside at the stage centre */
+  --ph-angle: -3.32deg;                /* screen slope of the track */
+
+  /* Timeline speed: 1 = design speed, .8 = 20% faster. Every delay and duration scales. */
+  --ph-speed: 1;
+
+  position: relative;
+  overflow: hidden;
+  color: var(--ph-ink);
+}
+@media (min-width: 768px) { .ph { --ph-pad: 48px; } }
+@media (min-width: 1280px) { .ph { --ph-hdr: 88px; --ph-pad: 64px; } }
+
+/* The slant divider (index.html .slant-bottom) starts, at its right edge, where .ph-inner ends (the
+   bottom of the first view when the content fits), so it never cuts into the pod, labels or readout. */
+.ph.slant-bottom { padding-bottom: var(--slant); }
+
+/* Decorative rings, centred on the hero's top-left corner. index.html spins them on load and scroll. */
+.ph-ring { position: absolute; left: -330px; top: -330px; z-index: 10; width: 620px; height: 620px; opacity: .85; pointer-events: none; }
+.ph-ring .ring-spin { transform-origin: 310px 310px; }
+
+/* ---------- Layout: one grid for text and pod ----------
+   Headline top-left, lede + buttons top-right on the headline's baseline, pod full width underneath:
+   its tail lines up with the headline's left edge and its nose with the buttons' right edge. */
+.ph-inner {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 1440px;
+  min-height: calc(100vh - var(--ph-hdr));
+  min-height: calc(100svh - var(--ph-hdr));
+  margin: 0 auto;
+  padding: 40px var(--ph-pad) 24px;
+}
+.ph-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 56px; }
+.ph-head { flex: 1 1 520px; min-width: 0; }
+.ph-side { flex: 0 1 440px; min-width: 0; padding-bottom: 6px; }
+
+.ph-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 28px;
+  font: 600 15px/1 'Space Grotesk', sans-serif;
+  letter-spacing: .62em;
+  text-transform: uppercase;
+  color: var(--ph-warm);
+}
+.ph-eyebrow::before { content: ""; flex: none; width: 56px; height: 1px; background: var(--ph-body); }
+/* Inter's display optical size (the font's opsz axis tops out at 32) at 800 stands in for the
+   design's Inter Tight, which the site doesn't self-host. */
+.ph-title {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-weight: 800;
+  font-size: clamp(38px, 5.5vw, 96px);
+  line-height: .96;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+.ph-title > span { display: block; }
+.ph-title-accent { color: var(--ph-accent); }
+.ph-lede { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ph-body); }
+.ph-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+
+/* ---------- Pod stage ---------- */
+.ph-podwrap { position: relative; margin-top: 30px; padding-bottom: 84px; } /* bottom padding = callout labels + readout */
+.ph-stage-btn { all: unset; display: block; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ph-stage-btn:focus-visible { outline: 2px solid var(--hl-salmon); outline-offset: 12px; }
+.ph-stage-btn:disabled { cursor: default; }
+.ph-stage { position: relative; display: block; width: 100%; aspect-ratio: var(--ph-ar); }
+.ph-layer, .ph-stage img, .ph-stage svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ph-stage img { max-width: none; user-select: none; -webkit-user-drag: none; }
+
+/* Dashed rail along the track, long enough to reach both viewport edges */
+.ph-rail { position: absolute; left: -100%; width: 300%; top: var(--ph-track-y); height: 1px; transform: rotate(var(--ph-angle)); pointer-events: none; }
+.ph-rail > span { position: absolute; inset: 0; transform-origin: left; background: repeating-linear-gradient(90deg, rgb(222 225 249 / .18) 0 14px, transparent 14px 24px); }
+
+/* Pointer tilt (--ph-rx/--ph-ry written by pod-hero.js) > idle float > landing settle */
+.ph-tilt { transform: perspective(2600px) rotateX(var(--ph-rx, 0deg)) rotateY(var(--ph-ry, 0deg)); transition: transform 900ms cubic-bezier(.2, .7, .2, 1); }
+
+.ph-glow {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ph-track-y) - 14%);
+  width: 92%;
+  height: 30%;
+  transform: translate(-50%, -50%) rotate(var(--ph-angle));
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ph-accent) 30%, transparent), transparent);
+  filter: blur(34px);
+  opacity: .6;
+  pointer-events: none;
+}
+
+/* Outline paths live once, in .ph-ghost (faint copy that stays on the render). .ph-lines draws them
+   with one <use> per group, so only inherited properties may style them: no selector targets a path. */
+.ph-ghost, .ph-lines { fill: none; stroke: var(--ph-accent); stroke-linecap: round; stroke-linejoin: round; }
+.ph-ghost { stroke-width: 2.2; opacity: .2; }
+.ph-lines { stroke-width: 2.6; stroke-dasharray: 1; filter: drop-shadow(0 0 3px var(--ph-accent)); clip-path: inset(0 0 0 100%); }
+
+.ph-scan { pointer-events: none; opacity: 0; will-change: transform; }
+.ph-scan-trail { position: absolute; top: 0; bottom: 0; right: 100%; width: 120px; background: linear-gradient(to left, color-mix(in srgb, var(--ph-accent) 26%, transparent), transparent); }
+.ph-scan-line {
+  position: absolute;
+  left: -1px;
+  top: -10%;
+  bottom: -10%;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--ph-accent) 14%, var(--hl-blush) 50%, var(--ph-accent) 86%, transparent);
+  box-shadow: 0 0 22px 3px color-mix(in srgb, var(--ph-accent) 70%, transparent);
+}
+
+/* The glint is masked to the shell's alpha. pod-hero.js sets --ph-shell-url to the file the <img>
+   picked from its srcset (no second download); until then the fallback mask hides it. */
+.ph-shell { pointer-events: none; }
+.ph-glint {
+  background: linear-gradient(100deg, transparent 42%, rgb(255 255 255 / .55) 50%, transparent 58%) 0 0 / 300% 100% no-repeat;
+  -webkit-mask: var(--ph-shell-url, linear-gradient(transparent, transparent)) center / 100% 100% no-repeat;
+          mask: var(--ph-shell-url, linear-gradient(transparent, transparent)) center / 100% 100% no-repeat;
+}
+
+/* Callouts: dot on the sub-assembly, leader down past the track, flag label below the stage.
+   --x/--y = % of the stage box, projected from each CAD sub-assembly's centre. */
+.ph-co { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.ph-co-line { position: absolute; left: var(--x); top: var(--y); bottom: -30px; width: 1px; background: var(--ph-line); transform-origin: top; }
+.ph-co-dot {
+  position: absolute;
+  left: calc(var(--x) + .5px);
+  top: var(--y);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ph-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ph-accent) 28%, transparent);
+  transform: translate(-50%, -50%);
+}
+.ph-co-label { position: absolute; left: var(--x); top: calc(100% + 30px); display: flex; flex-direction: column; gap: 5px; padding: 0 0 2px 11px; border-left: 1px solid var(--ph-line); white-space: nowrap; }
+.ph-co-idx { font: 500 10.5px/1 'Space Grotesk', sans-serif; letter-spacing: .16em; font-variant-numeric: tabular-nums; color: var(--ph-warm); }
+.ph-co-name { font: 600 13px/1.1 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ph-ink); }
+.ph-co-sub { font: 400 12px/1.2 Inter, sans-serif; color: var(--ph-ink-2); }
+
+/* Status readout under the nose. Its width shrinks with the stage so it clears the braking label. */
+.ph-status {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 30px);
+  width: clamp(180px, 29.68% - 130px, 230px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font: 500 10.5px/1 'Space Grotesk', sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ph-ink-3);
+}
+.ph-status-text { position: relative; display: block; height: 11px; }
+.ph-status-text > span { position: absolute; right: 0; top: 0; white-space: nowrap; opacity: 0; }
+.ph-status-text > .ph-st5 { opacity: 1; color: var(--ph-ink); }
+.ph-progress { display: flex; align-items: center; gap: 12px; }
+.ph-progress-track { position: relative; flex: 1; height: 1px; background: rgb(222 225 249 / .16); }
+.ph-progress-fill { position: absolute; inset: 0; background: var(--ph-accent); transform-origin: left; }
+.ph-pct { min-width: 34px; text-align: right; color: var(--ph-ink); } /* counted up by pod-hero.js */
+
+/* ==========================================================================
+   TIMELINE (seconds at --ph-speed: 1)
+   0.10  text fades up (staggered .10-.56); rail extends across the viewport
+   0.25  outline draws rear > nose: 6 groups, 0.2s stagger, 1.2s each
+   2.30  scan sweeps left > right (1.35s): outline wipes out, x-ray render wipes in
+   3.20  red glow under the pod
+   3.70  callouts pop: dot > leader > label (4 x 0.12s stagger)
+   5.45  callouts retract
+   5.75  aeroshell drops in (1.15s); pod settles 3px on landing at 6.35
+   6.60  glint sweeps along the shell (1.5s)
+   8.00  idle float loop (+-7px, 7s)
+   ========================================================================== */
+@keyframes ph-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes ph-fade { from { opacity: 0; } }
+@keyframes ph-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ph-wipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+@keyframes ph-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ph-scan { 0% { transform: translateX(0); opacity: 0; } 6%, 92% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+@keyframes ph-growx { from { transform: scaleX(0); } }
+@keyframes ph-growy { from { transform: scaleY(0); } }
+@keyframes ph-pop { from { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
+@keyframes ph-co-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px); } }
+@keyframes ph-drop { 0% { opacity: 0; transform: translateY(-64px); } 45% { opacity: 1; } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes ph-settle { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(3px); } }
+@keyframes ph-glint { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes ph-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes ph-s1 { 0%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes ph-s2 { 0%, 31% { opacity: 0; } 34%, 51% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes ph-s3 { 0%, 51% { opacity: 0; } 54%, 78% { opacity: 1; } 81%, 100% { opacity: 0; } }
+@keyframes ph-s4 { 0%, 78% { opacity: 0; } 81%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes ph-s5 { 0%, 97% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Text: plays once on load, never on replay */
+.ph-in { animation: ph-up calc(.9s * var(--ph-speed)) cubic-bezier(.2, .7, .2, 1) both; }
+.ph-in--1 { animation-delay: calc(.10s * var(--ph-speed)); }
+.ph-in--2 { animation-delay: calc(.20s * var(--ph-speed)); }
+.ph-in--3 { animation-delay: calc(.32s * var(--ph-speed)); }
+.ph-in--4 { animation-delay: calc(.44s * var(--ph-speed)); }
+.ph-in--5 { animation-delay: calc(.56s * var(--ph-speed)); }
+
+.is-playing .ph-rail > span { animation: ph-growx calc(1.6s * var(--ph-speed)) cubic-bezier(.6, 0, .2, 1) calc(.1s * var(--ph-speed)) both; }
+.is-playing .ph-lines use { animation: ph-draw calc(1.2s * var(--ph-speed)) cubic-bezier(.55, 0, .25, 1) both; }
+.is-playing .ph-lines .ph-g0 { animation-delay: calc(.25s * var(--ph-speed)); }
+.is-playing .ph-lines .ph-g1 { animation-delay: calc(.45s * var(--ph-speed)); }
+.is-playing .ph-lines .ph-g2 { animation-delay: calc(.65s * var(--ph-speed)); }
+.is-playing .ph-lines .ph-g3 { animation-delay: calc(.85s * var(--ph-speed)); }
+.is-playing .ph-lines .ph-g4 { animation-delay: calc(1.05s * var(--ph-speed)); }
+.is-playing .ph-lines .ph-g5 { animation-delay: calc(1.25s * var(--ph-speed)); }
+.is-playing .ph-lines { animation: ph-wipe calc(1.35s * var(--ph-speed)) cubic-bezier(.65, 0, .35, 1) calc(2.3s * var(--ph-speed)) both; }
+.is-playing .ph-solid, .is-playing .ph-ghost { animation: ph-reveal calc(1.35s * var(--ph-speed)) cubic-bezier(.65, 0, .35, 1) calc(2.3s * var(--ph-speed)) both; }
+.is-playing .ph-scan { animation: ph-scan calc(1.35s * var(--ph-speed)) cubic-bezier(.65, 0, .35, 1) calc(2.3s * var(--ph-speed)) both; }
+.is-playing .ph-glow { animation: ph-fade calc(1.4s * var(--ph-speed)) ease calc(3.2s * var(--ph-speed)) both; }
+
+/* Callouts: the container holds opacity 1 until 5.45s then retracts; its children pop in from 3.7s */
+.is-playing .ph-co { animation: ph-co-out calc(.45s * var(--ph-speed)) cubic-bezier(.4, 0, .2, 1) calc(5.45s * var(--ph-speed)) both; }
+.is-playing .ph-co-dot { animation: ph-pop calc(.45s * var(--ph-speed)) cubic-bezier(.3, 1.5, .5, 1) calc((3.70s + var(--i) * .12s) * var(--ph-speed)) both; }
+.is-playing .ph-co-line { animation: ph-growy calc(.55s * var(--ph-speed)) cubic-bezier(.6, 0, .2, 1) calc((3.80s + var(--i) * .12s) * var(--ph-speed)) both; }
+.is-playing .ph-co-label { animation: ph-up calc(.6s * var(--ph-speed)) cubic-bezier(.2, .7, .2, 1) calc((4.00s + var(--i) * .12s) * var(--ph-speed)) both; }
+
+.is-playing .ph-shell { animation: ph-drop calc(1.15s * var(--ph-speed)) cubic-bezier(.16, 1, .3, 1) calc(5.75s * var(--ph-speed)) both; }
+.is-playing .ph-land { animation: ph-settle calc(.5s * var(--ph-speed)) cubic-bezier(.3, 0, .3, 1) calc(6.35s * var(--ph-speed)) both; }
+.is-playing .ph-glint { animation: ph-glint calc(1.5s * var(--ph-speed)) cubic-bezier(.45, 0, .3, 1) calc(6.6s * var(--ph-speed)) both; }
+.is-playing .ph-float { animation: ph-float 7s ease-in-out calc(8s * var(--ph-speed)) infinite; }
+
+.is-playing .ph-st1 { animation: ph-s1 calc(7s * var(--ph-speed)) linear both; }
+.is-playing .ph-st2 { animation: ph-s2 calc(7s * var(--ph-speed)) linear both; }
+.is-playing .ph-st3 { animation: ph-s3 calc(7s * var(--ph-speed)) linear both; }
+.is-playing .ph-st4 { animation: ph-s4 calc(7s * var(--ph-speed)) linear both; }
+.is-playing .ph-st5 { animation: ph-s5 calc(7s * var(--ph-speed)) linear both; }
+.is-playing .ph-progress-fill { animation: ph-growx calc(6.7s * var(--ph-speed)) cubic-bezier(.45, 0, .3, 1) calc(.2s * var(--ph-speed)) both; }
+
+/* Held by pod-hero.js: waiting for the renders, or scrolled out of view */
+.ph-stage.is-paused, .ph-stage.is-paused * { animation-play-state: paused !important; }
+
+/* ---------- Responsive ----------
+   Animated layers are hidden with visibility, never display: an element that is display: none runs
+   no animations, so after a resize or rotation it would start its timeline from 0 (callouts popping
+   over the finished pod). Hidden this way it stays in step with the stage, and costs no layout
+   because it is absolutely positioned. */
+/* Tablet: the headline no longer fits beside the lede, so the text stacks above the pod. On this
+   narrower stage the readout would hit the braking label and the LIM and battery labels would touch,
+   so the callouts keep only their names and the readout is hidden. */
+@media (max-width: 1111.98px) {
+  .ph-head { flex-basis: 100%; }
+  .ph-status { visibility: hidden; }
+  .ph-co-sub { display: none; } /* not animated itself */
+}
+/* Tablet landscape: lede and buttons share one row (the buttons still end on the pod's nose), which
+   keeps the pod in the first view. */
+@media (min-width: 960px) and (max-width: 1111.98px) {
+  .ph-side { flex-basis: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .ph-lede { max-width: 440px; }
+  .ph-actions { flex: none; margin-top: 0; }
+}
+/* Phones: text stacks, the pod goes edge to edge, no callouts. The headline is sized so its longest
+   word fills the column without overflowing it (and meets the 5.5vw size at 768). */
+@media (max-width: 767.98px) {
+  .ph-inner { padding-top: 28px; padding-bottom: 28px; }
+  .ph-title { font-size: min(calc((100vw - 2 * var(--ph-pad)) / 8.8), 42px); }
+  .ph-eyebrow { margin-bottom: 20px; font-size: 13px; letter-spacing: .4em; }
+  .ph-eyebrow::before { width: 40px; }
+  .ph-podwrap { margin: 28px calc(-1 * var(--ph-pad)) 0; padding-bottom: 16px; }
+  .ph-co { visibility: hidden; }
+}
+@media (max-width: 359.98px) { .ph-eyebrow { letter-spacing: .3em; } } /* keep it on one line */
+
+/* ---------- Reduced motion: final frame only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ph *, .ph *::before, .ph *::after { animation: none !important; transition: none !important; }
+  .ph-lines, .ph-scan, .ph-co { display: none; }
+}

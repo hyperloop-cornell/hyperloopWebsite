@@ -20,8 +20,12 @@
 <meta name="twitter:image" content="https://www.cornellhyperloop.com/res/2025springhyperloop.avif"/>
 <link rel="icon" href="/favicon.png?v=6" type="image/png"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube.com; worker-src 'self'; object-src 'none'"/>
+<!-- The hero's text is laid out around these two faces; preloading them avoids a font-swap layout shift -->
+<link rel="preload" href="res/fonts/inter/inter-variablefont_opsz,wght.subset.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="res/fonts/space_grotesk/spacegrotesk-variablefont_wght.subset.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="res/tw.css?v=9"/>
 <link rel="stylesheet" href="res/ui.css?v=1"/>
+<link rel="stylesheet" href="res/pod-hero.css?v=1"/>
 <style>
   @font-face{font-family:'Material Symbols Outlined';src:url('res/fonts/material-symbols-outlined.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Inter';src:url('res/fonts/inter/inter-variablefont_opsz,wght.subset.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -37,10 +41,6 @@
   }
   html { scroll-behavior: smooth; }
   html,body{background:#0c1324;color:#dce1fb;overflow-x:hidden}
-  /* Rings: transform-origin set here; rotation driven by JS scroll handler */
-  #hero-ring-tl { top: calc(-70% + 205px); left: calc(-15rem + 50px); } /* base -top-[70%] / -left-60, nudged 205px down, 50px right */
-  #hero-ring-tl g.ring-spin { transform-origin: 310px 310px; }
-  #hero-ring-br g.ring-spin { transform-origin: 290px 290px; }
   /* Slanted section dividers: diagonal edge filled with the next section's colour */
   .slant-bottom { --slant: clamp(56px, 12vw, 190px); padding-bottom: calc(6rem + var(--slant) * 0.6); }
   .slant-bottom::after {
@@ -180,11 +180,13 @@
 <div id="nav-placeholder"></div>
 
 <main>
-  <!-- Hero -->
-  <section class="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-surface-container-low slant-bottom slant-to-surface">
+  <!-- Hero ("Pod Hero"): the pod draws itself as a blueprint, scans to an x-ray render, names four
+       subsystems, then its aeroshell drops into place. Layout + timeline: res/pod-hero.css.
+       Hold-until-visible, replay and tilt: res/pod-hero.js. Renders: res/pod-hero/. -->
+  <section class="ph bg-surface-container-low slant-bottom slant-to-surface" data-pod-hero aria-labelledby="hero-title">
     <div class="grid-overlay absolute inset-0 z-10 opacity-30"></div>
     <!-- Decorative rings -->
-    <svg id="hero-ring-tl" class="absolute -top-[70%] -left-60 md:-top-[55%] md:-left-70 w-[620px] h-[620px] opacity-85 z-10 pointer-events-none" viewBox="0 0 620 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg id="hero-ring-tl" class="ph-ring" viewBox="0 0 620 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <g class="ring-spin"><circle cx="310" cy="310" r="295" stroke="#d22b2b" stroke-width="0.5" opacity="0.15"/>
         <line x1="310" y1="15" x2="310" y2="30" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
         <line x1="310" y1="590" x2="310" y2="605" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
@@ -201,40 +203,74 @@
       <g class="ring-spin"><circle cx="310" cy="310" r="200" stroke="#d22b2b" stroke-width="1.5" opacity="0.20"/></g>
       <g class="ring-spin"><circle cx="310" cy="310" r="170" stroke="#d22b2b" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.15"/></g>
     </svg>
-    <svg id="hero-ring-br" class="absolute -bottom-[70%] -right-[55%] md:-bottom-40 md:-right-40 w-[580px] h-[580px] opacity-85 z-10 pointer-events-none" viewBox="0 0 580 580" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g class="ring-spin"><circle cx="290" cy="290" r="270" stroke="#d22b2b" stroke-width="0.5" opacity="0.15"/>
-        <line x1="290" y1="20" x2="290" y2="35" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-        <line x1="290" y1="545" x2="290" y2="560" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-        <line x1="20" y1="290" x2="35" y2="290" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-        <line x1="545" y1="290" x2="560" y2="290" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-        <line x1="96" y1="96" x2="107" y2="107" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-        <line x1="484" y1="96" x2="473" y2="107" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-        <line x1="96" y1="484" x2="107" y2="473" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-        <line x1="484" y1="484" x2="473" y2="473" stroke="#d22b2b" stroke-width="1" opacity="0.40"/>
-      </g>
-      <g class="ring-spin"><circle cx="290" cy="290" r="250" stroke="#d22b2b" stroke-width="1" stroke-dasharray="6 4" opacity="0.25"/></g>
-      <g class="ring-spin"><circle cx="290" cy="290" r="228" stroke="#d22b2b" stroke-width="2" opacity="0.35"/></g>
-      <g class="ring-spin"><circle cx="290" cy="290" r="205" stroke="#d22b2b" stroke-width="0.75" stroke-dasharray="2 8" opacity="0.30"/></g>
-      <g class="ring-spin"><circle cx="290" cy="290" r="180" stroke="#d22b2b" stroke-width="1.5" opacity="0.20"/></g>
-      <g class="ring-spin"><circle cx="290" cy="290" r="150" stroke="#d22b2b" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.15"/></g>
-    </svg>
-    <div class="relative z-20 w-full flex items-stretch min-h-[90vh]" style="--hero-spread: 120px">
-      <!-- Left: text content -->
-      <div class="flex flex-col justify-center items-start gap-6 py-20 md:py-24 px-6 md:px-[var(--hero-spread)]">
-        <span class="font-label-caps text-label-caps text-primary tracking-[0.8em] uppercase flex items-center gap-2">
-          <span class="w-8 h-[1px] bg-primary block"></span>
-          Cornell Hyperloop
-        </span>
-        <h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight uppercase relative inline-block" style="font-size:clamp(1.75rem,10vw,4rem)">
-          Revolutionizing <br/> <span class="text-primary-container">Transportation</span>
-        </h1>
-        <p class="font-body-4xl text-body-4xl text-on-surface-variant max-w-md">
-          Cornell's student lead project team designing and innovating hyperloop pods at the frontier of transport technology.
-        </p>
-        <div class="flex flex-wrap gap-4 mt-4">
-          <a href="#project-mission" class="btn btn-primary"><span class="btn-label">Our Mission</span><span class="btn-cell"><svg class="rot-90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-          <a href="subteams.html" class="btn btn-glass">Subteams</a>
+    <div class="ph-inner">
+      <div class="ph-row">
+        <div class="ph-head">
+          <p class="ph-eyebrow ph-in ph-in--1">Cornell Hyperloop</p>
+          <h1 class="ph-title" id="hero-title">
+            <span class="ph-in ph-in--2">Revolutionizing</span>
+            <span class="ph-title-accent ph-in ph-in--3">Transportation</span>
+          </h1>
         </div>
+        <div class="ph-side">
+          <p class="ph-lede ph-in ph-in--4">Cornell's student lead project team designing and innovating hyperloop pods at the frontier of transport technology.</p>
+          <div class="ph-actions ph-in ph-in--5">
+            <a href="#project-mission" class="btn btn-primary btn-lg"><span class="btn-label">Our Mission</span><span class="btn-cell"><svg class="rot-90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+            <a href="subteams.html" class="btn btn-glass btn-lg">Subteams</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ph-podwrap">
+        <button class="ph-stage-btn" type="button" aria-label="Replay the pod reveal">
+          <span class="ph-stage is-playing">
+            <span class="ph-rail" aria-hidden="true"><span></span></span>
+            <span class="ph-layer ph-tilt"><span class="ph-layer ph-float"><span class="ph-layer ph-land">
+              <span class="ph-glow" aria-hidden="true"></span>
+              <img class="ph-solid" src="res/pod-hero/pod-xray@2x.webp" srcset="res/pod-hero/pod-xray@1x.webp 1327w, res/pod-hero/pod-xray@2x.webp 2654w" sizes="(min-width: 1440px) 1312px, (min-width: 1280px) calc(100vw - 128px), (min-width: 768px) calc(100vw - 96px), 100vw" width="2654" height="677" alt="Cornell Hyperloop pod, three-quarter side view" fetchpriority="high" decoding="async" draggable="false"/>
+              <!-- Outline traced from the CAD render: six groups, rear to nose. The paths live here once
+                   (faint ghost that stays on the render); .ph-lines draws the same groups via <use>. -->
+              <svg class="ph-ghost" viewBox="0 0 2654 677" aria-hidden="true" focusable="false">
+                <g id="ph-o0"><path d="M268 293L215 296Z" pathLength="1"/><path d="M311 262L194 296L202 297L202 299L173 302L279 294L274 293L299 289L299 284L274 291L197 296Z" pathLength="1"/><path d="M300 310L303 312L321 457L233 489L233 495L230 498L218 502L213 480L193 320Z" pathLength="1"/><path d="M293 497L279 504L252 506L250 501L252 498Z" pathLength="1"/><path d="M302 502L296 504L299 506L252 507L292 503L293 498L297 495L301 497Z" pathLength="1"/><path d="M319 289L294 292L344 289L320 289" pathLength="1"/><path d="M336 487L334 500L308 502L304 500L304 495L331 484L335 485L330 487Z" pathLength="1"/><path d="M353 500L352 502L301 504L312 501Z" pathLength="1"/><path d="M377 459L376 468L365 471L365 475L355 478L353 482L344 479L305 494L302 492L301 487L306 483L374 458Z" pathLength="1"/><path d="M356 306L360 322L374 438L346 448L327 311L329 308Z" pathLength="1"/><path d="M398 273L356 285L326 287L323 280L329 277Z" pathLength="1"/><path d="M478 249L462 249L469 250L405 271L325 278L315 276L313 261L315 277L301 283L312 279L315 281L315 286L302 289L322 287L316 286L317 278L323 279L325 287L364 284Z" pathLength="1"/><path d="M414 361L429 476L425 475L422 450L425 477L428 478L422 480L422 476L406 477L407 485L418 479L429 479L414 362" pathLength="1"/><path d="M488 296L388 303L383 306L405 475L405 459L419 458L422 473L420 458L406 458L419 455L408 362L423 351L491 328Z" pathLength="1"/><path d="M486 296L492 326L425 350L408 361L417 435L402 437L397 416L384 305Z" pathLength="1"/><path d="M463 277L398 284L386 283Z" pathLength="1"/><path d="M485 270L463 274L459 277L382 282L372 286L358 287L472 279L462 278L483 275Z" pathLength="1"/><path d="M497 246L387 280L497 246L501 262L486 268L499 266L501 272L487 274L508 273L502 272L501 266L507 262L501 262L499 254L500 246L508 246L498 246" pathLength="1"/><path d="M505 293L490 295L503 294L507 322L494 327L514 321L508 321L505 296L511 293L506 293" pathLength="1"/><path d="M494 349L508 351L513 356L526 470L522 469L523 461L521 470L510 470L495 351L511 471L507 471L492 354Z" pathLength="1"/><path d="M626 481L613 484L416 497L403 495L413 492L622 478Z" pathLength="1"/><path d="M535 396L537 409L533 412L539 464L528 472L518 401Z" pathLength="1"/><path d="M540 368L539 371L519 378L519 380L539 374L519 379L538 371L542 372L543 368L541 368" pathLength="1"/><path d="M571 356L569 360L549 367L549 369L569 362" pathLength="1"/></g>
+                <g id="ph-o1"><path d="M513 294L516 320L553 321L562 324L572 334L576 370L591 370L593 376L616 368L606 287Z" pathLength="1"/><path d="M514 294L605 287L616 367L596 376L593 375L592 370L577 369L571 332L563 324L553 321L517 320L514 310Z" pathLength="1"/><path d="M643 254L611 265L511 272L509 268L511 263Z" pathLength="1"/><path d="M617 380L619 388L614 390L600 388L595 391L548 395L618 389L628 467L562 473L534 472L533 470L537 468L553 467L552 464L539 463L533 413L538 409L535 387L551 386L552 391L544 395L545 409L541 410L545 410L544 399L546 397L617 392L545 397L547 393L575 383Z" pathLength="1"/><path d="M721 229L713 229L711 232L650 252L509 263L509 269L513 273L612 265Z" pathLength="1"/><path d="M647 390L651 391L659 466L654 463L646 400Z" pathLength="1"/><path d="M690 374L649 378L644 376L685 372Z" pathLength="1"/><path d="M681 376L691 452L677 459L671 458L675 459L661 465L651 388L677 377L678 379L655 388L678 380Z" pathLength="1"/><path d="M743 253L748 281L733 283L745 282L747 284L764 428L744 432L759 431L744 438L743 435L739 435L742 438L666 469L665 464L688 456L693 451L702 450L729 439L730 431L727 439L703 449L699 447L690 374L710 365L691 372L645 375L643 369L656 475L655 479L649 481L625 287L630 283L624 283L622 267L713 260L707 259L720 254Z" pathLength="1"/><path d="M685 375L691 377L698 450L691 449L682 379Z" pathLength="1"/><path d="M632 285L642 366L720 361L729 428L747 428L730 283L721 283L719 278Z" pathLength="1"/><path d="M634 285L715 278L720 283L730 285L747 419L746 428L731 429L729 427L721 361L665 363L652 366L642 364L632 287Z" pathLength="1"/><path d="M763 432L755 438L660 477L658 474L752 434Z" pathLength="1"/><path d="M866 448L867 463L865 465L719 473L770 452L859 446Z" pathLength="1"/><path d="M866 240L850 246L755 253L750 248L752 244L834 237L837 237L839 241Z" pathLength="1"/><path d="M843 269L863 422L861 425L775 431L772 428L754 277L766 274Z" pathLength="1"/><path d="M754 275L773 431L862 425L862 428L828 430L862 428L866 444L844 269Z" pathLength="1"/><path d="M1539 414L1533 376L1536 418L1365 429L1366 419L1366 426L1362 428L1358 411L1338 234L1342 229L1322 232L1336 231L1338 234L1347 314L1346 323L1331 324L1329 322L1326 284L1324 283L1328 317L1319 320L881 352L879 349L882 348L879 345L875 355L872 354L863 268L868 267L862 265L861 248L948 242L939 241L957 237L1293 212L1294 210L1320 210L1412 173L1356 196L1305 201L1293 199L1291 186L1293 183L1299 183L1291 182L1294 210L1291 212L1285 211L1283 204L1287 200L1283 200L1264 208L1262 214L1240 214L1239 196L1241 193L1277 179L1239 194L977 215L1238 194L1239 198L1235 198L1239 202L1240 214L1238 216L974 236L971 230L972 216L977 212L992 208L973 214L971 212L973 209L967 209L865 244L874 245L874 247L847 249L860 249L872 350L871 357L858 358L872 356L873 359L876 356L1094 340L1107 341L1087 343L1090 358L1089 344L1098 342L1108 343L1109 357L1108 343L1111 340L1143 340L1130 339L1214 332L1239 333L1227 332L1242 330L1268 331L1257 330L1270 328L1295 329L1283 328L1324 324L1329 327L1331 342L1329 326L1347 323L1350 342L1334 344L1350 344L1360 429L1358 435L1341 435L1340 417L1337 414L998 437L946 460L898 462L992 421L996 422L998 435L996 424L998 419L1196 406L1006 419L999 417L1002 415L1327 393L1337 395L1199 405L1335 396L1338 412L1340 412L1332 347L1329 344L998 368L1002 415L998 417L995 415L990 370L995 368L975 368L992 368L976 370L990 370L995 417L978 419L991 420L894 462L894 456L977 421L926 442L892 444L893 462L889 465L886 464L876 384L876 378L881 375L860 378L875 377L884 466L869 467L865 446L768 452L712 475L661 478L663 475L763 434L764 437L751 442L765 436L767 450L767 435L798 433L770 434L771 431L767 433L765 429L747 284L748 277L752 276L749 274L747 258L765 256L750 256L752 253L745 255L749 251L745 252L748 249L744 250L743 247L748 243L742 242L740 228L746 227L737 227L634 261L737 227L740 228L741 244L707 257L638 262L634 265L603 268L622 268L624 284L609 287L622 286L624 288L647 482L634 483L630 478L617 370L616 377L595 379L616 377L616 380L586 382L587 379L591 379L590 377L581 383L575 383L574 376L587 373L575 373L572 366L574 371L570 374L550 377L556 377L543 382L545 380L542 378L537 382L543 382L522 390L517 389L512 355L517 351L568 334L512 353L477 345L449 345L469 344L492 351L507 473L520 475L419 482L520 476L529 472L552 471L557 474L628 469L630 475L628 477L438 490L440 488L436 488L433 491L406 492L408 489L412 490L407 487L400 497L375 310L376 305L382 304L374 301L372 289L374 302L377 304L359 305L373 305L375 309L399 497L368 501L352 499L376 497L375 492L374 496L363 488L364 477L367 474L376 473L378 497L382 496L358 307L327 309L317 307L305 308L322 308L305 311L319 311L337 450L324 457L343 450L337 450L319 312L320 309L326 308L345 448L374 440L377 456L297 486L297 483L295 486L240 490L299 485L302 490L300 495L247 499L251 500L251 505L248 507L245 506L244 499L234 499L237 500L219 506L221 507L219 508L241 506L241 509L213 511L217 508L218 502L233 497L234 489L322 457L303 311L192 319L217 506L210 510L184 321L190 319L185 318L190 317L183 317L181 303L184 319L169 321L183 320L208 508L207 511L195 512L210 511L211 527L209 514L213 511L397 498L400 500L401 514L400 499L409 500L405 500L404 497L615 483L630 484L633 499L631 484L648 481L651 498L649 485L652 482L867 468L723 478L653 480L658 478L854 465L885 466L888 483L887 467L1336 437L1342 440L1343 453L1341 439L1344 436L1353 435L1362 436L1363 453L1362 436L1364 434L1537 423L1534 425L1538 426L1540 440Z" pathLength="1"/><path d="M954 210L887 233L873 234L868 238L870 233L842 235L849 236L842 238L865 235L867 237L865 239L841 241L838 237L755 243L750 244L750 249L754 253L851 246L869 241L871 237L881 236Z" pathLength="1"/><path d="M857 213L861 215L845 214L844 217L836 217L840 219L835 220L882 216L866 216L867 214L858 213" pathLength="1"/><path d="M889 425L891 442L890 426L913 425L890 426" pathLength="1"/></g>
+                <g id="ph-o2"><path d="M925 443L896 456L892 454L893 444Z" pathLength="1"/><path d="M940 240L887 246L874 245Z" pathLength="1"/><path d="M952 260L954 284L963 290L965 308L880 343L870 268Z" pathLength="1"/><path d="M1626 439L1617 438L380 519L377 527L370 533L361 532L366 528L368 520L374 521L372 526L378 519L315 521L309 524L322 523L325 529L321 532L325 533L327 524L332 523L333 530L329 535L331 538L335 533L336 523L347 522L349 524L348 534L340 542L337 541L342 534L343 524L342 534L331 545L323 544L315 537L313 540L322 547L333 548L344 545L351 538L386 532L1627 453Z" pathLength="1"/><path d="M972 371L978 414L976 417L895 423L888 421L883 381L885 376Z" pathLength="1"/><path d="M972 370L884 376L889 423L977 417Z" pathLength="1"/><path d="M971 211L971 225L958 231L958 233L970 228L972 235L969 237L957 237L954 233L939 239L878 242L966 210Z" pathLength="1"/><path d="M1629 473L1549 480L297 557Z" pathLength="1"/><path d="M1627 448L1626 453L373 532L382 519L1622 438L1626 440Z" pathLength="1"/><path d="M1326 323L884 356L875 354L892 350L1323 319Z" pathLength="1"/><path d="M1922 548L288 643L1925 548L1923 548" pathLength="1"/><path d="M1316 290L1304 290L1303 285L1301 291L1256 311L1251 310L1243 240L1286 236L1274 241L1279 284L1284 285L1291 283L1286 241L1293 238L1289 237L1294 233L983 256L870 267L879 343L965 310L963 288L958 288L953 279L952 264L956 261L1234 238L1242 239L1244 242L1252 312L1249 315L986 334L983 329L978 287L965 288L977 287L979 290L981 307L967 310L979 309L982 314L983 328L973 331L972 334L1259 315L1307 297Z" pathLength="1"/><path d="M1342 436L970 462L889 465L905 462L1328 434Z" pathLength="1"/><path d="M1284 214L951 241L1308 214L1285 214" pathLength="1"/><path d="M1341 427L1339 434L949 459L999 437L1338 415Z" pathLength="1"/><path d="M1332 348L1335 393L1033 414L1002 414L997 374L999 368L1330 345Z" pathLength="1"/></g>
+                <g id="ph-o3"><path d="M1275 241L1285 240L1287 243L1291 279L1289 284L1282 285L1278 280Z" pathLength="1"/><path d="M2389 478L2381 478L2378 470L2375 430L2376 419L2382 412L2382 405L2088 424L2074 423L2073 411L2075 409L2123 406L2193 355L2169 111L1705 148L1701 143L1672 145L1664 151L1292 180L1288 175L1112 188L1028 195L1004 203L883 213L871 213L869 210L843 211L830 217L308 258L164 302L194 530L305 524L311 538L274 553L275 559L290 558L296 563L302 610L282 621L286 647L2373 527L2391 510Z" pathLength="1"/><path d="M2392 506L2373 526L287 647L283 620L302 611L297 564L291 558L275 558L274 554L312 537L304 523L209 530L194 528L164 304L168 300L309 258L823 218L840 212L868 210L872 214L1004 203L1028 195L1281 175L1287 175L1291 180L1659 152L1673 145L1700 143L1702 147L1709 148L2168 111L2171 122L2193 354L2122 406L2073 409L2074 424L2380 405L2382 411L2376 418L2374 432L2378 473L2380 478L2389 479Z" pathLength="1"/><path d="M1316 232L1319 234L1324 279L1303 282L1297 235Z" pathLength="1"/><path d="M1318 232L1297 234L1303 283L1324 280Z" pathLength="1"/><path d="M1350 198L1324 209L1305 211L1294 209L1294 203L1297 201Z" pathLength="1"/><path d="M2386 481L2381 484L2377 479L2377 487L2053 506L2053 500L2044 493L2042 467L2048 462L2048 456L2040 452L2041 448L2360 429L2369 424L2371 431L2370 424L2364 427L2363 422L2379 408L2361 422L2076 440L2070 439L2069 426L2072 425L2071 418L2071 424L2068 423L2067 411L2069 410L2070 413L2071 410L2066 408L2014 411L2026 412L1997 414L1997 412L2004 412L1939 416L1937 399L2099 387L2102 404L2097 346L2100 384L2095 348L2098 373L2096 384L2072 385L2080 372L2076 368L2070 370L2063 367L2094 346L2095 340L2094 345L2044 379L2042 376L2093 341L2042 375L2007 377L1995 384L1970 386L1969 383L1966 386L1937 388L1935 386L1936 379L1971 376L1981 365L1996 355L2014 348L2018 337L2070 334L2071 338L2066 339L2066 337L2065 340L2094 338L2078 174L1633 208L1649 366L1645 368L1627 210L1631 207L1621 207L1615 210L1612 206L1611 191L1679 185L1614 189L1616 186L1628 185L1624 184L1624 177L1627 176L1623 173L1621 159L1630 157L1621 157L1539 191L1541 193L1576 189L1576 192L1515 197L1532 196L1535 214L1533 216L1518 217L1535 216L1557 418L1556 422L1541 423L1558 422L1558 424L1930 400L1932 416L1892 419L1903 419L1903 421L1872 420L1872 422L1797 425L1803 425L1803 427L1780 426L1784 427L1685 432L1693 433L1684 435L1669 433L1676 434L1674 436L1657 434L1664 435L1629 438L1660 438L1666 486L1654 488L1631 488L1627 455L1628 467L1619 469L282 553L1628 468L1629 471L293 556L297 557L294 558L1627 474L1630 476L1632 490L1662 490L1668 488L1668 472L1691 470L1697 507L1807 501L1809 500L1807 463L1848 460L1858 463L1865 459L1879 458L1885 459L1890 516L305 611L1883 516L1891 518L1890 524L290 619L1891 524L1894 541L1922 539L1925 545L288 641L2359 520L2372 521L2369 523L1968 546L2372 523L2370 495L2378 489L2379 483L2381 485Z" pathLength="1"/><path d="M1405 391L1363 393L1365 411L1364 394L1414 391L1406 391" pathLength="1"/><path d="M1418 225L1345 230L1350 278L1423 273Z" pathLength="1"/><path d="M1418 226L1422 273L1354 279L1350 277L1345 239L1347 230Z" pathLength="1"/><path d="M1439 172L1423 173L1411 179L1407 178L1406 181L1337 208L1338 210L1323 212L1336 212L1337 228L1337 211L1409 206L1395 204L1415 202L1415 199L1394 204L1348 206L1429 172L1433 189L1420 194L1417 198L1421 199L1423 196L1426 198L1424 196L1429 192L1433 199L1418 202L1438 200L1434 199L1433 193L1437 189L1432 190L1431 173Z" pathLength="1"/><path d="M1419 391L1379 411L1368 412L1365 415" pathLength="1"/><path d="M1426 307L1357 340L1363 391L1426 387L1435 383Z" pathLength="1"/><path d="M1426 308L1435 382L1426 387L1364 391L1357 341Z" pathLength="1"/><path d="M1516 218L1420 223L1436 224L1441 274L1420 276L1437 276L1357 313L1353 310L1350 281L1354 314L1439 276L1441 278L1355 319L1353 316L1356 337L1356 321L1442 281L1444 299L1429 306L1441 301L1445 304L1453 381L1437 384L1458 381L1455 381L1453 376L1437 225L1442 223L1460 379L1532 374Z" pathLength="1"/><path d="M1536 419L1535 423L1360 433L1361 429Z" pathLength="1"/><path d="M1513 217L1517 227L1533 372L1525 375L1461 379L1443 224Z" pathLength="1"/><path d="M1545 183L1511 195L1441 200L1439 195L1441 190Z" pathLength="1"/><path d="M1600 159L1549 181L1440 190L1440 200L1520 194Z" pathLength="1"/></g>
+                <g id="ph-o4"><path d="M1601 418L1560 421L1571 418Z" pathLength="1"/><path d="M1542 215L1558 372L1624 368L1609 217L1583 218L1580 212Z" pathLength="1"/><path d="M1543 215L1578 212L1581 218L1599 216L1609 218L1625 362L1623 368L1569 372L1558 370L1541 219Z" pathLength="1"/><path d="M1600 412L1598 417L1565 418L1586 406L1598 409Z" pathLength="1"/><path d="M1607 185L1611 216L1616 214L1617 210L1627 210L1643 368L1625 370L1637 371L1630 378L1620 381L1620 378L1616 378L1619 381L1601 391L1601 394L1597 396L1595 394L1591 397L1594 396L1593 399L1588 399L1564 413L1559 374L1563 418L1559 421L1535 219L1539 214L1534 212L1533 196L1577 192L1580 210L1578 196L1580 188Z" pathLength="1"/><path d="M1622 161L1623 174L1608 180L1607 183L1584 184L1572 190L1544 191L1620 158Z" pathLength="1"/><path d="M1650 412L1646 415L1618 415L1618 418L1614 420L1607 418L1615 416L1623 409L1630 408L1645 410L1621 413Z" pathLength="1"/><path d="M1695 398L1694 403L1686 403L1673 412L1670 403L1606 409L1591 407L1592 399L1670 394L1672 403L1684 397L1686 401L1687 396L1688 401L1690 394Z" pathLength="1"/><path d="M1688 435L1690 441L1688 454L1676 460L1666 459L1666 454L1674 455L1668 455L1666 452L1674 453L1664 450L1663 437L1670 436L1672 438L1670 444L1675 443L1674 437L1680 435L1680 449L1684 436Z" pathLength="1"/><path d="M1706 151L1697 149L1697 146L1693 150L1684 150L1683 147L1681 150L1673 148L1678 150L1667 151L1677 153Z" pathLength="1"/><path d="M1723 359L1713 359L1713 364L1704 364L1702 369L1696 368L1696 371L1706 371L1713 367L1715 362L1722 362Z" pathLength="1"/><path d="M1789 403L1787 407L1689 414L1679 414L1677 411L1685 408Z" pathLength="1"/><path d="M1800 430L1806 498L1703 505L1696 503L1690 435L1786 428Z" pathLength="1"/><path d="M1757 367L1759 385L1735 388L1736 400L1760 398Z" pathLength="1"/><path d="M1812 174L1746 179L1822 174L1813 174" pathLength="1"/><path d="M1603 393L1627 380L1639 380L1638 377L1632 377L1638 374L1648 375L1655 371L1657 366L1665 366L1666 363L1653 369L1648 369L1649 366L1691 346L1705 348L1741 345L1747 342L1758 344L1760 353L1753 358L1754 365L1766 358L1871 351L1873 356L1884 356L1889 352L1892 353L1891 355L1924 352L1928 366L1927 373L1893 375L1890 363L1882 359L1873 360L1870 357L1867 360L1866 375L1864 357L1867 354L1858 357L1763 363L1862 356L1865 382L1866 375L1868 376L1867 361L1882 359L1884 361L1882 376L1884 365L1890 364L1888 376L1884 379L1918 376L1928 378L1885 383L1881 378L1868 379L1870 391L1884 382L1927 380L1927 388L1873 392L1927 388L1929 392L1868 397L1866 388L1866 395L1818 397L1811 399L1811 404L1801 404L1797 396L1762 398L1796 397L1788 402L1680 408L1688 403L1734 400L1733 398L1723 401L1720 396L1715 396L1715 382L1719 379L1723 382L1723 378L1730 371L1732 386L1731 371L1733 370L1735 386L1735 369L1755 368L1741 369L1738 367L1740 365L1752 366L1744 365L1751 359L1700 390L1695 390L1673 403L1671 401L1672 393L1756 347L1752 347L1670 394L1667 389L1658 390L1657 395L1613 398Z" pathLength="1"/><path d="M1855 458L1847 461L1806 462L1831 458Z" pathLength="1"/><path d="M1867 396L1865 398L1811 400L1818 397L1862 394Z" pathLength="1"/><path d="M1870 399L1830 404L1812 403L1867 397Z" pathLength="1"/><path d="M2099 140L2076 151L1631 185L1629 180L1632 175L1668 172L1671 176L1701 174L1707 169Z" pathLength="1"/><path d="M1932 420L1934 452L1805 460L1806 457L1821 455L1818 426L1869 423L1875 425L1876 432L1878 432L1880 422Z" pathLength="1"/><path d="M2079 177L2094 326L2092 338L2073 339L2071 334L2022 337L2021 326L2011 325L2007 285L2003 283L2005 324L1999 292L1931 297L1888 322L1891 350L1882 356L1874 356L1872 351L1766 358L1755 364L1753 359L1760 354L1759 344L1744 342L1740 345L1705 348L1686 346L1651 366L1649 364L1633 217L1634 208L2073 174Z" pathLength="1"/><path d="M1926 165L1824 173L1936 165L1927 165" pathLength="1"/><path d="M2143 116L2122 117L2141 117L2103 138L1705 170L1702 168L1672 171L1700 171L1703 169L1704 172L1672 176L1669 172L1629 176L1630 185L2077 151L2102 140Z" pathLength="1"/></g>
+                <g id="ph-o5"><path d="M1886 457L1936 455L1936 459L1931 460L1935 461L1928 463L1926 469L1915 477L1915 482L1905 489L1904 500L1906 500L1905 495L1910 494L1908 490L1916 486L1919 476L1960 474L1965 484L1975 486L1979 528L1974 527L1978 529L1970 533L1967 543L1926 546L1926 541L1925 543L1923 539L1912 535L1919 534L1910 534L1911 530L1910 533L1906 516L1907 508L1907 515L1898 514L1896 522L1902 524L1907 521L1910 535L1921 539L1893 540L1885 467Z" pathLength="1"/><path d="M1926 331L1929 332L1931 367L1928 366Z" pathLength="1"/><path d="M1932 396L1937 451L1935 450L1930 404Z" pathLength="1"/><path d="M2001 295L2004 324L2000 326L2002 351L1978 367L1975 348L1973 346L1965 348L1963 345L1961 318L1996 296L1961 317L1894 322L1959 317L1963 349L1932 351L1929 332L1925 330L1926 352L1898 354L1891 352L1888 323L1927 299L1985 293Z" pathLength="1"/><path d="M1970 352L1970 357L1964 358L1960 371L1933 371L1931 354L1933 352L1963 349Z" pathLength="1"/><path d="M1980 459L1960 474L1948 474L1945 468L1946 460Z" pathLength="1"/><path d="M1997 389L1940 393L1935 390L1936 387L1995 384Z" pathLength="1"/><path d="M1989 160L1938 164L2001 160L1990 160" pathLength="1"/><path d="M1996 462L2003 521L1997 515L1980 527L1975 486L1994 473Z" pathLength="1"/><path d="M2065 412L2067 444L1942 450L1940 418L2003 415L2003 421L2008 424L2013 422L2013 415L2017 413Z" pathLength="1"/><path d="M2004 283L2007 285L2011 337L2016 340L2016 345L2009 350L2006 327L2002 326L2008 323Z" pathLength="1"/><path d="M2058 386L2045 390L1992 391Z" pathLength="1"/><path d="M2060 383L2048 386L2000 387L2016 384Z" pathLength="1"/><path d="M2069 382L2067 386L2064 385L2062 379L2056 379L2053 382L2033 380L2008 382L2007 384L2006 379L2040 375L2042 379L2045 379L2056 371L2066 371Z" pathLength="1"/><path d="M2066 154L2003 159L2078 154L2067 154" pathLength="1"/><path d="M2099 386L2060 388L2084 384Z" pathLength="1"/><path d="M1943 454L2036 447L2040 465L2046 532L2048 532L2048 514L2364 495L2370 497L2372 519L1973 543L1985 532L2001 527L2003 523L1997 462L1993 457L1945 460Z" pathLength="1"/><path d="M2147 145L2167 335L2133 339L2130 335L2120 334L2104 170Z" pathLength="1"/><path d="M2148 144L2104 169L2120 335L2129 335L2131 339L2167 336Z" pathLength="1"/><path d="M2165 114L2101 149L2090 149L2097 149L2096 152L2080 153L2097 153L2122 403L2097 152L2102 151L2104 166L2102 156L2104 148L2155 119L2165 116L2166 131L2150 143L2165 134L2167 136L2187 336L2169 338L2184 339L2126 381L2124 371L2128 368L2123 367L2121 340L2126 340L2127 361L2130 342L2165 341L2136 362L2130 361L2129 365L2134 364L2167 340L2130 342L2129 340L2127 342L2126 339L2121 338L2127 398L2126 383L2185 340L2188 341L2189 354L2188 340L2185 339L2188 336L2166 114" pathLength="1"/><path d="M2377 488L2369 495L2046 513L2052 506Z" pathLength="1"/><path d="M2363 427L2360 429L2070 446L2083 443Z" pathLength="1"/><path d="M2363 424L2354 427L2070 443L2071 440L2349 422Z" pathLength="1"/></g>
+              </svg>
+              <svg class="ph-lines" viewBox="0 0 2654 677" aria-hidden="true" focusable="false">
+                <use href="#ph-o0" class="ph-g0"/><use href="#ph-o1" class="ph-g1"/><use href="#ph-o2" class="ph-g2"/>
+                <use href="#ph-o3" class="ph-g3"/><use href="#ph-o4" class="ph-g4"/><use href="#ph-o5" class="ph-g5"/>
+              </svg>
+              <span class="ph-layer ph-scan" aria-hidden="true"><span class="ph-scan-trail"></span><span class="ph-scan-line"></span></span>
+              <span class="ph-layer ph-shell" aria-hidden="true">
+                <img src="res/pod-hero/aeroshell@2x.webp" srcset="res/pod-hero/aeroshell@1x.webp 1327w, res/pod-hero/aeroshell@2x.webp 2654w" sizes="(min-width: 1440px) 1312px, (min-width: 1280px) calc(100vw - 128px), (min-width: 768px) calc(100vw - 96px), 100vw" width="2654" height="677" alt="" decoding="async" draggable="false"/>
+                <span class="ph-layer ph-glint"></span>
+              </span>
+              <!-- Callouts: --x/--y = % of the stage box at each CAD sub-assembly's centre; --i = stagger -->
+              <span class="ph-co" aria-hidden="true" style="--x:21.76%;--y:57.21%;--i:0">
+                <span class="ph-co-line"></span><span class="ph-co-dot"></span>
+                <span class="ph-co-label"><span class="ph-co-idx">01</span><span class="ph-co-name">VFD</span><span class="ph-co-sub">Motor drive</span></span>
+              </span>
+              <span class="ph-co" aria-hidden="true" style="--x:43.54%;--y:48.36%;--i:1">
+                <span class="ph-co-line"></span><span class="ph-co-dot"></span>
+                <span class="ph-co-label"><span class="ph-co-idx">02</span><span class="ph-co-name">LIM</span><span class="ph-co-sub">Induction motor</span></span>
+              </span>
+              <span class="ph-co" aria-hidden="true" style="--x:56.06%;--y:44.81%;--i:2">
+                <span class="ph-co-line"></span><span class="ph-co-dot"></span>
+                <span class="ph-co-label"><span class="ph-co-idx">03</span><span class="ph-co-name">Battery</span><span class="ph-co-sub">Energy storage</span></span>
+              </span>
+              <span class="ph-co" aria-hidden="true" style="--x:70.32%;--y:47.68%;--i:3">
+                <span class="ph-co-line"></span><span class="ph-co-dot"></span>
+                <span class="ph-co-label"><span class="ph-co-idx">04</span><span class="ph-co-name">Braking</span><span class="ph-co-sub">Brake assembly</span></span>
+              </span>
+            </span></span></span>
+            <span class="ph-status" aria-hidden="true">
+              <span class="ph-status-text"><span class="ph-st1">Tracing geometry</span><span class="ph-st2">Rendering</span><span class="ph-st3">Mapping subsystems</span><span class="ph-st4">Fitting aeroshell</span><span class="ph-st5">Assembly ready</span></span>
+              <span class="ph-progress"><span class="ph-progress-track"><span class="ph-progress-fill"></span></span><span class="ph-pct">100%</span></span>
+            </span>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -444,6 +480,7 @@
 
 <div id="footer-placeholder"></div>
 <script src="shared.js?v=9"></script>
+<script src="res/pod-hero.js?v=1" defer></script>
 <script>
 // Subsystem cards: member counts (members + subteam leads) from res/members.json; static numbers are the fallback
 fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
@@ -457,12 +494,10 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
 <script>
 (function(){
   // --- Ring scroll-spin ---
-  // dirs: TL rings alternate CW/CCW starting CW; BR starts CCW
+  // dirs: rings alternate CW/CCW starting CW
   var tlRings = Array.from(document.querySelectorAll('#hero-ring-tl g.ring-spin'));
-  var brRings = Array.from(document.querySelectorAll('#hero-ring-br g.ring-spin'));
   // per-ring state: angle (deg), angular velocity (deg/frame)
   var tlState = tlRings.map(function(_, i){ return { a: 0, v: 0, dir: i % 2 === 0 ? 1 : -1 }; });
-  var brState = brRings.map(function(_, i){ return { a: 0, v: 0, dir: i % 2 === 0 ? -1 : 1 }; });
   // speed multipliers per ring (outer = faster)
   var mults = [1.0, 0.75, 0.55, 0.40, 0.28, 0.18];
 
@@ -471,7 +506,7 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
 
   var missionSection = document.getElementById('project-mission');
   var cadLayers = Array.from(document.querySelectorAll('.cad-parallax-layer'));
-  var cadMotionReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; // no ring spin, no parallax
   var cadLayerState = cadLayers.map(function(el) {
     return {
       el: el,
@@ -495,7 +530,7 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
   }
 
   function updateCadParallax() {
-    if (cadMotionReduced || !missionSection || !cadLayerState.length) {
+    if (motionReduced || !missionSection || !cadLayerState.length) {
       return false;
     }
 
@@ -537,14 +572,11 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
   var loadTime = 0;
   var loadDuration = 120; // frames (~2s at 60fps)
   var loadPeak = 60;      // frame at which velocity peaks
-  var loadActive = true;
+  var loadActive = !motionReduced;
 
   function applyRotations() {
     tlRings.forEach(function(el, i) {
       el.style.transform = 'rotate(' + tlState[i].a + 'deg)';
-    });
-    brRings.forEach(function(el, i) {
-      el.style.transform = 'rotate(' + brState[i].a + 'deg)';
     });
   }
 
@@ -557,7 +589,7 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
     var s = window.scrollY;
     var delta = s - lastScrollY;
     lastScrollY = s;
-    if (Math.abs(delta) > 1) scrollImpulseTime = 0; // restart impulse
+    if (Math.abs(delta) > 1 && !motionReduced) scrollImpulseTime = 0; // restart impulse
     if (!rafId) rafId = requestAnimationFrame(tick);
   }, {passive: true});
 
@@ -569,7 +601,6 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
         ? t * t * 2.2
         : Math.max(0, 1 - (loadTime - loadPeak) / (loadDuration - loadPeak)) * 2.2;
       tlState.forEach(function(s, i) { s.v += s.dir * loadDrive * mults[i]; });
-      brState.forEach(function(s, i) { s.v += s.dir * loadDrive * mults[i]; });
       loadTime++;
       if (loadTime > loadDuration) loadActive = false;
     }
@@ -579,7 +610,6 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
         ? st * st * 2.2
         : Math.max(0, 1 - (scrollImpulseTime - scrollImpulsePeak) / (scrollImpulseDuration - scrollImpulsePeak)) * 2.2;
       tlState.forEach(function(s, i) { s.v += s.dir * sDrive * mults[i]; });
-      brState.forEach(function(s, i) { s.v += s.dir * sDrive * mults[i]; });
       scrollImpulseTime++;
       if (scrollImpulseTime > scrollImpulseDuration) scrollImpulseTime = -1;
     }
@@ -590,15 +620,9 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
       s.v *= 0.88;
       s.a += s.v;
     });
-    brState.forEach(function(s, i) {
-      s.v += s.dir * drive * mults[i];
-      s.v *= 0.88;
-      s.a += s.v;
-    });
     applyRotations();
     var anyMoving = loadActive || scrollImpulseTime >= 0 || cadMoving ||
-                    tlState.some(function(s){ return Math.abs(s.v) > 0.001; }) ||
-                    brState.some(function(s){ return Math.abs(s.v) > 0.001; });
+                    tlState.some(function(s){ return Math.abs(s.v) > 0.001; });
     if (anyMoving) rafId = requestAnimationFrame(tick);
   }
 
