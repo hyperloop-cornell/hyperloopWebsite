@@ -419,6 +419,8 @@
 @media (min-width: 1024px) {
   .ax-business { column-gap: 24px; }
   .ax-business > .ax-fill { padding-right: 40px; }
+  /* Thin outer frame, 16px off the photo; the frame sits on the row's edges */
+  .ax-business > .ax-media { margin: 16px; outline: 1px solid rgb(91 64 61 / .3); outline-offset: 15px; }
 }
 
 /* Track header: icon, name, rule and note on one line */
