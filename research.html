@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.png?v=6" type="image/png"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube.com; worker-src 'self'; object-src 'none'"/>
 <link rel="stylesheet" href="res/tw.css?v=9"/>
-<link rel="stylesheet" href="res/ui.css?v=1"/>
+<link rel="stylesheet" href="res/ui.css?v=5"/>
 <script>document.documentElement.classList.add('js');</script>
 <style>
   @font-face{font-family:'Material Symbols Outlined';src:url('res/fonts/material-symbols-outlined.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -45,37 +45,39 @@
 
   /* ── Hero: fanned paper covers ── */
   .hero-glow{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 50%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 60% 50%,#000 30%,transparent 75%)}
-  .fan{position:relative;width:420px;height:440px}
-  .fan-card{position:absolute;top:0;width:236px;aspect-ratio:714/924;display:block;
-    transform:translate(var(--x),var(--y)) rotate(var(--r));transform-origin:50% 100%;
+  /* Upright covers sharing one top and one bottom edge; beside the copy (1024px up) they match its height */
+  .fan{position:relative;width:100%;max-width:480px;aspect-ratio:1.486}
+  .fan-card{position:absolute;top:0;left:var(--l);width:52%;aspect-ratio:714/924;display:block;
     transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s,border-color .3s;
     border:1px solid rgba(255,255,255,0.12);box-shadow:0 30px 60px -12px rgba(0,0,0,0.65),0 0 0 1px rgba(0,0,0,0.3)}
   .fan-card img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.9) saturate(.9);transition:filter .4s}
   .fan-card .fan-tag{position:absolute;left:0;right:0;bottom:0;padding:.6rem .75rem;background:linear-gradient(to top,rgba(7,13,31,.95),rgba(7,13,31,.75));
-    font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#dce1fb;display:flex;justify-content:space-between;gap:.5rem}
+    font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#dce1fb;display:flex;flex-direction:column;gap:.35rem}
   .fan-card .fan-tag b{color:#d22b2b;font-weight:600}
-  .fan-card:hover,.fan-card:focus-visible{transform:translate(var(--x),calc(var(--y) - 14px)) rotate(0deg);z-index:5;border-color:rgba(210,43,43,.7);box-shadow:0 40px 80px -12px rgba(0,0,0,.75),0 0 0 1px rgba(210,43,43,.3);outline:none}
+  .fan-card:hover,.fan-card:focus-visible{transform:translate(var(--tx,0px),-14px);z-index:5;border-color:rgba(210,43,43,.7);box-shadow:0 40px 80px -12px rgba(0,0,0,.75),0 0 0 1px rgba(210,43,43,.3);outline:none}
   .fan-card:hover img,.fan-card:focus-visible img{filter:none}
   .js .fan-card{opacity:0;animation:fan-in .9s cubic-bezier(.16,1,.3,1) forwards}
-  .fan-card:nth-child(1){--x:0px;--y:70px;--r:-9deg;animation-delay:.25s}
-  .fan-card:nth-child(2){--x:92px;--y:22px;--r:-1.5deg;z-index:2;animation-delay:.4s}
-  .fan-card:nth-child(3){--x:184px;--y:78px;--r:8deg;z-index:1;animation-delay:.55s}
+  .fan-card:nth-child(1){--l:0%;animation-delay:.25s}
+  .fan-card:nth-child(2){--l:24%;animation-delay:.4s}
+  .fan-card:nth-child(3){--l:48%;animation-delay:.55s}
+  @media (min-width:1024px){
+    .fan{max-width:none;height:100%;aspect-ratio:auto}
+    .fan-card{width:auto;height:100%;max-width:56%}
+    .fan-card img{object-position:top}
+    .fan-card:nth-child(2){--l:50%;--tx:-50%;transform:translate(-50%,0)}
+    .fan-card:nth-child(2):hover,.fan-card:nth-child(2):focus-visible{transform:translate(-50%,-14px)}
+    .fan-card:nth-child(3){--l:auto;right:0}
+  }
   @keyframes fan-in{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
 
 
-  /* ── Paper header numeral ── */
-  .paper-num{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(210,43,43,.55);font-size:clamp(72px,13vw,176px);user-select:none}
 
   /* ── Document card ── */
-  .doc-preview{position:relative;display:block;aspect-ratio:714/924;margin:0 14px 14px 0}
-  .doc-preview::before,.doc-preview::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);background:#151b2d;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-  .doc-preview::before{transform:translate(14px,14px)}
-  .doc-preview::after{transform:translate(7px,7px);background:#1b2236}
+  .doc-preview{position:relative;display:block;aspect-ratio:714/924}
   .doc-preview .page{position:relative;z-index:1;width:100%;height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 48px -16px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s}
   .doc-preview .page img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.88);transition:filter .4s}
   .doc-preview .page-cta{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:1.25rem;background:linear-gradient(to top,rgba(7,13,31,.92) 0%,rgba(7,13,31,.2) 45%,transparent 70%);opacity:0;transition:opacity .35s}
   .doc-preview:hover .page,.doc-preview:focus-visible .page{transform:translate(-4px,-4px);border-color:rgba(210,43,43,.7)}
-  .doc-preview:hover::before{transform:translate(18px,18px)}
   .doc-preview:hover .page img,.doc-preview:focus-visible .page img{filter:none}
   .doc-preview:hover .page-cta,.doc-preview:focus-visible .page-cta{opacity:1}
   .doc-preview:focus-visible{outline:none}
@@ -99,14 +101,13 @@
 
   /* ── News archive ── */
   .doc-preview .page img{object-position:top}
-  .doc-preview.sm{margin:0 8px 16px 0}
-  .doc-preview.sm::before{transform:translate(8px,8px)}
-  .doc-preview.sm::after{transform:translate(4px,4px)}
-  .doc-preview.sq{aspect-ratio:1}
+  .doc-preview.sm{margin-bottom:16px}
+  /* Square flyers sit in the same portrait frame, so every caption in a row shares a line */
+  .doc-preview.sq .page{background:#070d1f}
+  .doc-preview.sq .page img{object-fit:contain;object-position:center}
   .news-card{display:block;align-self:start;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in}
   .news-card:focus-visible{outline:none}
   .news-card:hover .page,.news-card:focus-visible .page{transform:translate(-3px,-3px);border-color:rgba(210,43,43,.7)}
-  .news-card:hover .doc-preview.sm::before{transform:translate(11px,11px)}
   .news-card:hover .page img,.news-card:focus-visible .page img{filter:none}
   .news-card:hover .page-cta,.news-card:focus-visible .page-cta{opacity:1}
   .news-card:focus-visible .page{outline:2px solid #d22b2b;outline-offset:3px}
@@ -159,12 +160,19 @@
   .rc-val{position:absolute;top:50%;transform:translateY(-50%);padding-left:.6rem;white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#dce1fb}
   .rc-axis{position:relative;height:18px;margin-left:calc(10.5rem + 1rem)}
   .rc-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.08em;color:rgba(228,190,185,.55);font-variant-numeric:tabular-nums}
+  @media (min-width:1024px){ /* side by side: both axes on one line, gridlines reaching down past the missing fifth row */
+    .rc-short{display:flex;flex-direction:column}
+    .rc-short .rc-axis{margin-top:auto}
+    .rc-short .rc-row:last-child .rc-grid{bottom:-55px}
+  }
+  .ax-fig-l{left:24px}.ax-fig-r{right:40px}
+  @media (min-width:768px){.ax-fig-l{left:40px}}
+  @media (min-width:1280px){.rc-short{padding-left:36px}} /* puts its labels on the page's second-column edge */
   .rc-tip{position:absolute;z-index:10;pointer-events:none;max-width:240px;padding:.6rem .75rem;background:#070d1f;border:1px solid rgba(210,43,43,.35);box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
   .rc-tip.show{opacity:1;transform:none}
   @media (max-width:640px){
     .rc-row{grid-template-columns:minmax(0,1fr);gap:.35rem}
     .rc-axis{margin-left:0}
-    .fan{transform:scale(.78);transform-origin:top center;height:350px}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -212,7 +220,7 @@
 <body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
 <div id="nav-placeholder"></div>
 
-<main>
+<main class="axis">
 
   <!-- ── Hero ── -->
   <section class="relative overflow-hidden border-b border-outline-variant bg-surface-container-lowest">
@@ -221,15 +229,16 @@
     <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/80 to-transparent"></div>
     <div class="absolute left-0 right-0 bottom-0 h-40 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
 
-    <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin pt-20 pb-16 md:pt-28 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
-      <div class="lg:col-span-7">
-        <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase flex items-center gap-2 mb-6">
+    <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin pt-20 pb-16 md:pt-28 md:pb-24">
+        <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase flex items-center gap-2 mb-6">
           <span class="w-8 h-[1px] bg-primary block"></span>Research · 2025–26
         </span>
+      <div class="ax-row">
+      <div class="ax-fill">
         <h1 class="font-headline-xl text-headline-xl text-on-surface uppercase leading-none mb-6" style="font-size:clamp(2.25rem,8vw,4.5rem)">
           Team<br/><span class="text-primary-container">Research</span>
         </h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10">
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
           Three papers written by our team during the 2025–26 cycle: the engineering behind this year's pod, the control theory of keeping it levitated at speed, and the case for hyperloop on a real European corridor. Plus every newsletter and announcement from the team.
         </p>
         <div class="flex flex-wrap gap-4">
@@ -238,7 +247,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+      <div>
         <div class="fan" role="group" aria-label="Paper previews">
           <a class="fan-card" href="#engineering-design" aria-label="Jump to paper 01: Engineering Design Document">
             <img src="res/research/engineering-design-document-cover.avif" alt="" width="714" height="924" decoding="async"/>
@@ -253,6 +262,7 @@
             <span class="fan-tag"><span><b>03</b> Socio-Econ</span><span>19 pp</span></span>
           </a>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -379,68 +389,62 @@
   <article id="engineering-design" class="paper relative bg-surface border-b border-outline-variant py-20 md:py-28 overflow-hidden">
     <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin">
 
-      <header class="flex flex-col sm:flex-row items-start sm:items-end gap-2 sm:gap-6 md:gap-10 mb-12 md:mb-16 reveal">
-        <span class="paper-num" aria-hidden="true">01</span>
-        <div class="pb-2 md:pb-4 min-w-0">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
-            <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Engineering Design</span>
-          </div>
-          <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Engineering Design Document</h2>
-        </div>
+      <header class="mb-10 reveal">
+        <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase flex items-center gap-2 mb-6"><span class="w-8 h-[1px] bg-primary block"></span>01 · Engineering Design</span>
+        <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Engineering Design Document</h2>
       </header>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div class="lg:col-span-7 reveal reveal-d1">
+      <div class="ax-row">
+        <div class="ax-copy reveal reveal-d1">
           <p class="font-body-lg text-body-lg text-on-surface mb-5">
             The 2025–26 design cycle moved the pod away from heavy, off-the-shelf industrial hardware toward a custom-engineered, modular system that is lighter, smaller, and easier to build.
           </p>
-          <p class="font-body-md text-body-md text-on-surface-variant mb-10">
+          <p class="font-body-md text-body-md text-on-surface-variant">
             The document walks through all eight subsystems: a press-fit aluminum chassis, switchable magnetic and dual-sided pneumatic brakes, a parametrically optimized linear induction motor, custom levitation electromagnets, in-house power electronics, and a cloud-connected command-and-control stack.
           </p>
-
-          <div class="grid grid-cols-2 gap-x-6 gap-y-8 mb-2">
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">62<span class="text-primary-container">%</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Chassis mass reduction<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">65 lb steel to 25 lb aluminum</span></span>
-            </div>
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">~120<span class="text-primary-container text-[0.55em] ml-1">N</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Simulated LIM thrust<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Custom mini-LIM, ANSYS Maxwell</span></span>
-            </div>
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">&lt;30<span class="text-primary-container text-[0.55em] ml-1">min</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Chassis assembly<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Two people and a rubber mallet</span></span>
-            </div>
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">20<span class="text-primary-container">&times;</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Faster LIM simulations<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">5+ hours down to 15 minutes</span></span>
-            </div>
-          </div>
         </div>
-
-        <aside class="lg:col-span-5 reveal reveal-d2">
-          <div class="grid grid-cols-[minmax(0,9rem)_1fr] sm:grid-cols-[minmax(0,12rem)_1fr] lg:grid-cols-[minmax(0,11rem)_1fr] gap-6 items-start">
-            <a class="doc-preview" href="res/research_papers/engineering-design-document.pdf" target="_blank" rel="noopener" aria-label="Open the Engineering Design Document (PDF, opens in a new tab)">
-              <span class="page block">
-                <img src="res/research/engineering-design-document-cover.avif" alt="" width="714" height="924" loading="lazy" decoding="async"/>
-                <span class="page-cta"><span class="font-label-caps text-[10px] tracking-[0.2em] uppercase text-on-surface">Open PDF</span></span>
-              </span>
-            </a>
-            <dl class="grid grid-cols-1 gap-3 text-sm">
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">Date</dt><dd class="text-on-surface">May 31, 2026</dd></div>
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">Length</dt><dd class="text-on-surface">10 pages</dd></div>
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">File</dt><dd class="text-on-surface">PDF · 3.7 MB</dd></div>
+        <aside class="ax-doc reveal reveal-d2">
+          <a class="doc-preview" href="res/research_papers/engineering-design-document.pdf" target="_blank" rel="noopener" aria-label="Open the Engineering Design Document (PDF, opens in a new tab)">
+            <span class="page block">
+              <img src="res/research/engineering-design-document-cover.avif" alt="" width="714" height="924" loading="lazy" decoding="async"/>
+              <span class="page-cta"><span class="font-label-caps text-[10px] tracking-[0.2em] uppercase text-on-surface">Open PDF</span></span>
+            </span>
+          </a>
+          <div class="ax-doc-side">
+            <dl class="ax-facts">
+              <div><dt>Date</dt><dd>May 31, 2026</dd></div>
+              <div><dt>Length</dt><dd>10 pages</dd></div>
+              <div><dt>File</dt><dd>PDF · 3.7 MB</dd></div>
             </dl>
-          </div>
-          <div class="flex flex-wrap gap-3 mt-8">
-            <a href="res/research_papers/engineering-design-document.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-            <a href="res/research_papers/engineering-design-document.pdf" download="Cornell Hyperloop - Engineering Design Document.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
-            <button type="button" class="cite-btn btn-icon text-on-surface-variant px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-colors duration-200 flex items-center gap-2" data-cite='Cornell Hyperloop. "Engineering Design Document." Cornell University, Ithaca, NY, May 31, 2026.'>
-              <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
-              <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
-            </button>
+            <div class="ax-doc-actions">
+              <a href="res/research_papers/engineering-design-document.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+              <a href="res/research_papers/engineering-design-document.pdf" download="Cornell Hyperloop - Engineering Design Document.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
+              <button type="button" class="cite-btn btn btn-glass btn-icon" data-cite='Cornell Hyperloop. "Engineering Design Document." Cornell University, Ithaca, NY, May 31, 2026.'>
+                <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
+                <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
+              </button>
+            </div>
           </div>
         </aside>
+      </div>
+
+      <div class="ax-stats mt-14 reveal">
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">62<span class="text-primary-container">%</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Chassis mass reduction<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">65 lb steel to 25 lb aluminum</span></span>
+        </div>
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">~120<span class="text-primary-container text-[0.55em] ml-1">N</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Simulated LIM thrust<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Custom mini-LIM, ANSYS Maxwell</span></span>
+        </div>
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">&lt;30<span class="text-primary-container text-[0.55em] ml-1">min</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Chassis assembly<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Two people and a rubber mallet</span></span>
+        </div>
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">20<span class="text-primary-container">&times;</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Faster LIM simulations<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">5+ hours down to 15 minutes</span></span>
+        </div>
       </div>
 
       <!-- Figure + subsystem index -->
@@ -527,81 +531,75 @@
     <div class="grid-overlay absolute inset-0 opacity-20"></div>
     <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin">
 
-      <header class="flex flex-col sm:flex-row items-start sm:items-end gap-2 sm:gap-6 md:gap-10 mb-12 md:mb-16 reveal">
-        <span class="paper-num" aria-hidden="true">02</span>
-        <div class="pb-2 md:pb-4 min-w-0">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
-            <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Technical Aspects · Controls</span>
-          </div>
-          <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Dynamics-Aware Control of Electromagnetic Levitation</h2>
-          <p class="font-body-md text-on-surface-variant mt-2 text-sm md:text-base">for Hyperloop Pods Under Motion, Track Irregularity, and Transient Loading</p>
-        </div>
+      <header class="mb-10 reveal">
+        <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase flex items-center gap-2 mb-6 ax-tight"><span class="w-8 h-[1px] bg-primary block"></span>02 · Technical Aspects · Controls</span>
+        <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Dynamics-Aware Control of Electromagnetic Levitation</h2>
+        <p class="font-body-md text-on-surface-variant mt-2 text-sm md:text-base">for Hyperloop Pods Under Motion, Track Irregularity, and Transient Loading</p>
       </header>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div class="lg:col-span-7 reveal reveal-d1">
+      <div class="ax-row">
+        <div class="ax-copy reveal reveal-d1">
           <p class="font-body-lg text-body-lg text-on-surface mb-5">
             Maglev pods are usually sized with a static force balance: magnetic lift equals pod weight. This paper argues that is where levitation design starts, not where it ends.
           </p>
-          <p class="font-body-md text-body-md text-on-surface-variant mb-10">
+          <p class="font-body-md text-body-md text-on-surface-variant">
             It builds a reduced-order model of a pod with front and rear levitation modules, coupling nonlinear magnetic force, finite coil-current dynamics, heave and pitch, speed-dependent track irregularity, eddy-current effects, and braking load transfer. Three controllers are then compared across the resulting operating envelope.
           </p>
-
-          <blockquote class="relative border-l-2 border-primary-container pl-6 py-1 mb-10">
-            <p class="font-headline-md text-on-surface leading-snug" style="font-size:clamp(1.15rem,2.2vw,1.5rem)">Static lift calculations can start the design, but they cannot finish it.</p>
-            <footer class="mt-3 font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-[0.2em]">From the conclusion</footer>
-          </blockquote>
-
-          <ol class="space-y-px bg-outline-variant/40 border border-outline-variant/40">
-            <li class="bg-surface-container p-5 flex gap-5">
-              <span class="font-label-caps text-xs text-primary-container tracking-widest pt-1">R1</span>
-              <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">Hover is a weak test</span><span class="text-sm text-on-surface-variant leading-relaxed">On a flat guideway, every controller meets the static lift condition and holds the design gap. The differences only appear in motion.</span></div>
-            </li>
-            <li class="bg-surface-container p-5 flex gap-5">
-              <span class="font-label-caps text-xs text-primary-container tracking-widest pt-1">R2</span>
-              <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">Speed turns track error into frequency</span><span class="text-sm text-on-surface-variant leading-relaxed">A guideway error of wavelength <span class="math">&lambda;</span> reaches the controller at <span class="math">f = v/&lambda;</span>. At speed, the same bump pushes into the actuator's bandwidth.</span></div>
-            </li>
-            <li class="bg-surface-container p-5 flex gap-5">
-              <span class="font-label-caps text-xs text-primary-container tracking-widest pt-1">R3</span>
-              <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">Braking over a defect is the critical case</span><span class="text-sm text-on-surface-variant leading-relaxed">Load transfer, pitch coupling, finite current response, and a local gap disturbance all arrive at once.</span></div>
-            </li>
-            <li class="bg-surface-container p-5 flex gap-5">
-              <span class="font-label-caps text-xs text-primary-container tracking-widest pt-1">R4</span>
-              <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">The safe envelope is the metric</span><span class="text-sm text-on-surface-variant leading-relaxed">Static sizing sets the operating point. Closed-loop simulation sets the safe speed and disturbance envelope around it.</span></div>
-            </li>
-          </ol>
-        </div>
-
-        <aside class="lg:col-span-5 reveal reveal-d2">
-          <div class="grid grid-cols-[minmax(0,9rem)_1fr] sm:grid-cols-[minmax(0,12rem)_1fr] lg:grid-cols-[minmax(0,11rem)_1fr] gap-6 items-start">
-            <a class="doc-preview" href="res/research_papers/technical-aspects.pdf" target="_blank" rel="noopener" aria-label="Open Dynamics-Aware Control of Electromagnetic Levitation (PDF, opens in a new tab)">
-              <span class="page block">
-                <img src="res/research/technical-aspects-cover.avif" alt="" width="714" height="924" loading="lazy" decoding="async"/>
-                <span class="page-cta"><span class="font-label-caps text-[10px] tracking-[0.2em] uppercase text-on-surface">Open PDF</span></span>
-              </span>
-            </a>
-            <dl class="grid grid-cols-1 gap-3 text-sm">
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">Date</dt><dd class="text-on-surface">June 15, 2026</dd></div>
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">Length</dt><dd class="text-on-surface">19 pages · 7 refs</dd></div>
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">File</dt><dd class="text-on-surface">PDF · 0.6 MB</dd></div>
-            </dl>
-          </div>
-          <div class="flex flex-wrap gap-3 mt-8">
-            <a href="res/research_papers/technical-aspects.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-            <a href="res/research_papers/technical-aspects.pdf" download="Cornell Hyperloop - Technical Aspects.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
-            <button type="button" class="cite-btn btn-icon text-on-surface-variant px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-colors duration-200 flex items-center gap-2" data-cite='Cornell Hyperloop. "Dynamics-Aware Control of Electromagnetic Levitation for Hyperloop Pods Under Motion, Track Irregularity, and Transient Loading." Cornell University, Ithaca, NY, June 15, 2026.'>
-              <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
-              <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
-            </button>
-          </div>
-          <div class="mt-8 flex flex-wrap gap-2">
+          <div class="mt-6 flex flex-wrap gap-2">
             <span class="font-label-caps text-[11px] text-on-surface-variant border border-outline-variant px-3 py-1">Electromagnetic Suspension</span>
             <span class="font-label-caps text-[11px] text-on-surface-variant border border-outline-variant px-3 py-1">Nonlinear Control</span>
             <span class="font-label-caps text-[11px] text-on-surface-variant border border-outline-variant px-3 py-1">Vehicle Dynamics</span>
             <span class="font-label-caps text-[11px] text-on-surface-variant border border-outline-variant px-3 py-1">Eddy-Current Damping</span>
           </div>
+        </div>
+        <aside class="ax-doc reveal reveal-d2">
+          <a class="doc-preview" href="res/research_papers/technical-aspects.pdf" target="_blank" rel="noopener" aria-label="Open Dynamics-Aware Control of Electromagnetic Levitation (PDF, opens in a new tab)">
+            <span class="page block">
+              <img src="res/research/technical-aspects-cover.avif" alt="" width="714" height="924" loading="lazy" decoding="async"/>
+              <span class="page-cta"><span class="font-label-caps text-[10px] tracking-[0.2em] uppercase text-on-surface">Open PDF</span></span>
+            </span>
+          </a>
+          <div class="ax-doc-side">
+            <dl class="ax-facts">
+              <div><dt>Date</dt><dd>June 15, 2026</dd></div>
+              <div><dt>Length</dt><dd>19 pages<span class="ax-wide"> · 7 refs</span></dd></div>
+              <div><dt>File</dt><dd>PDF · 0.6 MB</dd></div>
+            </dl>
+            <div class="ax-doc-actions">
+              <a href="res/research_papers/technical-aspects.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+              <a href="res/research_papers/technical-aspects.pdf" download="Cornell Hyperloop - Technical Aspects.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
+              <button type="button" class="cite-btn btn btn-glass btn-icon" data-cite='Cornell Hyperloop. "Dynamics-Aware Control of Electromagnetic Levitation for Hyperloop Pods Under Motion, Track Irregularity, and Transient Loading." Cornell University, Ithaca, NY, June 15, 2026.'>
+                <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
+                <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
+              </button>
+            </div>
+          </div>
         </aside>
       </div>
+
+      <blockquote class="relative border-l-2 border-primary-container pl-6 py-1 mt-14 mb-10 reveal">
+        <p class="font-headline-md text-on-surface leading-snug" style="font-size:clamp(1.15rem,2.2vw,1.5rem)">Static lift calculations can start the design, but they cannot finish it.</p>
+        <footer class="mt-3 font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-[0.2em]">From the conclusion</footer>
+      </blockquote>
+
+      <ol class="ax-results">
+        <li>
+          <span class="font-label-caps text-xs text-primary-container tracking-widest">R1</span>
+          <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">Hover is a weak test</span><span class="text-sm text-on-surface-variant leading-relaxed">On a flat guideway, every controller meets the static lift condition and holds the design gap. The differences only appear in motion.</span></div>
+        </li>
+        <li>
+          <span class="font-label-caps text-xs text-primary-container tracking-widest">R2</span>
+          <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">Speed turns track error into frequency</span><span class="text-sm text-on-surface-variant leading-relaxed">A guideway error of wavelength <span class="math">&lambda;</span> reaches the controller at <span class="math">f = v/&lambda;</span>. At speed, the same bump pushes into the actuator's bandwidth.</span></div>
+        </li>
+        <li>
+          <span class="font-label-caps text-xs text-primary-container tracking-widest">R3</span>
+          <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">Braking over a defect is the critical case</span><span class="text-sm text-on-surface-variant leading-relaxed">Load transfer, pitch coupling, finite current response, and a local gap disturbance all arrive at once.</span></div>
+        </li>
+        <li>
+          <span class="font-label-caps text-xs text-primary-container tracking-widest">R4</span>
+          <div><span class="font-label-caps text-label-caps text-on-surface uppercase block mb-1">The safe envelope is the metric</span><span class="text-sm text-on-surface-variant leading-relaxed">Static sizing sets the operating point. Closed-loop simulation sets the safe speed and disturbance envelope around it.</span></div>
+        </li>
+      </ol>
 
       <!-- Controllers -->
       <div class="mt-14 reveal">
@@ -609,22 +607,22 @@
           <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Controllers Compared</span>
           <span class="flex-1 h-px bg-gradient-to-r from-primary-container/40 to-transparent"></span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter ax-cards">
           <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">Baseline</span>
-            <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">PID + Feedforward</h3>
+            <span class="ax-note">Baseline</span>
+            <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3">PID + Feedforward</h3>
             <p class="text-sm text-on-surface-variant leading-relaxed">A static feedforward current from the nominal force balance, corrected by local gap feedback at each module. Simple to validate and adequate near the operating point.</p>
             <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
           </div>
           <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">Coupled</span>
-            <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">Coordinated Body Feedback</h3>
+            <span class="ax-note">Coupled</span>
+            <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3">Coordinated Body Feedback</h3>
             <p class="text-sm text-on-surface-variant leading-relaxed">State feedback on heave and pitch together, so front and rear modules act as one body. Gains can be scheduled across speed, acceleration, and payload.</p>
             <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
           </div>
           <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-            <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">Advanced</span>
-            <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">Constrained Nonlinear</h3>
+            <span class="ax-note">Advanced</span>
+            <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3">Constrained Nonlinear</h3>
             <p class="text-sm text-on-surface-variant leading-relaxed">Regulates the instantaneous gaps, allocates feasible module forces, and adds a soft clearance barrier near the hard gap. It earns its complexity once actuator limits become active.</p>
             <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
           </div>
@@ -637,81 +635,75 @@
   <article id="socio-economics" class="paper relative bg-surface border-b border-outline-variant py-20 md:py-28 overflow-hidden">
     <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin">
 
-      <header class="flex flex-col sm:flex-row items-start sm:items-end gap-2 sm:gap-6 md:gap-10 mb-12 md:mb-16 reveal">
-        <span class="paper-num" aria-hidden="true">03</span>
-        <div class="pb-2 md:pb-4 min-w-0">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
-            <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Socio-Economic Aspects</span>
-          </div>
-          <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Hyperloop on the Amsterdam–Berlin Corridor</h2>
-        </div>
+      <header class="mb-10 reveal">
+        <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase flex items-center gap-2 mb-6"><span class="w-8 h-[1px] bg-primary block"></span>03 · Socio-Economic Aspects</span>
+        <h2 class="font-headline-lg font-bold text-on-surface uppercase leading-tight" style="font-size:clamp(1.6rem,4vw,2.5rem)">Hyperloop on the Amsterdam–Berlin Corridor</h2>
       </header>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div class="lg:col-span-7 reveal reveal-d1">
+      <div class="ax-row">
+        <div class="ax-copy reveal reveal-d1">
           <p class="font-body-lg text-body-lg text-on-surface mb-5">
             Can hyperloop outperform rail and aviation on a real, high-demand European route? This study tests the question on the ~575 km Amsterdam–Berlin corridor.
           </p>
-          <p class="font-body-md text-body-md text-on-surface-variant mb-10">
+          <p class="font-body-md text-body-md text-on-surface-variant">
             It combines a three-phase kinematic travel-time model, a comparative lifecycle-emissions assessment across hyperloop, rail, and aviation, and EU infrastructure cost benchmarks, then examines the conditions under which hyperloop could meaningfully help decarbonize intercity travel.
           </p>
-
-          <div class="grid grid-cols-2 gap-x-6 gap-y-8">
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">~50<span class="text-primary-container text-[0.55em] ml-1">min</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">In-tube travel time<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">At 700 km/h with 0.5 g acceleration</span></span>
-            </div>
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">90–95<span class="text-primary-container">%</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Lower emissions than flying<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Lifecycle, per passenger</span></span>
-            </div>
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">60–80<span class="text-primary-container">%</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Lower than intercity rail<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Same corridor, same functional unit</span></span>
-            </div>
-            <div class="metric">
-              <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">17–24<span class="text-primary-container text-[0.55em] ml-1">B</span></span>
-              <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Infrastructure, EUR<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Mixed elevated and tunneled build</span></span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="lg:col-span-5 reveal reveal-d2">
-          <div class="grid grid-cols-[minmax(0,9rem)_1fr] sm:grid-cols-[minmax(0,12rem)_1fr] lg:grid-cols-[minmax(0,11rem)_1fr] gap-6 items-start">
-            <a class="doc-preview" href="res/research_papers/socio-economic-aspects.pdf" target="_blank" rel="noopener" aria-label="Open Socio-Economic Aspects (PDF, opens in a new tab)">
-              <span class="page block">
-                <img src="res/research/socio-economic-aspects-cover.avif" alt="" width="714" height="924" loading="lazy" decoding="async"/>
-                <span class="page-cta"><span class="font-label-caps text-[10px] tracking-[0.2em] uppercase text-on-surface">Open PDF</span></span>
-              </span>
-            </a>
-            <dl class="grid grid-cols-1 gap-3 text-sm">
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">Date</dt><dd class="text-on-surface">2026</dd></div>
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">Length</dt><dd class="text-on-surface">19 pages</dd></div>
-              <div><dt class="font-label-caps text-[10px] text-on-surface-variant/60 uppercase tracking-widest mb-1">File</dt><dd class="text-on-surface">PDF · 0.4 MB</dd></div>
-            </dl>
-          </div>
-          <div class="flex flex-wrap gap-3 mt-8">
-            <a href="res/research_papers/socio-economic-aspects.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-            <a href="res/research_papers/socio-economic-aspects.pdf" download="Cornell Hyperloop - Socio-Economic Aspects.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
-            <button type="button" class="cite-btn btn-icon text-on-surface-variant px-4 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:text-primary transition-colors duration-200 flex items-center gap-2" data-cite='Cornell Hyperloop. "Socio-Economic Aspects." Cornell University, Ithaca, NY, 2026.'>
-              <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
-              <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
-            </button>
-          </div>
-          <div class="mt-8 flex flex-wrap gap-2">
+          <div class="mt-6 flex flex-wrap gap-2">
             <span class="font-label-caps text-[11px] text-on-surface-variant border border-outline-variant px-3 py-1">Lifecycle Assessment</span>
             <span class="font-label-caps text-[11px] text-on-surface-variant border border-outline-variant px-3 py-1">Infrastructure Cost</span>
             <span class="font-label-caps text-[11px] text-on-surface-variant border border-outline-variant px-3 py-1">EU Green Deal</span>
           </div>
+        </div>
+        <aside class="ax-doc reveal reveal-d2">
+          <a class="doc-preview" href="res/research_papers/socio-economic-aspects.pdf" target="_blank" rel="noopener" aria-label="Open Socio-Economic Aspects (PDF, opens in a new tab)">
+            <span class="page block">
+              <img src="res/research/socio-economic-aspects-cover.avif" alt="" width="714" height="924" loading="lazy" decoding="async"/>
+              <span class="page-cta"><span class="font-label-caps text-[10px] tracking-[0.2em] uppercase text-on-surface">Open PDF</span></span>
+            </span>
+          </a>
+          <div class="ax-doc-side">
+            <dl class="ax-facts">
+              <div><dt>Date</dt><dd>2026</dd></div>
+              <div><dt>Length</dt><dd>19 pages</dd></div>
+              <div><dt>File</dt><dd>PDF · 0.4 MB</dd></div>
+            </dl>
+            <div class="ax-doc-actions">
+              <a href="res/research_papers/socio-economic-aspects.pdf" target="_blank" rel="noopener" class="btn btn-primary"><span class="btn-label">Read Paper</span><span class="btn-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+              <a href="res/research_papers/socio-economic-aspects.pdf" download="Cornell Hyperloop - Socio-Economic Aspects.pdf" class="btn btn-glass btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download</a>
+              <button type="button" class="cite-btn btn btn-glass btn-icon" data-cite='Cornell Hyperloop. "Socio-Economic Aspects." Cornell University, Ithaca, NY, 2026.'>
+                <span class="cite-default flex items-center gap-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>Cite</span>
+                <span class="cite-done flex items-center gap-2 text-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Copied</span>
+              </button>
+            </div>
+          </div>
         </aside>
+      </div>
+
+      <div class="ax-stats mt-14 reveal">
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">~50<span class="text-primary-container text-[0.55em] ml-1">min</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">In-tube travel time<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">At 700 km/h with 0.5 g acceleration</span></span>
+        </div>
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">90–95<span class="text-primary-container">%</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Lower emissions than flying<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Lifecycle, per passenger</span></span>
+        </div>
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">60–80<span class="text-primary-container">%</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Lower than intercity rail<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Same corridor, same functional unit</span></span>
+        </div>
+        <div class="metric">
+          <span class="font-mono-stats font-bold text-on-surface block leading-none mb-2" style="font-size:clamp(2rem,4vw,2.75rem)">17–24<span class="text-primary-container text-[0.55em] ml-1">B</span></span>
+          <span class="font-label-caps text-[11px] text-on-surface-variant uppercase tracking-widest leading-snug block">Infrastructure, EUR<br/><span class="text-on-surface-variant/60 normal-case tracking-normal font-body-md">Mixed elevated and tunneled build</span></span>
+        </div>
       </div>
 
       <!-- Route + charts -->
       <div class="mt-16 md:mt-20 border border-outline-variant bg-surface-container-low relative reveal">
         <div class="grid-overlay absolute inset-0 opacity-30 pointer-events-none"></div>
         <div class="relative px-6 md:px-10 pt-10 pb-8 border-b border-outline-variant">
-          <span class="absolute top-3 left-4 font-label-caps text-[10px] tracking-[0.2em] uppercase text-primary">Fig. 03 — Corridor Comparison</span>
-          <span class="hidden sm:block absolute top-3 right-4 font-label-caps text-[10px] tracking-widest text-outline-variant">AMS-BER</span>
+          <span class="absolute top-3 font-label-caps text-[10px] tracking-[0.2em] uppercase text-primary ax-fig-l">Fig. 03 — Corridor Comparison</span>
+          <span class="hidden sm:block absolute top-3 font-label-caps text-[10px] tracking-widest text-on-surface-variant ax-fig-r">AMS-BER</span>
           <div class="flex items-center gap-4 md:gap-6 mt-6" aria-label="Amsterdam to Berlin, about 575 kilometers">
             <div class="flex flex-col items-start shrink-0">
               <span class="font-headline-md font-semibold text-on-surface uppercase text-[15px] md:text-[20px]">Amsterdam</span>
@@ -762,7 +754,7 @@
           </div>
 
           <!-- Emissions -->
-          <div class="rc-chart p-6 md:p-10" data-max="150">
+          <div class="rc-chart rc-short p-6 md:p-10" data-max="150">
             <h3 class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest mb-1">CO<sub>2</sub> per passenger</h3>
             <p class="text-xs text-on-surface-variant mb-6">Kilograms, one way across 575 km.</p>
             <div class="rc-rows">
@@ -791,22 +783,22 @@
       </div>
 
       <!-- Findings -->
-      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-gutter reveal">
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-gutter ax-cards reveal">
         <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">TIME</span>
-          <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">A same-day round trip</h3>
+          <span class="ax-note">TIME</span>
+          <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3">A same-day round trip</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed">Sub-hour travel holds even at a gentler 0.3 g, which adds only 1.7 minutes. The real threat is terminal time: security and boarding have to stay within 10–15 minutes.</p>
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
         <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">CARBON</span>
-          <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">Cleaner as the grid gets cleaner</h3>
+          <span class="ax-note">CARBON</span>
+          <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3">Cleaner as the grid gets cleaner</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed">Hyperloop already beats aviation on today's grid. Germany's energy policy and early occupancy (below ~50%, per-passenger emissions climb fast) are the swing variables.</p>
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
         <div class="group relative bg-surface-container-high border border-outline-variant p-7 hover:border-primary transition-colors duration-300">
-          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">COST</span>
-          <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3 pr-12">Tunnels drive the budget</h3>
+          <span class="ax-note">COST</span>
+          <h3 class="font-headline-md font-semibold text-on-surface uppercase text-[18px] mb-3">Tunnels drive the budget</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed">Elevated track over flat terrain runs EUR 25–35M per km. The 40–60 km of urban tunnels add EUR 2.8–4.2B, with ~EUR 45M a year in maintenance.</p>
           <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
@@ -817,7 +809,7 @@
   <!-- ── CTA ── -->
   <section class="py-16 bg-surface-container border-b border-outline-variant relative overflow-hidden">
     <div class="scan-line absolute inset-0 opacity-50"></div>
-    <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin ax-cta">
       <div>
         <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase block mb-2">Join the Team</span>
         <h3 class="font-headline-md text-headline-md text-on-surface uppercase">Want to write next year's papers?</h3>

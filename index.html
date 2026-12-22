@@ -24,7 +24,7 @@
 <link rel="preload" href="res/fonts/inter/inter-variablefont_opsz,wght.subset.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="res/fonts/space_grotesk/spacegrotesk-variablefont_wght.subset.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="res/tw.css?v=9"/>
-<link rel="stylesheet" href="res/ui.css?v=1"/>
+<link rel="stylesheet" href="res/ui.css?v=5"/>
 <link rel="stylesheet" href="res/pod-hero.css?v=5"/>
 <style>
   @font-face{font-family:'Material Symbols Outlined';src:url('res/fonts/material-symbols-outlined.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -210,7 +210,7 @@
   .m-meta { right: 16px; font-size: 12px; letter-spacing: .14em; color: #dce1fb; font-variant-numeric: tabular-nums; }
 
   /* Photo slideshow */
-  /* Square on phones and beside the copy (two of the three photos are portrait); 4:3 in the wide single column */
+  /* Square on phones and beside the copy (several photos are portrait); 4:3 in the wide single column */
   .mslides-stage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #070d1f; cursor: pointer;
     touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   @media (min-width: 640px) and (max-width: 1023px) { .mslides-stage { aspect-ratio: 4 / 3; } }
@@ -242,7 +242,7 @@
   /* Video: thumbnail button, replaced by the YouTube player on click */
   .mvideo { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #070d1f; }
   .mvideo-play { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-  .mvideo-play img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); } /* zoom hides the letterbox bars baked into the thumbnail */
+  .mvideo-play img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .mvideo-play:focus-visible { outline: 2px solid #efb8af; outline-offset: -2px; }
   .mvideo-icon { position: absolute; left: 50%; top: 50%; z-index: 3; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px;
     border-radius: 50%; background: rgb(210 43 43 / .9); transition: background-color .2s, transform .3s var(--hl-spring, ease); }
@@ -262,7 +262,6 @@
     .mission-copy > p.mission-points-label { font-size: 15px; }
     .mission-media .mslides-caps, .mission-media .mvideo-cap { font-size: 15px; }
     .mission-media .mvideo-cap { text-wrap: balance; }
-    .mvideo-play img { transform: scale(1.22); } /* the taller card shows more of the thumbnail's letterbox */
     .mission-media .m-tag, .mission-media .m-meta { font-size: 14px; }
     #subsystem-arch .arch-tag { font-size: 13px; }
     #subsystem-arch .arch-count { font-size: 15px; }
@@ -419,29 +418,44 @@
         <div class="mission-media">
           <div class="mslides group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden" role="region" aria-roledescription="carousel" aria-label="Team photos" data-slideshow>
             <div class="mslides-stage">
-              <figure class="mslides-slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+              <figure class="mslides-slide is-active" aria-roledescription="slide" aria-label="1 of 6">
+                <img src="res/photos/aeroshell-coating.avif" alt="Three team members in protective suits and respirators coating the aeroshell mold" width="1300" height="1592" style="object-position:50% 70%" loading="lazy" decoding="async" draggable="false"/>
+              </figure>
+              <figure class="mslides-slide" aria-roledescription="slide" aria-label="2 of 6" aria-hidden="true">
                 <img src="res/podtransport.avif" alt="Team members wheeling the pod down a hallway" width="757" height="1008" style="object-position:50% 72%" loading="lazy" decoding="async" draggable="false"/>
               </figure>
-              <figure class="mslides-slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
-                <img src="res/2025springhyperloop.avif" alt="The Cornell Hyperloop team posing on a wide staircase" width="1068" height="712" style="object-position:56% 50%" loading="lazy" decoding="async" draggable="false"/>
+              <figure class="mslides-slide" aria-roledescription="slide" aria-label="3 of 6" aria-hidden="true">
+                <img src="res/photos/competition-display.avif" alt="Three team members beside a Cornell Hyperloop banner and design poster" width="1500" height="1250" style="object-position:50% 50%" loading="lazy" decoding="async" draggable="false"/>
               </figure>
-              <figure class="mslides-slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
-                <img src="res/competitionphotowithpod.webp" alt="Five team members standing behind the pod in a large hall" width="900" height="1200" style="object-position:50% 64%" loading="lazy" decoding="async" draggable="false"/>
+              <figure class="mslides-slide" aria-roledescription="slide" aria-label="4 of 6" aria-hidden="true">
+                <img src="res/photos/pod-atrium-overhead.avif" alt="Overhead view of three team members working around the pod and a table of parts" width="1600" height="999" style="object-position:22% 50%" loading="lazy" decoding="async" draggable="false"/>
+              </figure>
+              <figure class="mslides-slide" aria-roledescription="slide" aria-label="5 of 6" aria-hidden="true">
+                <img src="res/photos/lim-core.avif?v=2" alt="Slotted steel core of our custom linear induction motor on a workbench, before its coils are wound" width="2048" height="1536" style="object-position:55% 50%" loading="lazy" decoding="async" draggable="false"/>
+              </figure>
+              <figure class="mslides-slide" aria-roledescription="slide" aria-label="6 of 6" aria-hidden="true">
+                <img src="res/photos/steam-locomotive.avif" alt="Five team members standing in front of a black steam locomotive" width="1400" height="1315" style="object-position:62% 50%" loading="lazy" decoding="async" draggable="false"/>
               </figure>
               <span class="m-shade" aria-hidden="true"></span>
               <span class="m-tag" aria-hidden="true">Inside the Team</span>
-              <span class="m-meta" aria-hidden="true"><span data-slide-num>01</span> / 03</span>
+              <span class="m-meta" aria-hidden="true"><span data-slide-num>01</span> / 06</span>
               <div class="mslides-dots">
                 <button type="button" class="mslides-dot" aria-label="Show photo 1" aria-current="true"></button>
                 <button type="button" class="mslides-dot" aria-label="Show photo 2"></button>
                 <button type="button" class="mslides-dot" aria-label="Show photo 3"></button>
+                <button type="button" class="mslides-dot" aria-label="Show photo 4"></button>
+                <button type="button" class="mslides-dot" aria-label="Show photo 5"></button>
+                <button type="button" class="mslides-dot" aria-label="Show photo 6"></button>
               </div>
             </div>
             <div class="mslides-bar">
               <p class="mslides-caps" aria-hidden="true">
-                <span class="mslides-cap is-active">Team members carefully moving the pod down the hall.</span>
-                <span class="mslides-cap">The spring 2025 team on the Upson Hall stairs.</span>
-                <span class="mslides-cap">Team members with the pod at competition.</span>
+                <span class="mslides-cap is-active">Suited up to coat the mold for the pod's aeroshell.</span>
+                <span class="mslides-cap">Carefully moving the pod down the hall.</span>
+                <span class="mslides-cap">Presenting our pod design, subsystem by subsystem.</span>
+                <span class="mslides-cap">Working on the pod between tables of parts and tools.</span>
+                <span class="mslides-cap">The core of our pod's motor, before the coils go on.</span>
+                <span class="mslides-cap">A stop to see how trains used to do it.</span>
               </p>
               <div class="mslides-nav">
                 <button type="button" class="mslides-btn" data-slide-prev aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg></button>
@@ -466,7 +480,7 @@
           <div class="mvideo-card group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden">
             <div class="mvideo">
               <button type="button" class="mvideo-play" data-yt="Kyc69w9Pzhw" data-title="Cornell Hyperloop Crowdfunding 2025" aria-label="Play video: Cornell Hyperloop Crowdfunding 2025">
-                <img src="res/poddemothumb.avif" alt="" loading="lazy" decoding="async"/>
+                <img src="res/2025springhyperloop.avif" alt="" width="1068" height="712" loading="lazy" decoding="async"/>
                 <span class="m-shade" aria-hidden="true"></span>
                 <span class="m-tag">Meet the Team</span>
                 <span class="m-meta">Video · 2025</span>
