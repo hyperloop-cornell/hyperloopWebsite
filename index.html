@@ -25,7 +25,7 @@
 <link rel="preload" href="res/fonts/space_grotesk/spacegrotesk-variablefont_wght.subset.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="res/tw.css?v=9"/>
 <link rel="stylesheet" href="res/ui.css?v=1"/>
-<link rel="stylesheet" href="res/pod-hero.css?v=1"/>
+<link rel="stylesheet" href="res/pod-hero.css?v=2"/>
 <style>
   @font-face{font-family:'Material Symbols Outlined';src:url('res/fonts/material-symbols-outlined.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Inter';src:url('res/fonts/inter/inter-variablefont_opsz,wght.subset.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -159,6 +159,85 @@
     .press-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
     .press-card__date { display: none; }
   }
+  /* Project Mission: a plain-language "What's a hyperloop?" explainer.
+     Row 1: copy + photo slideshow. Row 2: crowdfunding video (left from 1024px) + copy.
+     Copy comes first in each row's markup, so phones read text, then media. */
+  .mission-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+  .mission-row + .mission-row { margin-top: 112px; }
+  @media (min-width: 1024px) {
+    .mission-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; }
+    .mission-row--flip > .mission-media { order: -1; }
+  }
+  /* Single column: keep lines a comfortable reading length and the media from outgrowing its images */
+  @media (max-width: 1023px) { .mission-copy, .mission-media { max-width: 680px; } }
+  @media (max-width: 767px) { .mission-row + .mission-row { margin-top: 80px; } }
+  .mission-copy > p { font-size: 18px; line-height: 1.7; color: #e4beb9; }
+  .mission-copy > p + p { margin-top: 20px; }
+  .mission-subhead { margin-bottom: 20px; }
+  .mission-copy > p.mission-points-label { margin: 36px 0 6px; font-size: 13px; line-height: 1; color: #e4beb9; }
+  .mission-points { list-style: none; margin: 0; padding: 0; }
+  .mission-points li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; padding: 18px 0; border-top: 1px solid #5b403d; }
+  .mp-idx { font: 600 14px/1 'Space Grotesk', sans-serif; letter-spacing: .1em; color: #ffb4ac; padding-top: 6px; }
+  .mp-title { font: 600 19px/1.3 'Space Grotesk', sans-serif; color: #dce1fb; margin: 0 0 4px; }
+  .mp-text { font-size: 16px; line-height: 1.6; color: #e4beb9; }
+
+  /* Label + meta over a photo, with a navy shade so they stay legible on bright images */
+  .m-shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(7 13 31 / .72), rgb(7 13 31 / 0) 88px),
+                linear-gradient(to top, rgb(7 13 31 / .55), rgb(7 13 31 / 0) 72px); }
+  .m-tag, .m-meta { position: absolute; top: 16px; z-index: 3; font-family: 'Space Grotesk', sans-serif; font-weight: 600; line-height: 1; text-transform: uppercase; pointer-events: none; }
+  .m-tag { left: 16px; font-size: 13px; letter-spacing: .16em; color: #ffb4ac; }
+  .m-meta { right: 16px; font-size: 12px; letter-spacing: .14em; color: #dce1fb; font-variant-numeric: tabular-nums; }
+
+  /* Photo slideshow */
+  /* Square on phones and beside the copy (two of the three photos are portrait); 4:3 in the wide single column */
+  .mslides-stage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #070d1f; cursor: pointer;
+    touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  @media (min-width: 640px) and (max-width: 1023px) { .mslides-stage { aspect-ratio: 4 / 3; } }
+  .mslides-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .6s ease; }
+  .mslides-slide.is-active { opacity: 1; }
+  .mslides-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04);
+    transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); -webkit-user-drag: none; }
+  .mslides-slide.is-active img { transform: none; }
+  .mslides-dots { position: absolute; left: 16px; right: 16px; bottom: 6px; z-index: 3; display: flex; gap: 6px; }
+  .mslides-dot { position: relative; flex: 1; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .mslides-dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px;
+    background: rgb(220 225 251 / .4); transition: background .3s; }
+  .mslides-dot:hover::before { background: rgb(220 225 251 / .75); }
+  .mslides-dot[aria-current="true"]::before { background: #d22b2b; }
+  .mslides-dot:focus-visible, .mslides-btn:focus-visible { outline: 2px solid #efb8af; outline-offset: 2px; }
+  .mslides-bar { display: flex; align-items: center; gap: 16px; padding: 16px; }
+  /* Captions share one grid cell, so the bar is always as tall as the longest one (no jump between slides) */
+  .mslides-caps { flex: 1; min-width: 0; display: grid; font-size: 16px; line-height: 1.6; color: #e4beb9; }
+  .mslides-cap { grid-area: 1 / 1; align-self: center; opacity: 0; transition: opacity .4s ease; }
+  .mslides-cap.is-active { opacity: 1; }
+  .mslides-nav { display: flex; gap: 8px; flex: none; }
+  .mslides-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #5b403d; background: transparent;
+    color: #dce1fb; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
+  .mslides-btn:hover { border-color: #ffb4ac; color: #ffb4ac; background: rgb(255 180 172 / .06); }
+  .mslides-btn svg { width: 16px; height: 16px; }
+  /* Narrow cards: caption gets the full width, arrows drop to their own row */
+  @media (max-width: 559px) {
+    .mslides-bar { flex-wrap: wrap; gap: 12px; }
+    .mslides-caps { flex-basis: 100%; }
+  }
+  .mslides-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Video: thumbnail button, replaced by the YouTube player on click */
+  .mvideo { position: relative; aspect-ratio: 16 / 9; background: #070d1f; }
+  .mvideo-play { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .mvideo-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mvideo-play:focus-visible { outline: 2px solid #efb8af; outline-offset: -2px; }
+  .mvideo-icon { position: absolute; left: 50%; top: 50%; z-index: 3; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+    border-radius: 50%; background: rgb(210 43 43 / .9); transition: background-color .2s, transform .3s var(--hl-spring, ease); }
+  .mvideo-play:hover .mvideo-icon, .mvideo-play:focus-visible .mvideo-icon { background: #d22b2b; transform: scale(1.08); }
+  .mvideo-icon svg { width: 30px; height: 30px; margin-left: 4px; fill: #fbefed; }
+  .mvideo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mslides-slide, .mslides-slide img, .mslides-cap, .mvideo-icon { transition: none; }
+    .mslides-slide img { transform: none; }
+  }
   .cad-parallax-layer {
     --base-x: 0px;
     --base-y: 0px;
@@ -215,8 +294,8 @@
         <div class="ph-side">
           <p class="ph-lede ph-in ph-in--4">Cornell's student lead project team designing and innovating hyperloop pods at the frontier of transport technology.</p>
           <div class="ph-actions ph-in ph-in--5">
-            <a href="#project-mission" class="btn btn-primary btn-lg"><span class="btn-label">Our Mission</span><span class="btn-cell"><svg class="rot-90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-            <a href="subteams.html" class="btn btn-glass btn-lg">Subteams</a>
+            <a href="#project-mission" class="btn btn-primary"><span class="btn-label">What's a Hyperloop?</span><span class="btn-cell"><svg class="rot-90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+            <a href="subteams.html" class="btn btn-glass">Subteams</a>
           </div>
         </div>
       </div>
@@ -287,63 +366,83 @@
         <span class="w-8 h-[1px] bg-primary block"></span>
         Project Mission
       </span>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-16">
-        <div>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-6">The Fifth Mode <br/> of Transport</h2>
-          <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
-            Cornell Hyperloop is engineering the "fifth mode of transport": a high-speed transit system designed to move pods through low-pressure vacuum tubes. By eliminating air resistance and surface friction, we are building the foundation for sustainable, 700-mph ground travel.
-          </p>
+      <!-- Written for non-engineers: what a hyperloop is, then what our team builds. Styles: .mission-* / .mslides / .mvideo above. -->
+      <div class="mission-row">
+        <div class="mission-copy">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-6">What's a <br/> Hyperloop?</h2>
+          <p>Picture a train that could travel faster than a passenger jet. A hyperloop would carry people between cities in a small capsule, called a pod, that rides through a long, sealed tube at up to 700 miles per hour. A four-hour drive could become a trip of under an hour.</p>
+          <p class="mission-points-label font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">How it goes so fast</p>
+          <ol class="mission-points">
+            <li><span class="mp-idx" aria-hidden="true">01</span><div><h3 class="mp-title">Almost no air</h3><p class="mp-text">Most of the air is pumped out of the tube, so there's almost no wind pushing back against the pod.</p></div></li>
+            <li><span class="mp-idx" aria-hidden="true">02</span><div><h3 class="mp-title">Floats on magnets</h3><p class="mp-text">Instead of rolling on wheels, the pod hovers just above the track, so nothing rubs against it to slow it down.</p></div></li>
+            <li><span class="mp-idx" aria-hidden="true">03</span><div><h3 class="mp-title">Runs on electricity</h3><p class="mp-text">An electric motor pushes the pod forward using magnetic force. No engine, no fuel and no exhaust.</p></div></li>
+          </ol>
         </div>
-        <!-- Video Card -->
-        <div class="group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden">
-          <span class="absolute top-3 left-3 font-label-caps text-label-caps text-primary tracking-widest uppercase z-20">Pod Demo</span>
-          <span class="absolute top-3 right-3 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors z-20">Test Track</span>
-          <div class="relative aspect-video bg-surface-container-lowest cursor-pointer" id="yt-facade" onclick="this.innerHTML='<iframe class=\'w-full h-full\' src=\'https://www.youtube.com/embed/Kyc69w9Pzhw?autoplay=1\' title=\'Pod Demo\' frameborder=\'0\' allow=\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\' allowfullscreen></iframe>';this.onclick=null;">
-            <img src="res/poddemothumb.avif" alt="Pod Demo video thumbnail" class="w-full h-full object-cover" loading="lazy" decoding="async"/>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-16 h-16 bg-primary-container/90 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
-                <svg viewBox="0 0 24 24" class="w-8 h-8 fill-on-primary ml-1"><path d="M8 5v14l11-7z"/></svg>
+
+        <!-- Photo slideshow: click/tap the photo or use the arrows, dots, swipe or arrow keys. Script at the end of the page. -->
+        <div class="mission-media">
+          <div class="mslides group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden" role="region" aria-roledescription="carousel" aria-label="Team photos" data-slideshow>
+            <div class="mslides-stage">
+              <figure class="mslides-slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+                <img src="res/podtransport.avif" alt="Team members wheeling the pod down a hallway" width="757" height="1008" style="object-position:50% 72%" loading="lazy" decoding="async" draggable="false"/>
+              </figure>
+              <figure class="mslides-slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+                <img src="res/2025springhyperloop.avif" alt="The Cornell Hyperloop team posing on a wide staircase" width="1068" height="712" style="object-position:56% 50%" loading="lazy" decoding="async" draggable="false"/>
+              </figure>
+              <figure class="mslides-slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+                <img src="res/competitionphotowithpod.webp" alt="Five team members standing behind the pod in a large hall" width="900" height="1200" style="object-position:50% 64%" loading="lazy" decoding="async" draggable="false"/>
+              </figure>
+              <span class="m-shade" aria-hidden="true"></span>
+              <span class="m-tag" aria-hidden="true">Inside the Team</span>
+              <span class="m-meta" aria-hidden="true"><span data-slide-num>01</span> / 03</span>
+              <div class="mslides-dots">
+                <button type="button" class="mslides-dot" aria-label="Show photo 1" aria-current="true"></button>
+                <button type="button" class="mslides-dot" aria-label="Show photo 2"></button>
+                <button type="button" class="mslides-dot" aria-label="Show photo 3"></button>
               </div>
             </div>
+            <div class="mslides-bar">
+              <p class="mslides-caps" aria-hidden="true">
+                <span class="mslides-cap is-active">Team members carefully moving the pod down the hall.</span>
+                <span class="mslides-cap">The spring 2025 team on the Upson Hall stairs.</span>
+                <span class="mslides-cap">Team members with the pod at competition.</span>
+              </p>
+              <div class="mslides-nav">
+                <button type="button" class="mslides-btn" data-slide-prev aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4"/></svg></button>
+                <button type="button" class="mslides-btn" data-slide-next aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+              </div>
+              <span class="mslides-live" aria-live="polite"></span>
+            </div>
+            <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
           </div>
-          <div class="p-4">
-            <p class="font-body-md text-body-md text-on-surface-variant">Watch our scale-model pod in action — magnetic levitation and LIM propulsion on the test track.</p>
-          </div>
-          <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
       </div>
 
-      <!-- Media Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+      <div class="mission-row mission-row--flip">
+        <div class="mission-copy">
+          <h3 class="mission-subhead font-headline-md text-headline-md text-on-surface uppercase">Where We Come In</h3>
+          <p>A real hyperloop would run for hundreds of miles, far more than a college campus can hold. So we build a smaller, working version of the pod to figure out how to make it float on magnets and push it forward without wheels or an engine.</p>
+          <p>Our engineering students design, build and test the pod themselves, from its metal frame to its circuit boards, while our business team raises the money to make it happen. Then we take it to competitions in Texas and Europe, where we go up against university teams from around the world. It's real, hands-on work on what could become the next great way to travel.</p>
+        </div>
 
-        <!-- CAD Card -->
-        <div class="group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden">
-          <span class="absolute top-3 left-3 font-label-caps text-label-caps text-primary tracking-widest uppercase z-20">2025 Pod CAD</span>
-          <span class="absolute top-3 right-3 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors z-20">Full Assembly</span>
-          <div class="relative aspect-video overflow-hidden">
-            <img src="res/podcad2025.avif" alt="2025 Pod CAD model" class="w-full h-full object-contain bg-surface-container-lowest group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"/>
-            <div class="absolute inset-0 bg-surface/40 group-hover:bg-transparent transition-all duration-300"></div>
-            <!-- Hover overlay -->
-            <div class="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="flex gap-3">
-                <span class="font-label-caps text-label-caps text-on-surface bg-surface-container/90 px-3 py-1 border border-outline-variant">Maglev System</span>
-                <span class="font-label-caps text-label-caps text-on-surface bg-surface-container/90 px-3 py-1 border border-outline-variant">LIM Drive</span>
-                <span class="font-label-caps text-label-caps text-on-surface bg-surface-container/90 px-3 py-1 border border-outline-variant">Chassis</span>
-              </div>
+        <!-- Crowdfunding video: a thumbnail button that swaps itself for the YouTube player on click -->
+        <div class="mission-media">
+          <div class="group relative border border-outline-variant bg-surface-container hover:border-primary transition-colors duration-300 overflow-hidden">
+            <div class="mvideo">
+              <button type="button" class="mvideo-play" data-yt="Kyc69w9Pzhw" data-title="Cornell Hyperloop Crowdfunding 2025" aria-label="Play video: Cornell Hyperloop Crowdfunding 2025">
+                <img src="res/poddemothumb.avif" alt="" loading="lazy" decoding="async"/>
+                <span class="m-shade" aria-hidden="true"></span>
+                <span class="m-tag">Meet the Team</span>
+                <span class="m-meta">Video · 2025</span>
+                <span class="mvideo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
             </div>
+            <div class="p-4">
+              <p class="font-body-md text-body-md text-on-surface-variant">Meet the team and see what we're building in our 2025 crowdfunding video.</p>
+            </div>
+            <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
           </div>
-          <div class="p-4">
-            <p class="font-body-md text-body-md text-on-surface-variant">Full assembly CAD of our 2025 competition pod, integrating levitation, propulsion, and structural subsystems.</p>
-          </div>
-          <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
         </div>
-
-        <div>
-          <p class="font-body-lg text-body-lg text-on-surface-variant">
-            Our team contributes to this global vision by designing and prototyping autonomous, scale-model pods. We focus on mastering the two core challenges of hyperloop physics: Magnetic Levitation to eliminate contact with the track, and Linear Induction Motors (LIM) to provide efficient electromagnetic propulsion. Through hands-on research and iterative testing, we bridge the gap between theoretical physics and the future of scalable infrastructure.
-          </p>
-        </div>
-
       </div>
     </div>
   </section>
@@ -490,6 +589,55 @@ fetch('res/members.json').then(function(r){return r.json()}).then(function(d){
     el.textContent=people.filter(function(p){return keys.indexOf(p.subteam)>-1}).length;
   });
 }).catch(function(){});
+
+// Project Mission photo slideshow: click/tap the photo for the next one; arrows, dots, swipe and arrow keys also work
+document.querySelectorAll('[data-slideshow]').forEach(function(root){
+  var slides = root.querySelectorAll('.mslides-slide');
+  var caps = root.querySelectorAll('.mslides-cap');
+  var dots = root.querySelectorAll('.mslides-dot');
+  var stage = root.querySelector('.mslides-stage');
+  var num = root.querySelector('[data-slide-num]');
+  var live = root.querySelector('.mslides-live');
+  var n = slides.length, cur = 0;
+  function go(i){
+    cur = (i + n) % n;
+    slides.forEach(function(s, k){ s.classList.toggle('is-active', k === cur); if (k === cur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+    caps.forEach(function(c, k){ c.classList.toggle('is-active', k === cur); });
+    dots.forEach(function(d, k){ if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    num.textContent = (cur < 9 ? '0' : '') + (cur + 1);
+    live.textContent = 'Photo ' + (cur + 1) + ' of ' + n + ': ' + caps[cur].textContent;
+  }
+  root.querySelector('[data-slide-prev]').addEventListener('click', function(){ go(cur - 1); });
+  root.querySelector('[data-slide-next]').addEventListener('click', function(){ go(cur + 1); });
+  dots.forEach(function(d, k){ d.addEventListener('click', function(e){ e.stopPropagation(); go(k); }); });
+  // A horizontal swipe on the photo goes back/forward; a plain click or tap goes forward
+  var x0 = null, swiped = false;
+  stage.addEventListener('pointerdown', function(e){ x0 = e.clientX; swiped = false; });
+  stage.addEventListener('pointercancel', function(){ x0 = null; });
+  stage.addEventListener('pointerup', function(e){
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); }
+  });
+  stage.addEventListener('click', function(){ if (swiped) { swiped = false; return; } go(cur + 1); });
+  root.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+});
+
+// Crowdfunding video: swap the thumbnail button for the YouTube player
+document.querySelectorAll('[data-yt]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.title = btn.getAttribute('data-title');
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    btn.replaceWith(f);
+    f.focus();
+  });
+});
 </script>
 <script>
 (function(){
