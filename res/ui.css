@@ -375,6 +375,7 @@
   .hl-footer-icons a { display: flex; }
 }
 @media (min-width: 1024px) { .hl-footer-links { flex-direction: row; gap: 32px; } }
+@media (min-width: 1440px) { .hl-footer .hl-footer-links a, .hl-footer .text-xs { font-size: 14px; } }
 
 /* Room for the fixed header (bar + 1px border) before shared.js measures it and sets the same value
    inline. Without it the whole page drops by the header's height after first paint (layout shift). */
