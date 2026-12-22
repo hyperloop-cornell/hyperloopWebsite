@@ -22,6 +22,7 @@
   --ph-hdr: 65px;                      /* fixed site header: ui.css .hl-nav-bar height + its 1px border */
   --ph-pad: 24px;                      /* side padding */
   --ph-vh: 100vh;                      /* 100svh where supported (below) */
+  --ph-f: clamp(38px, 5.5vw, 96px);    /* headline size (narrowed to fit short screens below) */
 
   /* Geometry of the renders (re-render => update these) */
   --ph-ar: 2654 / 677;
@@ -48,7 +49,8 @@
 .ph-ring .ring-spin { transform-origin: 310px 310px; }
 
 /* ---------- Layout: one grid for text and pod ----------
-   Headline top-left, lede + buttons top-right on the headline's baseline, pod full width underneath:
+   Headline top-left; lede and buttons top-right, each starting on the cap line of one headline line
+   (see "Desktop" below), so the row has two horizontal axes. Pod full width underneath:
    its tail lines up with the headline's left edge and its nose with the buttons' right edge. */
 .ph-inner {
   position: relative;
@@ -64,8 +66,7 @@
 }
 .ph-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 40px; }
 .ph-head { flex: 1 1 480px; min-width: 0; }
-/* As wide as the two buttons side by side; the lede keeps its own 440px measure */
-.ph-side { flex: 0 1 auto; min-width: 0; padding-bottom: 6px; }
+.ph-side { flex: 0 1 auto; min-width: 0; }
 
 .ph-eyebrow {
   display: flex;
@@ -84,7 +85,7 @@
   margin: 0;
   font-family: Inter, sans-serif;
   font-weight: 800;
-  font-size: clamp(38px, 5.5vw, 96px);
+  font-size: var(--ph-f);
   line-height: .96;
   letter-spacing: -.04em;
   text-transform: uppercase;
@@ -93,6 +94,9 @@
 .ph-title-accent { color: var(--ph-accent); }
 .ph-lede { max-width: 440px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--ph-body); }
 .ph-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+/* Buttons share out the column's width, so they start and end on its edges */
+.ph-actions .btn { flex: 1 1 auto; justify-content: center; }
+.ph-actions .btn-label { flex: 1; justify-content: center; }
 
 /* ---------- Pod stage ---------- */
 /* Bottom padding = callout labels + readout. Also the container the callouts query: when the stage is
@@ -295,34 +299,49 @@
    buttons or the spacing change):
      --ph-v     .ph-inner padding + .ph-podwrap margin-top and padding-bottom
      --ph-e     the rest of .ph-row's height: eyebrow, and the side column when it stacks underneath
-     --ph-side  the side column's height when it sits beside the headline (desktop)
    For the fit, the headline is .06 x the content width (about what 5.5vw gives at full width), so
    the text row is --ph-e + 1.92 x .06 x width tall (line-height .96 x 2 lines) and the pod width / ar. */
 @media (min-width: 768px) and (min-height: 480px) {
   .ph {
     --ph-v: 132px;
     --ph-e: 37px;
-    --ph-side: 160px;
     --ph-min: 1016px;
     --ph-h: calc(var(--ph-vh) - var(--ph-hdr));
-    --ph-fit: min((var(--ph-h) - var(--ph-v) - var(--ph-e)) / (1.92 * .06 + 1 / (var(--ph-ar))),
-                  (var(--ph-h) - var(--ph-v) - var(--ph-side)) * (var(--ph-ar)));
+    --ph-fit: calc((var(--ph-h) - var(--ph-v) - var(--ph-e)) / (1.92 * .06 + 1 / (var(--ph-ar))));
     --ph-w: max(var(--ph-min), var(--ph-fit));
     --ph-f: min(clamp(38px, 5.5vw, 96px), .06 * var(--ph-w));
   }
   .ph-inner { max-width: min(1440px, var(--ph-w) + 2 * var(--ph-pad)); }
-  .ph-title { font-size: var(--ph-f); }
   .ph-podwrap {
     width: 100%;
-    max-width: max(60%, (var(--ph-h) - var(--ph-v) - max(var(--ph-e) + 1.92 * var(--ph-f), var(--ph-side))) * (var(--ph-ar)));
+    max-width: max(60%, (var(--ph-h) - var(--ph-v) - (var(--ph-e) + 1.92 * var(--ph-f))) * (var(--ph-ar)));
     margin-inline: auto;
   }
+}
+
+/* ---------- Desktop: two shared axes ----------
+   The side column is exactly as tall as the headline's two lines and split into the same two rows:
+   lede on REVOLUTIONIZING's cap line, buttons on TRANSPORTATION's cap line and (once the caps are 48px
+   tall) its baseline. From Inter's metrics, the cap line sits .1165em into a line box at line-height
+   .96 and .387em at 1.5; caps are .727em tall. */
+@media (min-width: 1112px) {
+  .ph-row { flex-wrap: nowrap; }
+  .ph-head { flex: none; }
+  .ph-side {
+    flex: 0 1 540px;
+    display: grid;
+    grid-template-rows: repeat(2, calc(.96 * var(--ph-f)));
+    align-items: start;
+  }
+  .ph-lede { max-width: none; margin-top: calc(.1165 * var(--ph-f) - .387em); font-size: clamp(16px, .215 * var(--ph-f), 17px); line-height: 1.5; }
+  .ph-actions { flex-wrap: nowrap; gap: 12px; margin-top: calc(.1165 * var(--ph-f)); }
+  .ph-actions .btn { min-height: max(48px, .727 * var(--ph-f)); }
 }
 
 /* Tablet: the headline no longer fits beside the lede, so the text stacks above the pod. The callout
    labels lose their sub-lines here (container query above), so they need less room. */
 @media (max-width: 1111.98px) {
-  .ph { --ph-v: 112px; --ph-e: 229px; --ph-side: 0px; --ph-min: 640px; }
+  .ph { --ph-v: 112px; --ph-e: 229px; --ph-min: 640px; }
   .ph-head { flex-basis: 100%; }
   .ph-podwrap { padding-bottom: 56px; }
 }
@@ -330,7 +349,8 @@
    keeps the pod in the first view. */
 @media (min-width: 960px) and (max-width: 1111.98px) {
   .ph { --ph-e: 157px; --ph-min: 840px; }
-  .ph-side { flex-basis: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .ph-side { flex-basis: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+  .ph-lede { margin-top: -.437em; } /* its cap line on the buttons' top edge */
   .ph-actions { flex: none; margin-top: 0; }
 }
 /* Phones: text stacks, the pod goes edge to edge, no callouts. The headline is sized so its longest
@@ -343,7 +363,7 @@
   .ph-podwrap { margin: 28px calc(-1 * var(--ph-pad)) 0; padding-bottom: 16px; }
   .ph-co { visibility: hidden; }
 }
-@media (max-width: 359.98px) { .ph-eyebrow { letter-spacing: .3em; } } /* keep it on one line */
+@media (max-width: 359.98px) { .ph-eyebrow { letter-spacing: .3em; } .ph-actions .btn-label { padding: 0 12px; } } /* keep both on one line, inside the column */
 
 /* ---------- Reduced motion: final frame only ---------- */
 @media (prefers-reduced-motion: reduce) {
