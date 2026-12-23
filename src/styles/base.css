@@ -1,0 +1,55 @@
+@font-face { font-family: 'Inter'; src: url('/fonts/inter.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/fonts/space-grotesk.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Material Symbols Outlined'; src: url('/fonts/material-symbols.woff2') format('woff2'); font-display: block; }
+
+/* The fallbacks are system fonts scaled to the web fonts' width and height, so text doesn't move when those load */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('Roboto'); font-weight: 400 600; size-adjust: 105.3%; ascent-override: 92%; descent-override: 22.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial Bold'), local('Roboto Bold'); font-weight: 700 800; size-adjust: 98.4%; ascent-override: 98.5%; descent-override: 24.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Grotesk Fallback'; src: local('Arial'), local('Roboto'); font-weight: 400 500; size-adjust: 91.6%; ascent-override: 107.5%; descent-override: 31.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Space Grotesk Fallback'; src: local('Arial Bold'), local('Roboto Bold'); font-weight: 600 700; size-adjust: 90.8%; ascent-override: 108.4%; descent-override: 32.2%; line-gap-override: 0%; }
+
+:root {
+  --font-text: 'Inter', 'Inter Fallback', sans-serif;
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
+  --nav-h: 64px; /* header bar, without its 1px border */
+  --hl-navy-950: #0F1323;
+  --hl-navy-800: #1E2233;
+  --hl-edge: #2A3047;
+  --hl-red: #D22B2B; /* matches text-primary-container ("Transportation" on landing) */
+  --hl-red-hi: #D22B2B;
+  --hl-red-hover: #B92424;
+  --hl-red-deep: #A01E1E;
+  --hl-red-cell: #7F1818;
+  --hl-lavender: #DEE1F9;
+  --hl-rose: #DBC0BA;
+  --hl-salmon: #EFB8AF;
+  --hl-blush: #FBEFED;
+  --hl-ease: cubic-bezier(.65, 0, .35, 1);
+  --hl-spring: cubic-bezier(.34, 1.45, .64, 1);
+}
+@media (min-width: 1280px) { :root { --nav-h: 88px; } }
+
+/* Only the icons in the subset font exist; an unknown name shows as plain text */
+.material-symbols-outlined {
+  display: inline-block;
+  font: normal 24px/1 'Material Symbols Outlined';
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body { background: #0c1324; color: #dce1fb; overflow-x: hidden; overflow-x: clip; }
+
+.grid-overlay {
+  background-image: linear-gradient(to right, rgb(255 255 255 / .05) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / .05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.scan-line { background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(210 43 43 / .03) 2px 4px); }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
+.fade-up { animation: fade-up .6s ease both; }
+.fade-up-2 { animation: fade-up .6s .15s ease both; }
+.fade-up-3 { animation: fade-up .6s .3s ease both; }

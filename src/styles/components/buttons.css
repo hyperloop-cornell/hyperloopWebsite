@@ -1,0 +1,147 @@
+/* ---------- Buttons: shared ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:focus-visible { outline: 2px solid var(--hl-salmon); outline-offset: 3px; }
+.btn svg, .btn .material-symbols-outlined { flex-shrink: 0; }
+.btn .material-symbols-outlined { font-size: 18px; }
+.btn > svg { width: 16px; height: 16px; }
+
+/* ---------- Primary: red fill, split top-right corner ---------- */
+.btn-primary {
+  --cut: 28px;
+  --tri: 22px;
+  color: var(--hl-blush);
+}
+.btn-primary::before { /* body */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--hl-red-hi) 0%, var(--hl-red) 60%);
+  box-shadow: inset 0 1px 0 rgba(251, 239, 237, .28);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  transition: clip-path 220ms ease;
+}
+.btn-primary::after { /* detached corner triangle */
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--tri);
+  height: var(--tri);
+  background: var(--hl-red-hi);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transition: width 220ms ease, height 220ms ease;
+  pointer-events: none;
+}
+.btn-primary:hover, .btn-primary:focus-visible { --cut: 20px; --tri: 12px; }
+.btn-primary:hover::before, .btn-primary:focus-visible::before {
+  background: linear-gradient(180deg, var(--hl-red-hover) 0%, var(--hl-red-deep) 100%);
+}
+
+.btn-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px 0 28px;
+}
+/* Arrow cell on the right of a primary button */
+.btn-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  border-left: 1px solid rgba(251, 239, 237, .24);
+  background: transparent;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  transition: background 220ms ease, clip-path 220ms ease;
+}
+.btn-cell svg { width: 16px; height: 16px; }
+/* Darken only when the cursor is over the cell itself (keyboard focus still darkens it) */
+.btn-primary .btn-cell:hover, .btn-primary:focus-visible .btn-cell { background: var(--hl-red-cell); }
+.btn-cell .rot-90 { transform: rotate(90deg); }
+
+/* Small primary (nav) */
+.btn-sm { min-height: 44px; font-size: 12px; }
+.btn-sm.btn-primary { --cut: 20px; --tri: 15px; }
+.btn-sm.btn-primary:hover, .btn-sm.btn-primary:focus-visible { --cut: 16px; --tri: 9px; }
+.btn-sm .btn-label { padding: 0 30px 0 26px; }
+
+/* Large primary: every dimension of the default x1.2 */
+.btn-lg { min-height: 58px; font-size: 15.6px; }
+.btn-lg.btn-primary { --cut: 34px; --tri: 26px; }
+.btn-lg.btn-primary:hover, .btn-lg.btn-primary:focus-visible { --cut: 24px; --tri: 14px; }
+.btn-lg .btn-label { padding: 0 29px 0 34px; }
+.btn-lg .btn-cell { width: 58px; }
+.btn-lg .btn-cell svg { width: 19px; height: 19px; }
+
+.btn-block { display: flex; width: 100%; }
+.btn-block .btn-label { flex: 1; justify-content: center; }
+
+/* ---------- Glass: frosted fill, four corner brackets ---------- */
+.btn-glass {
+  --arm: 6px;
+  --bc: rgba(239, 184, 175, .7);
+  align-items: center;
+  gap: 8px;
+  padding: 0 34px;
+  color: var(--hl-lavender);
+  /* Light tint, not navy: everything behind these buttons is already navy, so a
+     navy fill reads as a solid box. A faint lavender wash + light blur keeps the
+     photo / grid / scan-line texture visible, and the top highlight is the edge. */
+  background: rgba(222, 225, 249, .018);
+  box-shadow: inset 0 1px 0 rgba(251, 239, 237, .16);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  transition: background 250ms ease, color 250ms ease;
+}
+.btn-glass::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  color: var(--bc);
+  --h: var(--arm) 1.5px;
+  --v: 1.5px var(--arm);
+  background:
+    linear-gradient(currentColor, currentColor) left top / var(--h),
+    linear-gradient(currentColor, currentColor) left top / var(--v),
+    linear-gradient(currentColor, currentColor) right top / var(--h),
+    linear-gradient(currentColor, currentColor) right top / var(--v),
+    linear-gradient(currentColor, currentColor) left bottom / var(--h),
+    linear-gradient(currentColor, currentColor) left bottom / var(--v),
+    linear-gradient(currentColor, currentColor) right bottom / var(--h),
+    linear-gradient(currentColor, currentColor) right bottom / var(--v);
+  background-repeat: no-repeat;
+  transition: background-size 320ms var(--hl-ease), color 250ms ease;
+}
+.btn-glass:hover, .btn-glass:focus-visible {
+  --arm: 14px;
+  --bc: var(--hl-salmon);
+  color: var(--hl-blush);
+  background: rgba(222, 225, 249, .08);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::before, .btn-primary::after, .btn-cell, .btn-glass::after { transition: none !important; }
+}

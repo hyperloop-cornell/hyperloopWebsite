@@ -1,0 +1,101 @@
+/* Project Mission: a plain-language "What's a hyperloop?" explainer.
+   Row 1: copy + photo slideshow. Row 2: crowdfunding video (left from 1024px) + copy.
+   Copy comes first in each row's markup, so phones read text, then media. */
+.mission-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: start; }
+.mission-row + .mission-row { margin-top: 112px; }
+/* Side by side, the media fills the row: same top and bottom edge as the copy's box */
+@media (min-width: 1024px) {
+  .mission-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; }
+  .mission-row--flip > .mission-media { order: -1; }
+  .mission-row:not(.mission-row--flip) > .mission-media { align-self: stretch; }
+  .mslides { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+  .mslides > .mslides-stage { flex: 1; aspect-ratio: auto; }
+}
+/* Full width: the video card is a few px off the copy's height, so it takes up the difference */
+@media (min-width: 1280px) {
+  .mission-row--flip > .mission-media { align-self: stretch; }
+  .mvideo-card { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
+  .mvideo-card > .mvideo { flex: 1 0 auto; }
+}
+/* Single column: rules and media run to the column edge; only the text keeps a comfortable line length */
+@media (max-width: 1023px) { .mission-copy p { max-width: 680px; } }
+@media (max-width: 767px) { .mission-row + .mission-row { margin-top: 80px; } }
+.mission-copy > p { font-size: 18px; line-height: 1.7; color: #e4beb9; }
+.mission-copy > p + p { margin-top: 20px; }
+.mission-subhead { margin-bottom: 20px; }
+.mission-copy > p.mission-points-label { margin: 36px 0 6px; font-size: 13px; line-height: 1; color: #e4beb9; }
+.mission-points { list-style: none; margin: 0; padding: 0; }
+.mission-points li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 18px 0; border-top: 1px solid #5b403d; }
+.mission-points li:last-child { padding-bottom: 0; }
+.mp-idx { font: 600 14px/1 var(--font-display); letter-spacing: .1em; color: #ffb4ac; }
+.mp-title { font: 600 19px/1.3 var(--font-display); color: #dce1fb; margin: 0 0 4px; }
+.mp-text { font-size: 16px; line-height: 1.6; color: #e4beb9; }
+
+/* Label + meta over a photo, with a navy shade so they stay legible on bright images */
+.m-shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(7 13 31 / .72), rgb(7 13 31 / 0) 88px),
+              linear-gradient(to top, rgb(7 13 31 / .55), rgb(7 13 31 / 0) 72px); }
+.m-tag, .m-meta { position: absolute; top: 16px; z-index: 3; font-family: var(--font-display); font-weight: 600; line-height: 1; text-transform: uppercase; pointer-events: none; }
+.m-tag { left: 16px; font-size: 13px; letter-spacing: .16em; color: #ffb4ac; }
+.m-meta { right: 16px; font-size: 12px; letter-spacing: .14em; color: #dce1fb; font-variant-numeric: tabular-nums; }
+
+/* Photo slideshow */
+/* Square on phones and beside the copy (several photos are portrait); 4:3 in the wide single column */
+.mslides-stage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #070d1f; cursor: pointer;
+  touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 640px) and (max-width: 1023px) { .mslides-stage { aspect-ratio: 4 / 3; } }
+.mslides-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .6s ease; }
+.mslides-slide.is-active { opacity: 1; }
+.mslides-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04);
+  transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); -webkit-user-drag: none; }
+.mslides-slide.is-active img { transform: none; }
+.mslides-dots { position: absolute; left: 16px; right: 16px; bottom: 6px; z-index: 3; display: flex; gap: 6px; }
+.mslides-dot { position: relative; flex: 1; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.mslides-dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px;
+  background: rgb(220 225 251 / .4); transition: background .3s; }
+.mslides-dot:hover::before { background: rgb(220 225 251 / .75); }
+.mslides-dot[aria-current="true"]::before { background: #d22b2b; }
+.mslides-dot:focus-visible, .mslides-btn:focus-visible { outline: 2px solid #efb8af; outline-offset: 2px; }
+.mslides-bar { display: flex; align-items: center; gap: 16px; padding: 16px; }
+/* Captions share one grid cell, so the bar is always as tall as the longest one (no jump between slides) */
+.mslides-caps { flex: 1; min-width: 0; display: grid; font-size: 14px; line-height: 1.5; color: #e4beb9; }
+.mvideo-cap { padding: 12px 16px; font-size: 14px; line-height: 1.5; color: #e4beb9; }
+.mslides-cap { grid-area: 1 / 1; align-self: center; opacity: 0; transition: opacity .4s ease; }
+.mslides-cap.is-active { opacity: 1; }
+.mslides-nav { display: flex; gap: 8px; flex: none; }
+.mslides-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #5b403d; background: transparent;
+  color: #dce1fb; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
+.mslides-btn:hover { border-color: #ffb4ac; color: #ffb4ac; background: rgb(255 180 172 / .06); }
+.mslides-btn svg { width: 16px; height: 16px; }
+.mslides-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Video: thumbnail button, replaced by the YouTube player on click */
+.mvideo { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #070d1f; }
+.mvideo-play { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.mvideo-play img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.mvideo-play:focus-visible { outline: 2px solid #efb8af; outline-offset: -2px; }
+.mvideo-icon { position: absolute; left: 50%; top: 50%; z-index: 3; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  border-radius: 50%; background: rgb(210 43 43 / .9); transition: background-color .2s, transform .3s var(--hl-spring, ease); }
+.mvideo-play:hover .mvideo-icon, .mvideo-play:focus-visible .mvideo-icon { background: #d22b2b; transform: scale(1.08); }
+.mvideo-icon svg { width: 30px; height: 30px; margin-left: 4px; fill: #fbefed; }
+.mvideo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mslides-slide, .mslides-slide img, .mslides-cap, .mvideo-icon { transition: none; }
+  .mslides-slide img { transform: none; }
+}
+
+.cad-parallax-layer {
+  --base-x: 0px;
+  --base-y: 0px;
+  --base-scale: 1;
+  --base-rotate: 0deg;
+  --parallax-x: 0px;
+  --parallax-y: 0px;
+  --parallax-scale: 0;
+  --parallax-rotate: 0deg;
+  transform: translate3d(calc(var(--base-x) + var(--parallax-x)), calc(var(--base-y) + var(--parallax-y)), 0) scale(calc(var(--base-scale) + var(--parallax-scale))) rotate(calc(var(--base-rotate) + var(--parallax-rotate)));
+  transform-origin: center;
+  will-change: transform;
+  backface-visibility: hidden;
+}

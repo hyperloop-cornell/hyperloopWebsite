@@ -1,0 +1,161 @@
+/* ---------- Page alignment (.axis on <main>: subteam pages, Research & News) ----------
+   Every section uses the same edges: the left margin, a second column (.ax-row / third .ax-stats column)
+   and the right margin. Items in a row share one top and one bottom line. */
+.axis { --ax-gap: 32px; }
+@media (min-width: 1280px) { .axis { --ax-gap: 72px; } }
+@media (max-width: 767.98px) {
+  .axis .px-margin, .axis ~ .site-footer .px-margin { padding-left: 24px; padding-right: 24px; }
+}
+.ax-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.ax-block { margin-top: 64px; }
+.ax-fill { display: flex; flex-direction: column; }
+.ax-fill > :last-child { margin-top: auto; }
+.ax-media img, .ax-media video { display: block; width: 100%; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; }
+.ax-list { display: grid; gap: 12px; }
+.ax-list .material-symbols-outlined { margin-top: -5px; } /* centred on the 14px label beside it */
+.ax-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--ax-gap); }
+.axis .ax-stats .text-\[11px\] { font-size: 12px; letter-spacing: .03em; } /* one line each, so the row's lines match */
+.axis .ax-stats .text-headline-md { font-size: 20px; letter-spacing: -.01em; }
+.axis header h2 { text-wrap: balance; }
+.ax-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0; }
+.ax-back { gap: 8px; }
+.ax-back .material-symbols-outlined { width: 32px; } /* its text starts where the eyebrow's does */
+.ax-note { font: 600 12px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: #e4beb9; }
+
+@media (min-width: 1280px) { .ax-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--ax-gap); } }
+/* Side by side: text is trimmed to its cap line and last baseline, so it starts and ends level with the
+   media (Space Grotesk 1.2 / 1: .246em / .146em above the caps; Inter 1.6: .437em above, .436em below). */
+@media (min-width: 1024px) {
+  .ax-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ax-gap); }
+  .ax-copy > h2:first-child { margin-top: -.246em; }
+  .ax-fill > h1:first-child { margin-top: -.146em; }
+  .ax-copy > p:first-child, .ax-fill > p:first-child, .ax-partners > p { margin-top: -.437em; }
+  .ax-copy > p:last-child { margin-bottom: -.436em; }
+  .ax-list { grid-auto-rows: 1fr; }
+  .ax-media { min-height: 300px; }
+  .ax-media img, .ax-media video { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
+
+/* Business: photo starts on the Power Systems card's edge above it (24px card gutter) */
+@media (min-width: 1024px) {
+  .ax-business { column-gap: 24px; }
+  .ax-business > .ax-fill { padding-right: 40px; }
+  /* Thin outer frame, 16px off the photo; the frame sits on the row's edges */
+  .ax-business > .ax-media { margin: 16px; outline: 1px solid rgb(91 64 61 / .3); outline-offset: 15px; }
+}
+
+/* Track header: icon, name, rule and note on one line */
+.ax-track { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+.ax-track-rule { flex: 1; height: 1px; background: rgb(210 43 43 / .4); }
+
+/* Linked cards: title and note share a baseline, links share the card's last line */
+.ax-card { display: flex; flex-direction: column; }
+.ax-card .btn-link { margin-top: auto; align-self: flex-start; margin-bottom: -12px; }
+.ax-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+
+/* Three-up cards: note, title and text line up across the row even when a title wraps */
+.ax-cards .ax-note { display: block; margin-bottom: 14px; color: #ffb4ac; }
+@media (min-width: 768px) {
+  .ax-cards > * { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+}
+
+/* Paper: cover, then facts and actions pinned to the cover's top and bottom */
+.ax-doc { align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.ax-doc-side { display: flex; flex-direction: column; height: 100%; }
+.ax-facts { margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+.ax-facts > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid #5b403d; }
+.ax-facts > div:first-child { padding-top: 0; margin-top: -.387em; }
+.ax-facts dt { font: 600 12px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: #e4beb9; }
+.ax-facts dd { margin: 0; color: #dce1fb; }
+.ax-doc-actions { display: grid; gap: 8px; margin-top: auto; }
+.ax-doc-actions .btn { justify-content: center; }
+.ax-doc-actions .btn-label { flex: 1; justify-content: center; padding: 0 12px; }
+.ax-doc-actions .btn-glass { padding: 0 12px; }
+@media (min-width: 640px) and (max-width: 1023.98px) { .ax-doc { grid-template-columns: 208px 260px; } }
+@media (min-width: 1024px) { .ax-doc { column-gap: var(--ax-gap); } }
+@media (min-width: 1024px) and (max-width: 1279.98px) { .ax-facts > div { padding: 6px 0; } }
+/* Phones: facts beside the cover, buttons full width below both */
+@media (max-width: 639.98px) {
+  .ax-wide { display: none; }
+  .axis .ax-tight { letter-spacing: .08em; }
+  .ax-doc-side { display: contents; }
+  .ax-doc-actions { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ax-doc-actions .btn-primary { grid-column: 1 / -1; }
+}
+
+/* Numbered results: two columns on the page's column edges */
+.ax-results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--ax-gap); }
+.ax-results > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 20px 0; border-top: 1px solid #5b403d; }
+@media (min-width: 1024px) { .ax-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Call to action: buttons span the eyebrow's cap line to the heading's baseline */
+.ax-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.ax-cta > :first-child > :first-child { margin-bottom: 12px; }
+@media (min-width: 768px) {
+  .ax-cta { flex-direction: row; justify-content: space-between; }
+  .ax-cta > :last-child { margin-top: 2px; flex: none; }
+}
+
+/* Full desktop: body and label text one step up, as on the home page */
+@media (min-width: 1440px) {
+  .axis .text-body-lg { font-size: 20px; }
+  .axis .text-body-md { font-size: 18px; }
+  .axis .text-sm, .axis .text-\[14px\], .ax-facts { font-size: 16px; }
+  .axis .rc-row .text-sm { font-size: 14px; } /* fits the charts' label column */
+  .axis .text-xs { font-size: 14px; }
+  .axis .text-\[10px\] { font-size: 12px; }
+  .axis .text-\[11px\], .axis .pill, .ax-note { font-size: 13px; }
+}
+
+/* Hero height shared by Subteams, the subteam pages, Apply and Sponsors */
+.ax-hero { padding: 112px 0; }
+@media (min-width: 768px) {
+  .ax-hero { display: flex; align-items: center; min-height: 568px; padding: 64px 0; box-sizing: border-box; }
+  .ax-hero > .z-10 { width: 100%; }
+}
+/* Subteam pages: the photo sits right of the text and fades into the page, so more of it is in view */
+@media (max-width: 767.98px) { .ax-hero:has(> .ax-hero-media) { padding: 64px 0; } }
+@media (min-width: 1024px) {
+  .ax-hero > .ax-hero-media { left: auto; width: 66%; }
+  /* Subject sits at the photo's right: show it narrower, so it isn't cropped */
+  .ax-hero-media > .ax-hero-fit { width: 70%; margin-left: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
+}
+
+/* Subteams overview: wider rows on large screens, larger labels */
+.axis-wide .ax-note, .axis-wide .ax-pair .text-xs { font-size: 13px; }
+@media (max-width: 767.98px) { .axis-wide .ax-track .ax-note { font-size: 12px; letter-spacing: .04em; } }
+@media (min-width: 1024px) { .axis-wide .ax-note, .axis-wide .ax-pair .text-xs, .axis-wide .btn-link { font-size: 15px; } }
+.axis-wide .ax-title { flex-wrap: wrap; row-gap: 6px; }
+@media (min-width: 1440px) {
+  .axis-wide .max-w-container-max, .axis-wide ~ .site-footer .max-w-container-max { max-width: 1536px; }
+  .axis-wide .ax-note, .axis-wide .ax-pair .text-xs, .axis-wide .btn-link { font-size: 16px; }
+  .axis-wide .ax-title h3 { font-size: 26px; }
+  .axis-wide .ax-track h2 { font-size: 28px; }
+  .axis-wide .text-label-caps { font-size: 16px; }
+}
+
+/* Full desktop (1680px and up, e.g. a 1920px screen): the text grows with the rows */
+@media (min-width: 1680px) {
+  .axis-wide .max-w-container-max, .axis-wide ~ .site-footer .max-w-container-max { max-width: 1536px; }
+  .axis-wide .gap-gutter { gap: 28px; }
+  .axis-wide .ax-business { column-gap: 28px; }
+  .axis-wide .ax-business > .ax-fill { padding-right: 48px; }
+  .axis-wide .ax-card { padding: 36px; }
+  .axis-wide .ax-card .aspect-video { margin-bottom: 28px; }
+  .axis-wide .ax-track { gap: 16px; margin-bottom: 40px; }
+  .axis-wide .ax-track .material-symbols-outlined { font-size: 32px; }
+  .axis-wide .ax-track h2 { font-size: 34px; line-height: 1.1; }
+  .axis-wide .ax-title { margin-bottom: 14px; }
+  .axis-wide .ax-title h3 { font-size: 30px; line-height: 1.15; }
+  .axis-wide .ax-note, .axis-wide .ax-pair .text-xs, .axis-wide .btn-link { font-size: 16px; }
+  .axis-wide .ax-card .text-body-md { font-size: 19px; line-height: 1.6; margin-bottom: 28px; }
+  .axis-wide .text-body-lg { font-size: 22px; line-height: 1.6; }
+  .axis-wide .ax-pair .text-\[32px\] { font-size: 44px; }
+  .axis-wide .ax-pair .text-headline-md { font-size: 32px; }
+  .axis-wide .ax-pair { margin: 36px 0; }
+  .axis-wide .ax-business .btn-lg { font-size: 16px; }
+  .axis-wide .ax-business .ax-media { min-height: 400px; }
+}
+
+/* Label over a photo or video */
+.media-label { padding: 4px 8px; background: rgb(7 13 31 / .78); color: #e4beb9; font-size: 13px; line-height: 1.3; }

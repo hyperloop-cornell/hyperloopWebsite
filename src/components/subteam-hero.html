@@ -1,0 +1,16 @@
+<section class="ax-hero relative overflow-hidden border-b border-outline-variant">
+  <div class="ax-hero-media absolute inset-0 z-0">
+    <x-img src="{{image}}" alt="{{alt}}" sizes="(min-width: 1024px) 66vw, (min-width: 768px) 100vw, 480px" class="{{image-class}} w-full h-full object-cover {{opacity|opacity-50}}" style="{{image-style}}" priority/>
+    <div class="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-background/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+  </div>
+  <div class="grid-overlay absolute inset-0 opacity-30"></div>
+  <div class="relative z-10 w-full max-w-container-max mx-auto px-6 md:px-margin">
+    <div class="fade-up">
+      <a href="/subteams.html" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors ax-back inline-flex items-center gap-2 mb-8"><span class="material-symbols-outlined text-base">arrow_back</span> All Subteams</a>
+    </div>
+    <div class="fade-up-2 flex items-center gap-3 mb-4"><x-eyebrow>{{track}}</x-eyebrow></div>
+    <h1 class="font-headline-xl text-headline-xl text-on-surface uppercase leading-none mb-6 fade-up-2" style="font-size:clamp(1.75rem,10vw,4rem)">{{name}}</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl fade-up-3"><slot/></p>
+  </div>
+</section>

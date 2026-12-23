@@ -1,0 +1,111 @@
+---
+title: Cornell Hyperloop — Apply
+description: Apply to join Cornell Hyperloop. Learn roles, recruitment timeline, and how to get involved with the team.
+smooth: true
+---
+<main>
+
+  <!-- Hero -->
+  <section class="ax-hero relative border-b border-outline-variant overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-30"></div>
+    <div class="absolute inset-0 z-0">
+      <x-img src="photos/team-lawn.avif" alt="Cornell Hyperloop members on a campus lawn" sizes="(min-width: 768px) 100vw, 480px" class="w-full h-full object-cover opacity-40" priority/>
+      <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40"></div>
+    </div>
+    <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin">
+      <div class="border-l-2 border-primary-container pl-8 max-w-3xl">
+        <x-eyebrow class="mb-4">Recruitment</x-eyebrow>
+        <h1 class="font-headline-xl text-headline-xl text-on-surface uppercase tracking-tighter mb-6" style="font-size:clamp(1.75rem,10vw,4rem)">
+          Join the<br/><span class="text-primary-container">Team.</span>
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+            Our team is open to students from all majors and backgrounds who bring dedication and a drive to build the future of transportation.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <x-button href="#process" icon-class="rot-90">Recruitment Status</x-button>
+          <a href="#roles" class="btn btn-glass">Explore Subteams</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recruitment Status -->
+  <section id="process" class="py-24 border-b border-outline-variant bg-surface-container-low relative overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-10"></div>
+    <div class="relative z-10 max-w-container-max mx-auto px-margin">
+      <div class="mb-16">
+        <x-eyebrow class="mb-4">Status</x-eyebrow>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-4">
+          Recruitment <span class="text-primary">Update</span>
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Thank you for your interest in joining Cornell Hyperloop! Here's where recruitment stands.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <div class="relative bg-surface border border-outline-variant p-6 hover:border-primary-container transition-colors duration-300 flex flex-col justify-between items-start">
+          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant">Fall 2026</span>
+          <div>
+            <span class="material-symbols-outlined text-primary-container text-3xl mb-4 block">check_circle</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2 uppercase">Fall Recruitment</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm">Applications have closed. Thank you to everyone who applied and came out to meet the team.</p>
+          </div>
+          <span class="font-label-caps text-label-caps text-primary">CLOSED</span>
+        </div>
+
+        <div class="relative bg-surface border border-outline-variant p-6 hover:border-primary-container transition-colors duration-300 flex flex-col justify-between items-start">
+          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant">Late Jan</span>
+          <div>
+            <span class="material-symbols-outlined text-primary-container text-3xl mb-4 block">calendar_today</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2 uppercase">Spring Recruitment</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm">Dates will be released in late January, and the full timeline will be posted on this page.</p>
+          </div>
+          <span class="font-label-caps text-label-caps text-primary">UP NEXT</span>
+        </div>
+
+        <div class="relative bg-surface border border-outline-variant p-6 hover:border-primary-container transition-colors duration-300 flex flex-col justify-between items-start">
+          <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant">Any time</span>
+          <div>
+            <span class="material-symbols-outlined text-primary-container text-3xl mb-4 block">mail</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-2 uppercase">Have Questions?</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm">Want to learn more about the team before spring? Send us an email.</p>
+          </div>
+          <a href="mailto:cornellhyperloop@gmail.com" style="flex-shrink:0" class="btn btn-glass">Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subteams -->
+  <section id="roles" class="py-24 border-t border-outline-variant relative overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-10"></div>
+    <div class="relative z-10 max-w-container-max mx-auto px-margin">
+      <div class="flex items-center gap-4 mb-12">
+        <x-eyebrow>Our Subteams</x-eyebrow>
+        <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
+        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">6 Subteams</span>
+      </div>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
+        We recruit across all engineering disciplines and backgrounds. Find the subteam that matches your skills and ambitions.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+
+        <x-role-card href="/subteam-views/subteam-structures.html" name="Structures" icon="architecture" majors="MAE · MSE">Aerospace-grade chassis and aeroshell design. CAD, FEA, and composite manufacturing.</x-role-card>
+
+        <x-role-card href="/subteam-views/subteam-braking.html" name="Braking" icon="speed" majors="MAE · Physics">Fail-safe friction and eddy-current braking systems for sub-sonic deceleration.</x-role-card>
+
+        <x-role-card href="/subteam-views/subteam-magnetic.html" name="Magnetics" icon="ssid_chart" majors="ECE · Physics">Magnetic levitation and linear induction motor systems for contactless propulsion.</x-role-card>
+
+        <x-role-card href="/subteam-views/subteam-ecc.html" name="ECC" icon="developer_board" majors="CS · ECE">Electronics, Controls & Communications. Embedded systems, sensor fusion, and telemetry.</x-role-card>
+
+        <x-role-card href="/subteam-views/subteam-power.html" name="Power Systems" icon="electric_bolt" majors="ECE · ORIE">High-voltage battery packs and power distribution. Thermal management and energy optimization.</x-role-card>
+
+        <x-role-card href="/subteam-views/subteam-business.html" name="Business" icon="groups" majors="Any major">Sponsorships, outreach, and team operations. The backbone sustaining our engineering mission.</x-role-card>
+
+      </div>
+    </div>
+  </section>
+
+</main>
