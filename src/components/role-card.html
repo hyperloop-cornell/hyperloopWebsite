@@ -1,0 +1,8 @@
+<a href="{{href}}" class="group relative bg-surface-container border border-outline-variant p-6 hover:border-primary-container transition-colors duration-300 overflow-hidden block">
+  <span class="absolute top-4 right-4 font-label-caps text-[10px] text-outline-variant group-hover:text-primary transition-colors">{{majors}}</span>
+  <span class="material-symbols-outlined text-primary-container text-3xl mb-4 block">{{icon}}</span>
+  <h3 class="font-headline-md text-headline-md text-primary mb-2 uppercase">{{name}}</h3>
+  <p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm"><slot/></p>
+  <span class="btn-link">Learn More<x-link-arrow/></span>
+  <div class="hover-line hover-line-red"></div>
+</a>

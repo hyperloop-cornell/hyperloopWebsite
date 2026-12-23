@@ -1,0 +1,19 @@
+/* Full desktop: body and label text one step up, so it holds its own next to the headings */
+@media (min-width: 1440px) {
+  .mission-copy > p { font-size: 19px; }
+  .mission-copy .mp-text, #subsystem-arch p.font-body-md { font-size: 18px; line-height: 1.6; }
+  .mission-copy .mp-title { font-size: 21px; }
+  .mission-copy > p.mission-points-label { font-size: 15px; }
+  .mission-media .mslides-caps, .mission-media .mvideo-cap { font-size: 15px; }
+  .mission-media .mvideo-cap { text-wrap: balance; }
+  .mission-media .m-tag, .mission-media .m-meta { font-size: 14px; }
+  #subsystem-arch .arch-tag { font-size: 13px; }
+  #subsystem-arch .arch-count { font-size: 15px; }
+  /* 56px = 2 x 28px keeps RESEARCH and FIRST on intro lines 1 and 3 (cap lines .346em / .337em in) */
+  .comp-head h2 { line-height: 56px; }
+  .comp-intro { margin-top: calc(40px * .346 - 20px * .337); }
+  .comp-intro > p { font-size: 20px; line-height: 28px; }
+  .press-card__body p { font-size: 20px; }
+  #competition-research .paper-stat > :last-child { font-size: 14px; }
+  #competition-research .btn-link, .papers-head > span, .press-card__foot > span:first-child { font-size: 15px; }
+}

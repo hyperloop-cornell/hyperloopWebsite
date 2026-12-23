@@ -1,0 +1,59 @@
+/* ---------- Text link: one-stroke arrow that springs + ripples ---------- */
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--hl-salmon);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: color 250ms ease;
+}
+.btn-link:focus-visible { outline: 2px solid var(--hl-salmon); outline-offset: 3px; }
+.link-arrow { --len: 28px; position: relative; display: block; flex: none; width: 60px; height: 16px; }
+.la-track {
+  position: absolute; left: 0; top: 0; height: 16px; width: var(--len);
+  transition: width 650ms var(--hl-spring);
+}
+.la-flat, .la-ends {
+  position: absolute; left: 0; right: 0; top: 9.25px; height: 1.5px; background: currentColor;
+}
+.la-flat { transition: opacity 350ms ease; }
+.la-ends {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 35%, transparent 65%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, transparent 35%, transparent 65%, #000 100%);
+}
+.la-wave {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 350ms ease;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 35%, #000 65%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 35%, #000 65%, transparent 100%);
+}
+.la-wave svg { display: block; animation: hl-wave 900ms linear infinite; }
+.la-barb {
+  position: absolute; left: 0; top: 0; overflow: visible;
+  transform: translateX(var(--len));
+  transition: transform 650ms var(--hl-spring);
+}
+.btn-link:hover, .btn-link:focus-visible, .group:hover .btn-link { color: var(--hl-blush); }
+.btn-link:hover .link-arrow, .btn-link:focus-visible .link-arrow, .group:hover .link-arrow { --len: 52px; }
+.btn-link:hover .la-flat, .btn-link:focus-visible .la-flat, .group:hover .la-flat { opacity: 0; }
+.btn-link:hover .la-wave, .btn-link:focus-visible .la-wave, .group:hover .la-wave { opacity: 1; }
+@keyframes hl-wave { from { transform: translateX(0); } to { transform: translateX(-12px); } }
+
+/* ---------- Underline that grows along a card's bottom edge on hover ---------- */
+.hover-line {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #ffb4ac; pointer-events: none;
+  transform: scaleX(0); transform-origin: left; transition: transform 500ms cubic-bezier(.4, 0, .2, 1);
+}
+.hover-line-red { background: #d22b2b; }
+.group:hover > .hover-line, .group:focus-visible > .hover-line { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .la-wave svg { animation: none; }
+  .la-track, .la-barb, .hover-line { transition: none !important; }
+}

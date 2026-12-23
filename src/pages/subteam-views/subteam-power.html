@@ -1,0 +1,69 @@
+---
+title: Cornell Hyperloop — Power Systems
+description: Power Systems handles low and high voltage power supply and safety, including the battery pack, BMS, and EPO circuits.
+---
+<main class="axis">
+  <!-- Hero -->
+  <x-subteam-hero name="Power Systems" track="Electrical" image="subteams/power-pcb.avif" alt="3D render of the power systems PCB">We deliver 325V at 25A for a 10 hp VFD while keeping every low-voltage sensor safe - the energy backbone and safety net of the pod.</x-subteam-hero>
+
+  <!-- Stats Bar -->
+  <section class="bg-surface-container border-b border-outline-variant">
+    <div class="max-w-container-max mx-auto px-margin py-8 ax-stats">
+      <x-stat label="Battery Pack">325V LiFePO4</x-stat>
+      <x-stat label="Current">25A</x-stat>
+      <x-stat label="Drive">10 hp VFD</x-stat>
+      <x-stat label="Safety">EPO + BMS</x-stat>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-10"></div>
+    <div class="relative z-10 max-w-container-max mx-auto px-margin">
+      <x-eyebrow class="mb-6">Power Systems</x-eyebrow>
+      <div class="ax-row">
+        <div class="ax-copy">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-6">High Voltage.<br/>Zero Compromise.</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
+            Power Systems runs low and high voltage power for the pod. We supply every sensor and microcontroller, and we build the high-voltage battery pack and BMS that feed a 10 hp VFD.
+          </p>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Safety is central to our work. We design emergency power off (EPO) circuits and integrate them with the BMS so high-voltage systems stay protected. If you like hands-on hardware and safety-critical design, you will fit right in.
+          </p>
+        </div>
+        <x-media label="BMS Schematic">
+          <x-img src="subteams/bms-schematic.png" alt="Battery management system schematic" sizes="(min-width: 1024px) 594px, 100vw" style="object-fit:contain;background:#fdfcf6" class="w-full max-h-[400px] object-cover transition-all duration-500"/>
+        </x-media>
+      </div>
+
+      <div class="ax-block">
+      <x-eyebrow class="mb-6">Core Responsibilities</x-eyebrow>
+      <div class="ax-row">
+        <div class="ax-list">
+          <x-feature title="Low-Voltage Power">Powering sensors and microcontrollers across the pod.</x-feature>
+          <x-feature title="High-Voltage Battery Pack">Implementing a 325V, 25A LiFePO4 pack for high power propulsion.</x-feature>
+          <x-feature title="High-Voltage BMS">Cell voltage monitoring and overcurrent protection for safe operation.</x-feature>
+          <x-feature title="Emergency Power Off">Custom EPO circuits integrated with the high voltage safety system.</x-feature>
+        </div>
+        <x-media label="Battery Module">
+          <x-img src="subteams/battery-module.avif" alt="Battery module with sense wiring" sizes="(min-width: 1024px) 594px, 100vw" class="w-full max-h-[400px] object-cover transition-all duration-500"/>
+        </x-media>
+      </div>
+      </div>
+
+      <div class="ax-block">
+      <x-eyebrow class="mb-6">Current Projects</x-eyebrow>
+      <div class="flex flex-wrap gap-2">
+        <x-tag>325V LiFePO4 Pack</x-tag>
+        <x-tag>25A High Power</x-tag>
+        <x-tag>10 hp VFD Integration</x-tag>
+        <x-tag>EPO PCB Design</x-tag>
+        <x-tag>High-Voltage BMS</x-tag>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <x-subteam-cta name="Power Systems"/>
+</main>

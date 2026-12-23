@@ -1,0 +1,98 @@
+---
+title: Cornell Hyperloop — Members
+description: Meet the Cornell Hyperloop roster of faculty advisors, team leads, subteam leads, and members.
+assets: members
+---
+<main>
+  <!-- Page Header: Meet the Team -->
+  <section class="roster-hero">
+    <div class="roster-hero-media">
+      <x-img src="photos/team-spring-2025.avif" alt="The Cornell Hyperloop team on the Upson Hall stairs" sizes="(min-width: 1024px) 64vw, (min-width: 640px) 100vw, 480px" priority/>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="roster-hero-inner">
+      <!-- One red rule runs from the eyebrow down through the first stat -->
+      <div class="roster-hero-copy border-l-2 border-primary-container pl-8">
+        <x-eyebrow class="mb-4">Meet the Team</x-eyebrow>
+        <h1 id="roster-title" class="font-headline-xl text-headline-xl text-on-surface uppercase tracking-tighter mb-4" style="font-size:clamp(1.75rem,10vw,4rem);outline:none" tabindex="-1">Built by <span class="text-primary-container">Students</span></h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant" style="max-width:32rem">
+          Cornell Hyperloop is designed, built, and tested entirely by undergraduates working across engineering and business.
+        </p>
+        <dl class="roster-stats">
+          <div class="roster-stat"><dt>Undergraduate</dt><dd>All</dd></div>
+          <div class="roster-stat"><dt>Members</dt><dd>45<span>+</span></dd></div>
+          <div class="roster-stat"><dt>Majors</dt><dd>8<span>+</span></dd></div>
+        </dl>
+      </div>
+    </div>
+    <span class="roster-hero-caption" aria-hidden="true">Team · Spring 2025</span>
+  </section>
+
+  <!-- Section legend: sticks under the nav and tracks the section in view -->
+  <nav id="roster-legend" class="roster-legend" aria-label="Roster sections">
+    <div class="roster-legend-inner">
+      <span class="roster-legend-key" aria-hidden="true">Legend</span>
+      <div id="roster-legend-track" class="roster-legend-track">
+        <a class="lg-item" href="#leads">Leads<span class="lg-count" aria-hidden="true"><x-roster-count group="teamLeads"/></span></a>
+        <a class="lg-item" href="#subteam-leads">Subteam Leads<span class="lg-count" aria-hidden="true"><x-roster-count group="subteamLeads"/></span></a>
+        <span class="lg-sep" aria-hidden="true"></span>
+        <a class="lg-item" href="#roster">Roster<span class="lg-count" aria-hidden="true"><x-roster-count group="members"/></span></a>
+        <x-roster-subteams as="legend"/>
+        <span class="lg-sep" aria-hidden="true"></span>
+        <a class="lg-item" href="#faculty">Faculty<span class="lg-count" aria-hidden="true"><x-roster-count group="faculty"/></span></a>
+      </div>
+      <button type="button" id="roster-legend-top" class="lg-top" aria-label="Back to top">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 14V3M4 7l4-4 4 4"/></svg>
+        <span class="lg-top-label" aria-hidden="true">Top</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Team Leads -->
+  <section class="py-20 border-b border-outline-variant">
+    <div class="max-w-container-max mx-auto px-margin">
+      <div id="leads" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
+        <h2 class="font-headline-md text-headline-md text-primary uppercase tracking-tight whitespace-nowrap">Leads</h2>
+        <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap"><x-roster-count group="teamLeads" label="leads"/></span>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, 280px);justify-content:center;gap:0.5rem"><x-roster group="teamLeads"/></div>
+    </div>
+  </section>
+
+  <!-- Subteam Leads -->
+  <section class="py-20 border-b border-outline-variant">
+    <div class="max-w-container-max mx-auto px-margin">
+      <div id="subteam-leads" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
+        <h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight whitespace-nowrap">Subteam Leads</h2>
+        <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap"><x-roster-count group="subteamLeads" label="leads"/></span>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, 250px);justify-content:center;gap:0.5rem"><x-roster group="subteamLeads"/></div>
+    </div>
+  </section>
+
+  <!-- Members by Subteam -->
+  <section class="py-20">
+    <div class="max-w-container-max mx-auto px-margin">
+      <div id="roster" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
+        <h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight whitespace-nowrap">Active Roster</h2>
+        <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap"><x-roster-count group="members" label="members"/></span>
+      </div>
+      <div class="space-y-16"><x-roster-subteams/></div>
+    </div>
+  </section>
+
+  <!-- Faculty Advisors -->
+  <section class="py-20 border-b border-outline-variant">
+    <div class="max-w-container-max mx-auto px-margin">
+      <div id="faculty" class="roster-anchor flex items-center gap-4 mb-10" tabindex="-1">
+        <h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight whitespace-nowrap">Faculty Advisors</h2>
+        <div class="h-px bg-outline-variant flex-grow opacity-50"></div>
+        <span class="font-mono text-xs text-on-surface-variant opacity-40 whitespace-nowrap"><x-roster-count group="faculty" label="advisors"/></span>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, 260px);justify-content:center;gap:0.5rem"><x-roster group="faculty"/></div>
+    </div>
+  </section>
+</main>

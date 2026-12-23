@@ -1,0 +1,126 @@
+---
+title: Cornell Hyperloop — Subteams
+description: Explore Cornell Hyperloop subteams across structures, braking, magnetics, power, ECC, and business.
+---
+<main class="axis axis-wide">
+  <!-- Hero -->
+  <section class="ax-hero relative border-b border-outline-variant overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-30"></div>
+    <div class="absolute inset-0 z-0"> 
+      <x-img src="photos/pod-rollout.avif" alt="Team member guiding the pod across a workshop floor" sizes="(min-width: 768px) 100vw, 480px" style="object-position:50% 0%" class="w-full h-full object-cover opacity-55" priority/>
+      <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40"></div>
+    </div>
+    <div class="relative z-10 max-w-container-max mx-auto px-6 md:px-margin">
+      <div class="max-w-3xl">
+        <x-eyebrow class="mb-4">Engineering Divisions</x-eyebrow>
+        <h1 class="font-headline-xl text-headline-xl text-on-surface uppercase leading-none mb-6" style="font-size:clamp(1.75rem,10vw,4rem)">Engineering<br/><span class="text-primary-container">Architecture</span></h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">
+          Our pod's design is driven by specialized technical units across three core tracks: Mechanical, Electrical, and Business. Precision engineering and rigorous system integration define our approach to velocity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Tracks -->
+  <section class="py-16 md:py-24 border-b border-outline-variant relative overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-10"></div>
+    <div class="relative z-10 max-w-container-max mx-auto px-margin">
+
+      <!-- Engineering tracks: one group per track -->
+      <div class="flex flex-col gap-16 md:gap-20">
+
+        <!-- Mechanical track -->
+        <div>
+          <div class="ax-track">
+            <span class="material-symbols-outlined text-primary-container">settings</span>
+            <h2 class="font-headline-md text-headline-md text-on-surface uppercase">Mechanical</h2>
+            <span class="ax-track-rule"></span>
+            <span class="ax-note">3 Subteams</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+
+        <!-- Structures -->
+        <x-subteam-card href="/subteam-views/subteam-structures.html" name="Structures" majors="MAE · MSE" image="subteams/pod-cad.avif" alt="CAD render of the pod chassis and aeroshell">
+          Designing the aerospace-grade chassis and aerodynamic aeroshell. Ensuring structural integrity under immense loads while minimizing mass.
+        </x-subteam-card>
+
+        <!-- Braking -->
+        <x-subteam-card href="/subteam-views/subteam-braking.html" name="Braking" majors="MAE · Physics" image="subteams/brake-cad.avif" alt="CAD render of the braking system">
+          Developing fail-safe friction and eddy-current braking systems capable of decelerating the pod from sub-sonic speeds within strict spatial parameters.
+        </x-subteam-card>
+
+        <!-- Magnetic -->
+        <x-subteam-card href="/subteam-views/subteam-magnetic.html" name="Magnetics" majors="ECE · Physics" image="subteams/magnetics-cad.avif" alt="CAD render of the magnetics assembly">
+          Engineering the magnetic levitation and linear induction motor systems that lift and propel the pod along the track without physical contact.
+        </x-subteam-card>
+
+          </div>
+        </div>
+
+        <!-- Electrical track -->
+        <div>
+          <div class="ax-track">
+            <span class="material-symbols-outlined text-primary-container">electric_bolt</span>
+            <h2 class="font-headline-md text-headline-md text-on-surface uppercase">Electrical</h2>
+            <span class="ax-track-rule"></span>
+            <span class="ax-note">2 Subteams</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+
+        <!-- ECC -->
+        <x-subteam-card href="/subteam-views/subteam-ecc.html" name="ECC" majors="CS · ECE" image="subteams/hub-manager-flash.avif" alt="Hub Manager web app, on the page for flashing firmware to the pod's boards" width="640px">
+          Electronics, Controls & Communications. Programming the pod's brain — embedded systems, state machines, sensor fusion, and high-bandwidth telemetry links.
+        </x-subteam-card>
+
+        <!-- Power Systems -->
+        <x-subteam-card href="/subteam-views/subteam-power.html" name="Power Systems" majors="ECE · ORIE" image="subteams/relay-board.avif" alt="Relay board for the low-voltage power system" width="640px">
+          Architecting high-voltage battery packs and power distribution networks. Managing thermal risks and optimizing energy delivery to all critical subsystems.
+        </x-subteam-card>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Track -->
+  <section class="py-16 md:py-24 relative overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-10"></div>
+    <div class="relative z-10 max-w-container-max mx-auto px-margin">
+      <div class="ax-track">
+        <span class="material-symbols-outlined text-primary-container">groups</span>
+        <h2 class="font-headline-md text-headline-md text-on-surface uppercase">Business</h2>
+        <span class="ax-track-rule"></span>
+        <span class="ax-note">Operations · Any major</span>
+      </div>
+      <div class="ax-row ax-business">
+        <div class="ax-fill">
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            The operational backbone of Cornell Hyperloop. Our business team manages sponsorships, outreach, and team operations — sustaining and growing our presence in the broader engineering and innovation community.
+          </p>
+          <div class="ax-pair">
+            <div class="flex flex-col gap-1 relative pl-4">
+              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest text-xs">Sponsors</span>
+              <span class="font-mono-stats text-[32px] text-on-surface leading-none">12<span class="text-headline-md text-primary-container">+</span></span>
+            </div>
+            <div class="flex flex-col gap-1 relative pl-4">
+              <span class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary-container"></span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest text-xs">Outreach Events</span>
+              <span class="font-mono-stats text-[32px] text-on-surface leading-none">20<span class="text-headline-md text-primary-container">+</span></span>
+            </div>
+          </div>
+          <div><x-button href="/subteam-views/subteam-business.html" class="btn-lg">View Team</x-button></div>
+        </div>
+        <div class="ax-media relative border border-outline-variant overflow-hidden">
+          <x-img src="photos/team-spring-2025.avif" alt="The Cornell Hyperloop team on the Upson Hall stairs" sizes="(min-width: 1024px) 768px, 100vw" style="object-position:50% 40%" class="w-full object-cover transition-all duration-700"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent"></div>
+          <div class="absolute inset-0 bg-primary-container/0 hover:bg-primary-container/10 transition-all duration-300"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

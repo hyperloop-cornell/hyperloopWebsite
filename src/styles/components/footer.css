@@ -1,0 +1,14 @@
+/* ---------- Footer: name, links and icons share the first line ---------- */
+.hl-footer { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hl-footer-links { display: flex; flex-direction: column; gap: 16px; }
+.hl-footer-icons { display: flex; gap: 16px; }
+@media (min-width: 768px) {
+  .hl-footer { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 48px; align-items: start; }
+  /* 28px = the name's line box, so everything centres on it */
+  .hl-footer-links a { display: flex; align-items: center; min-height: 28px; white-space: nowrap; }
+  .hl-footer-links { gap: 0; }
+  .hl-footer-icons { height: 28px; align-items: center; }
+  .hl-footer-icons a { display: flex; }
+}
+@media (min-width: 1024px) { .hl-footer-links { flex-direction: row; gap: 32px; } }
+@media (min-width: 1440px) { .hl-footer .hl-footer-links a, .hl-footer .text-xs { font-size: 14px; } }

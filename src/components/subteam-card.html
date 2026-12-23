@@ -1,0 +1,10 @@
+<a href="{{href}}" class="group relative bg-surface-container border border-outline-variant p-8 hover:border-primary-container transition-colors duration-300 ax-card overflow-hidden">
+  <div class="relative aspect-video mb-4 overflow-hidden border border-outline-variant">
+    <x-img src="{{image}}" alt="{{alt}}" sizes="(min-width: 768px) {{width|390px}}, 100vw" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+    <div class="absolute inset-0 bg-primary-container/0 group-hover:bg-primary-container/10 transition-colors duration-300"></div>
+  </div>
+  <div class="ax-title"><h3 class="font-headline-md text-headline-md text-primary uppercase">{{name}}</h3><span class="ax-note">{{majors}}</span></div>
+  <p class="font-body-md text-body-md text-on-surface-variant mb-4"><slot/></p>
+  <span class="btn-link">View Specs<x-link-arrow/></span>
+  <div class="hover-line hover-line-red"></div>
+</a>
