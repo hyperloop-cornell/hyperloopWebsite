@@ -90,7 +90,7 @@ export async function build() {
   for (const [file, html] of pages) out.set(file, addVersions(html));
 
   // Service worker: changes whenever anything it precaches does
-  const precache = [...out.keys()].filter(f => /\.(html|css|js)$/.test(f) && !/^(404|news|archived)/.test(f));
+  const precache = [...out.keys()].filter(f => /\.(html|css|js)$/.test(f) && !/^(404|news|archived)/.test(f)).sort();
   const sw = await esbuild.build({
     entryPoints: [path.join(scripts, "sw.js")], minify: true, target: TARGET, write: false,
     define: { PRECACHE: JSON.stringify(precache.map(f => addVersions(`/${f}`).replace(/index\.html$/, ""))) },
