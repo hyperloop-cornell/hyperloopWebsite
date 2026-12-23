@@ -1,0 +1,69 @@
+---
+title: Cornell Hyperloop — Power Systems
+description: Power Systems builds the Cornell Hyperloop pod's batteries, delivers electricity to every part, and designs the safety systems that can shut it all off.
+---
+<main class="axis">
+  <!-- Hero -->
+  <x-subteam-hero name="Power Systems" track="Electrical" image="subteams/power-pcb.avif" alt="3D render of the power systems circuit board">We keep the pod powered and safe. Our batteries drive a 10 horsepower motor system, run every small sensor, and can be shut off quickly in an emergency.</x-subteam-hero>
+
+  <!-- Stats Bar -->
+  <section class="bg-surface-container border-b border-outline-variant">
+    <div class="max-w-container-max mx-auto px-margin py-8 ax-stats">
+      <x-stat label="Battery Pack">325 Volts</x-stat>
+      <x-stat label="Current">25 Amps</x-stat>
+      <x-stat label="Motor Power">10 Horsepower</x-stat>
+      <x-stat label="Safety">Emergency Shutoff</x-stat>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="grid-overlay absolute inset-0 opacity-10"></div>
+    <div class="relative z-10 max-w-container-max mx-auto px-margin">
+      <x-eyebrow class="mb-6">Power Systems</x-eyebrow>
+      <div class="ax-row">
+        <div class="ax-copy">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-6">High Voltage.<br/>Zero Compromise.</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
+            Power Systems gets electricity to everything on the pod. Sensors and small computers need only a little. The motor needs a lot, so we are building a 325 volt battery pack, almost three times the voltage of a US wall outlet, along with the electronics that control the motor's speed.
+          </p>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Safety is central to our work. A battery management system watches the battery for trouble, and an emergency circuit can cut the power. If you like building hardware that people have to be able to trust, you will fit right in.
+          </p>
+        </div>
+        <x-media label="Battery Monitor Diagram">
+          <x-img src="subteams/bms-schematic.png" alt="Circuit diagram of the battery monitoring system" sizes="(min-width: 1024px) 594px, 100vw" style="object-fit:contain;background:#fdfcf6" class="w-full max-h-[400px] object-cover transition-all duration-500"/>
+        </x-media>
+      </div>
+
+      <div class="ax-block">
+      <x-eyebrow class="mb-6">Core Responsibilities</x-eyebrow>
+      <div class="ax-row">
+        <div class="ax-list">
+          <x-feature title="Everyday Power">Running the sensors and small computers across the pod.</x-feature>
+          <x-feature title="High-Power Battery">Building the large pack that moves the pod, using a lithium battery type known for its safety.</x-feature>
+          <x-feature title="Battery Monitoring">Checking the battery's cells and protecting against too much current.</x-feature>
+          <x-feature title="Emergency Shutoff">Custom circuits that cut high-voltage power when something goes wrong.</x-feature>
+        </div>
+        <x-media label="Battery Module">
+          <x-img src="subteams/battery-module.avif" alt="Battery module with sense wiring" sizes="(min-width: 1024px) 594px, 100vw" class="w-full max-h-[400px] object-cover transition-all duration-500"/>
+        </x-media>
+      </div>
+      </div>
+
+      <div class="ax-block">
+      <x-eyebrow class="mb-6">Current Projects</x-eyebrow>
+      <div class="flex flex-wrap gap-2">
+        <x-tag>325 Volt Battery Pack</x-tag>
+        <x-tag>High-Power Delivery</x-tag>
+        <x-tag>Motor Speed Control</x-tag>
+        <x-tag>Emergency Shutoff Circuit</x-tag>
+        <x-tag>Battery Monitoring</x-tag>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <x-subteam-cta name="Power Systems"/>
+</main>

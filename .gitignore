@@ -20,11 +20,6 @@ yarn-error.log*
 *.log
 *.tmp
 
-# Original/uncompressed assets (large, not needed in repo)
-res/originals/
-res/unused/
-res/*.psd
-res/*.ai
-
-# Local dev server artifacts
+# Build output and resized-image cache
+dist/
 .cache/
