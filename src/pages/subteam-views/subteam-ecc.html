@@ -1,18 +1,18 @@
 ---
 title: Cornell Hyperloop — ECC
-description: ECC builds the private telemetry and control platform, from Pi hubs and cloud API to the GUI and motherboard hardware.
+description: ECC (Electronics, Controls & Communications) builds the electronics and software that run the Cornell Hyperloop pod and send its live data to the team.
 ---
 <main class="axis">
   <!-- Hero -->
-  <x-subteam-hero name="ECC" track="Electrical" image="subteams/pcb-schematic.avif" alt="PCB schematic" image-style="object-position:50% 38%;filter:invert(1) hue-rotate(180deg) brightness(1.5);opacity:1" opacity="opacity-30">We run the pod's brain and telemetry - Pi hubs, an AWS API, WebSockets, and a secure GUI with OTA flashing.</x-subteam-hero>
+  <x-subteam-hero name="ECC" track="Electrical" image="subteams/pcb-schematic.avif" alt="Circuit board diagram" image-style="object-position:50% 38%;filter:invert(1) hue-rotate(180deg) brightness(1.5);opacity:1" opacity="opacity-30">Electronics, Controls & Communications. We build the pod's brain: the circuit boards and software that sense what it is doing, control it, and show it all live on our screens.</x-subteam-hero>
 
   <!-- Stats Bar -->
   <section class="bg-surface-container border-b border-outline-variant">
     <div class="max-w-container-max mx-auto px-margin py-8 ax-stats">
-      <x-stat label="Architecture">Pi Hubs + AWS</x-stat>
-      <x-stat label="Telemetry">Opaque Payloads</x-stat>
-      <x-stat label="Operations">OTA + Health</x-stat>
-      <x-stat label="Motherboard">Nano R4 I/O</x-stat>
+      <x-stat label="Connection">Pod to Cloud</x-stat>
+      <x-stat label="Data">Live Readings</x-stat>
+      <x-stat label="Software">Remote Updates</x-stat>
+      <x-stat label="Security">Two-Step Login</x-stat>
     </div>
   </section>
 
@@ -25,13 +25,13 @@ description: ECC builds the private telemetry and control platform, from Pi hubs
         <div class="ax-copy">
           <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-6">The Pod's<br/>Nervous System</h2>
           <p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
-            ECC builds a private, decoupled telemetry and control platform that bridges edge hardware and cloud analytics. Raspberry Pi hubs and an AWS-hosted API make real-time monitoring and control possible during every run.
+            ECC connects the pod to the people running it. Sensors measure what the pod is doing, small computers collect those readings, and our software lets the team watch and control everything live during a run.
           </p>
           <p class="font-body-md text-body-md text-on-surface-variant">
-            Telemetry travels from Arduino to Pi Hub, through a cellular gateway, into the cloud, and back to the browser via WebSockets. Opaque payloads keep firmware and UI flexible, and the GUI uses SSO + Duo, OTA flashing, and live health badges for 12 hardware sessions.
+            Each reading goes from a circuit board to a Raspberry Pi, a computer about the size of a deck of cards. From there it travels over a cellular connection to the cloud and appears on our web dashboard. The same secure dashboard shows whether the hardware is healthy and updates the pod's software without plugging in a cable.
           </p>
         </div>
-        <x-media label="Pi Hub">
+        <x-media label="Raspberry Pi Hub">
           <x-img src="subteams/rpi-hub.avif" alt="Raspberry Pi hub on its red enclosure" sizes="(min-width: 1024px) 594px, 100vw" class="w-full max-h-[400px] object-cover transition-all duration-500"/>
         </x-media>
       </div>
@@ -40,13 +40,13 @@ description: ECC builds the private telemetry and control platform, from Pi hubs
       <x-eyebrow class="mb-6">Core Responsibilities</x-eyebrow>
       <div class="ax-row">
         <div class="ax-list">
-          <x-feature title="Telemetry & Command Pipeline">Pi hubs, gateway uplink, AWS API, and WebSockets with opaque payloads.</x-feature>
-          <x-feature title="Command & Control GUI">Secure GUI with SSO + Duo, OTA flashing, and session health diagnostics.</x-feature>
-          <x-feature title="Motherboard & I/O Expansion">Nano R4, MCP23017 and 74HC595 expanders, RS232 bridge, and I2C muxing.</x-feature>
-          <x-feature title="Levitation Control & Power">PWM magnet drive, PID stability, fault detection, and clean multi-rail power.</x-feature>
+          <x-feature title="Live Data">Sending sensor readings from the pod to our screens, and commands back to the pod.</x-feature>
+          <x-feature title="Control Dashboard">A secure website for running the pod, checking its health, and updating its software.</x-feature>
+          <x-feature title="Main Circuit Board">The central board that lets one small computer talk to many sensors and devices.</x-feature>
+          <x-feature title="Floating Under Control">Software that keeps adjusting the magnets so the pod floats steadily, and catches faults.</x-feature>
         </div>
-        <x-media label="PCB Layout">
-          <x-img src="subteams/pcb-footprint.avif" alt="PCB footprint" sizes="(min-width: 1024px) 594px, 100vw" class="w-full max-h-[400px] object-cover transition-all duration-500"/>
+        <x-media label="Circuit Board Layout">
+          <x-img src="subteams/pcb-footprint.avif" alt="Layout of a custom circuit board" sizes="(min-width: 1024px) 594px, 100vw" class="w-full max-h-[400px] object-cover transition-all duration-500"/>
         </x-media>
       </div>
       </div>
@@ -54,12 +54,12 @@ description: ECC builds the private telemetry and control platform, from Pi hubs
       <div class="ax-block">
       <x-eyebrow class="mb-6">Current Projects</x-eyebrow>
       <div class="flex flex-wrap gap-2">
-        <x-tag>Telemetry WebSockets</x-tag>
-        <x-tag>OTA Flashing</x-tag>
-        <x-tag>Pi Hub Gateway</x-tag>
-        <x-tag>Motherboard I/O Expansion</x-tag>
-        <x-tag>PID Levitation Control</x-tag>
-        <x-tag>Power Rails + EMI</x-tag>
+        <x-tag>Live Data Streaming</x-tag>
+        <x-tag>Remote Software Updates</x-tag>
+        <x-tag>Pod-to-Cloud Link</x-tag>
+        <x-tag>Main Circuit Board</x-tag>
+        <x-tag>Levitation Control</x-tag>
+        <x-tag>Clean, Steady Power</x-tag>
       </div>
       </div>
     </div>

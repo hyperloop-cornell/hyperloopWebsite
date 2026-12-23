@@ -346,6 +346,7 @@
   .ph-actions { flex-wrap: nowrap; gap: 12px; margin-top: calc(.1165 * var(--ph-f)); }
   .ph-actions .btn { min-height: max(48px, .727 * var(--ph-f)); font-size: clamp(13px, .19 * var(--ph-f), 16px); letter-spacing: .14em; }
   .ph-actions .btn-label { padding: 0 12px; }
+  .ph-actions .btn-cell { width: max(48px, .727 * var(--ph-f)); } /* as wide as the button is tall: stays square */
   .ph-actions .btn-glass { padding: 0 18px; }
 }
 

@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync, watch } from "node:fs";
+import { createReadStream, existsSync, readdirSync, statSync, watch } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { build } from "./build.mjs";
@@ -11,12 +11,34 @@ const TYPES = {
   avif: "image/avif", jpg: "image/jpeg", png: "image/png", woff2: "font/woff2", mp4: "video/mp4", pdf: "application/pdf",
 };
 
-const rebuild = () => build().catch(err => console.error(`Build failed: ${err.message}`));
+const WATCHED = ["src", "public"].map(dir => path.join(ROOT, dir));
+
+// Every watched file with its size and modified time. Windows also reports a change when a file is only
+// read (as the build itself does), so this is what tells a real edit apart.
+const snapshot = () => WATCHED.flatMap(dir => readdirSync(dir, { recursive: true }).map(name => {
+  const info = statSync(path.join(dir, name), { throwIfNoEntry: false });
+  return info?.isFile() ? `${dir}/${name}:${info.size}:${info.mtimeMs}` : "";
+})).join("\n");
+
+// One build at a time: builds share dist/, so a save during a build waits for it and then builds again.
+let built, building = false;
+async function rebuild() {
+  if (building) return;
+  building = true;
+  try {
+    for (let now; (now = snapshot()) !== built; ) {
+      built = now;
+      await build().catch(err => console.error(`Build failed: ${err.message}`));
+    }
+  } finally {
+    building = false;
+  }
+}
 await rebuild();
 
 let timer;
-for (const dir of ["src", "public"]) {
-  watch(path.join(ROOT, dir), { recursive: true }, () => {
+for (const dir of WATCHED) {
+  watch(dir, { recursive: true }, () => {
     clearTimeout(timer);
     timer = setTimeout(rebuild, 150);
   });

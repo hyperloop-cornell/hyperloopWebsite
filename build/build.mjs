@@ -98,7 +98,7 @@ export async function build() {
   out.set("sw.js", sw.outputFiles[0].text);
 
   // Write
-  await rm(DIST, { recursive: true, force: true });
+  await rm(DIST, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); // Windows: a file may still be open in the dev server
   await cp(PUBLIC, DIST, { recursive: true, filter: src => path.relative(PUBLIC, src).split(path.sep)[0] !== "images" });
   await Promise.all([...out].map(async ([file, text]) => {
     await mkdir(path.join(DIST, path.dirname(file)), { recursive: true });
